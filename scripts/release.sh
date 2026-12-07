@@ -115,6 +115,7 @@ step "Disk image (for downloads)"
 # in the background. Keep WINDOW and ICON_AT in step with
 # scripts/make-dmg-background.py.
 WINDOW=(660 400); ICON_AT=(330 168); ICON_SIZE=128
+TITLE_BAR=32   # Finder's bounds include the title bar; the background fills what's below it.
 DMG_SRC=$OUT/dmg
 mkdir -p $DMG_SRC/.background
 ditto $APP $DMG_SRC/Hither.app
@@ -132,7 +133,9 @@ tell application "Finder"
     set current view of container window to icon view
     set toolbar visible of container window to false
     set statusbar visible of container window to false
-    set the bounds of container window to {200, 120, $((200 + WINDOW[1])), $((120 + WINDOW[2]))}
+    -- The path bar follows the user's global Finder setting unless turned off per window.
+    set pathbar visible of container window to false
+    set the bounds of container window to {200, 120, $((200 + WINDOW[1])), $((120 + WINDOW[2] + TITLE_BAR))}
     set opts to the icon view options of container window
     set arrangement of opts to not arranged
     set icon size of opts to $ICON_SIZE
