@@ -13,6 +13,7 @@ import ServiceManagement
 final class AppController: NSObject, ObservableObject {
     static let bundleID = Bundle.main.bundleIdentifier ?? "com.wwarby.hither"
     static let repoURL = URL(string: "https://github.com/wwarby/hither")!
+    static let issuesURL = repoURL.appending(path: "issues")
     private static let settingsKey = "settings.v1"
     private static let loginItemSetupKey = "loginItemSetUp"
     private static let instanceKey = "instanceID"

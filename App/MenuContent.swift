@@ -88,6 +88,8 @@ struct MenuContent: View {
         Button("Check for Updates…") { updater.checkForUpdates() }
         Button("Show Log") { controller.showLog() }
         Button("Hither \(AppController.version) on GitHub…") { NSWorkspace.shared.open(AppController.repoURL) }
+        Button("Report an Issue…") { NSWorkspace.shared.open(AppController.issuesURL) }
+            .help("Hither comes with no support. Issues are read on a best-endeavours basis, with no guarantee they'll be fixed.")
         Button("Quit Hither") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }
