@@ -1,0 +1,95 @@
+import HitherCore
+import Sparkle
+import SwiftUI
+
+/// The whole UI apart from linking: a native menu (MenuBarExtra .menu style).
+struct MenuContent: View {
+    @ObservedObject var controller: AppController
+    let updater: SPUUpdater
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        if !controller.bluetoothAllowed {
+            Text("Hither needs Bluetooth permission")
+            Button("Allow Bluetooth…") { controller.openBluetoothSettings() }
+            Divider()
+        } else if !controller.bluetoothOn {
+            Text("Bluetooth is off")
+            Divider()
+        }
+
+        if controller.settings.devices.isEmpty {
+            Text("No Magic Keyboard or Mouse yet")
+            Text("Pair one here, or link the Mac it's on")
+        }
+        ForEach(controller.settings.devices) { d in
+            Text(StatusText.line(for: d, controller.whereabouts(d)))
+        }
+        if let progress = controller.progressText {
+            Text(progress)
+        } else if let result = controller.resultText {
+            Text(result)
+        }
+
+        Divider()
+
+        if controller.phase == .idle {
+            Button(StatusText.pullTitle(controller.away)) { controller.pull() }
+                .disabled(controller.away.isEmpty || !controller.bluetoothAllowed)
+            if controller.isLinked {
+                Button("Send to \(controller.peerName ?? "Other Mac")") { controller.sendToOtherMac() }
+                    .disabled(controller.pairedHere.isEmpty)
+            } else {
+                Button("Let Go") { controller.letGo() }
+                    .disabled(controller.pairedHere.isEmpty)
+            }
+        } else {
+            Button("Stop") { controller.cancel() }
+        }
+
+        Divider()
+
+        Menu("Devices") {
+            ForEach(deviceChoices) { d in
+                Toggle(d.kind.isTested ? d.name : "\(d.name) (untested)", isOn: Binding(
+                    get: { controller.settings.devices.contains { $0.address == d.address } },
+                    set: { controller.setManaged(d, $0) }))
+            }
+            if deviceChoices.isEmpty { Text("No Apple keyboard, mouse or trackpad found") }
+            Divider()
+            Button("Look Again") { Task { await controller.rescan() } }
+        }
+        Menu("Other Mac") {
+            Text(controller.linkStatus)
+            Divider()
+            Button(controller.isLinked ? "Link Again…" : "Link Your Other Mac…") {
+                NSApp.activate(ignoringOtherApps: true)
+                openWindow(id: LinkView.windowID)
+            }
+            if controller.isLinked {
+                Button("Unlink") { controller.unlink() }
+            }
+        }
+        Toggle("Let Go When This Mac Sleeps", isOn: Binding(
+            get: { controller.settings.letGoWhenAsleep },
+            set: { controller.setLetGoWhenAsleep($0) }))
+
+        Divider()
+
+        Toggle("Launch at Login", isOn: Binding(
+            get: { controller.launchAtLogin },
+            set: { controller.setLaunchAtLogin($0) }))
+        Button("Check for Updates…") { updater.checkForUpdates() }
+        Button("Show Log") { controller.showLog() }
+        Button("Hither \(AppController.version) on GitHub…") { NSWorkspace.shared.open(AppController.repoURL) }
+        Button("Quit Hither") { NSApp.terminate(nil) }
+            .keyboardShortcut("q")
+    }
+
+    /// Managed devices first, then other Apple input devices this Mac knows.
+    private var deviceChoices: [ManagedDevice] {
+        var out = controller.settings.devices
+        for c in controller.candidates where !out.contains(where: { $0.address == c.address }) { out.append(c.asManaged) }
+        return out
+    }
+}

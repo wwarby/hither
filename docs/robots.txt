@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hither.wwarby.com/sitemap.xml

@@ -1,0 +1,46 @@
+<p align="center"><img src="App/Assets.xcassets/AppIcon.appiconset/icon_256x256@2x.png" width="160" alt="Hither icon"></p>
+
+# Hither
+
+A free, open-source macOS menu bar app that pulls your Magic Keyboard (and Magic Mouse) onto the Mac you're using, and off the other one. It works when the other Mac is asleep or switched off.
+
+> **Use at your own risk. No support of any kind is offered.** Hither forgets Bluetooth pairings through a private IOBluetooth method. It's built for its author's own use and published as is.
+
+**Download:** [Hither.zip](https://github.com/wwarby/hither/releases/latest/download/Hither.zip) · **Website:** [hither.wwarby.com](https://hither.wwarby.com)
+
+## Using it
+
+1. Download and unzip Hither on **both** Macs and open it. It installs itself into `~/Library/Application Support/Hither` (nothing in Applications, nothing in the Dock), starts at login, and asks for Bluetooth permission.
+2. On one Mac choose **Other Mac › Link Your Other Mac… › Show a Code**; on the other choose **Enter a Code** and type it. Once.
+3. On whichever Mac you're at, click the keyboard in the menu bar and choose **Pull Keyboard Here**.
+
+Also: `open -g hither://pull`, `hither://send` and `hither://release` for Shortcuts, Raycast or a hotkey tool.
+
+## Why switching is hard, and how Hither does it
+
+- **A Magic Keyboard, Mouse or Trackpad keeps one pairing.** While the Mac it's paired with can be reached, it ignores every other Mac, and a sleeping MacBook can still be reached. So the Mac that has it must forget it before another Mac can pair it. The new Mac can't take it by force.
+- **So Hither lets go whenever a Mac goes to sleep or shuts down**, and takes the keyboard back when that Mac wakes, if nobody else has it. A Mac that's asleep or off has therefore always let go, and the Mac you're at just pairs the keyboard. No help from the other Mac is needed. (Not in clamshell mode, where the keyboard has to be able to wake the Mac.)
+- **When both Macs are awake**, the one you're at asks the other to let go. It asks over the local network *and* directly over Bluetooth LE at the same time, so a VPN, a firewall or a guest network on a work Mac doesn't stop it. Messages are signed with a key from the link code, so nobody else can make your Mac drop its keyboard.
+- **Pairing a device that's free takes a second or two**, with no PIN. Hither pages each device in turn, fast for a minute and then more slowly for 15, so a keyboard that dozed off joins as soon as you press a key.
+- **Every Bluetooth change runs in a fresh helper process** (`hither-bt`). IOBluetooth inside a long-running app goes stale when `bluetoothd` restarts, and then silently pairs nothing. A fresh process always sees the daemon as it is.
+- **Never `openConnection` on an unpaired device**: on macOS 26+ that makes `bluetoothd` start its own pairing and show a dialog. Hither pairs with `IOBluetoothDevicePair`, which is handled silently.
+- **If a Mac crashes or loses power while holding the keyboard**, nothing could let go. Switch the keyboard off and on and pull again.
+
+## Building
+
+```bash
+xcodegen generate
+(cd Core && swift test --scratch-path ../scratch/core-build)
+xcodebuild -project Hither.xcodeproj -scheme Hither -configuration Debug -derivedDataPath scratch/DerivedData build
+Tests/Functional/functional-test.sh        # real keyboard, real Bluetooth
+```
+
+Releases: `scripts/release.sh "What changed"` (see [CLAUDE.md](CLAUDE.md)).
+
+## Credits
+
+What's known about how these devices behave comes from the people who measured it first: [monnect](https://github.com/Eimen2018/monnect) (the `openConnection` dialog, stale IOBluetooth state, timings), [LidRelay](https://github.com/karanb192/lidrelay) and [Magic Switch](https://github.com/MegaManSec/magic-switch) (release on sleep), [Magic Handoff](https://github.com/AnthonyFQ14/magic-handoff), and [blueutil](https://github.com/toy/blueutil) (the `-remove` unpair). No code was copied.
+
+## Licence
+
+[MIT](LICENSE)

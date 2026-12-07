@@ -1,0 +1,49 @@
+# Hither
+
+A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Magic Keyboard (and, untested, a Magic Mouse or Trackpad) to whichever of his two MacBooks he's at, even when the other one is asleep or off. Free, MIT, no support, distributed as a notarised zip on GitHub Releases (never the App Store, so private APIs are fine). Same structure and release flow as Gloaming. Keep it small: no dependencies apart from Sparkle, and no features beyond moving devices (William explicitly doesn't want clipboard sharing, "transfer before sleep" options and the like).
+
+## Architecture
+
+- `Core/` is a Swift package, tested with `swift test`:
+  - `HitherCore` is pure logic. `SwitchCoordinator` runs a pull (ask the other Mac to let go, then page each device until it answers, with hints and a slow watch), a release, a send, and answers the other Mac's requests. `PowerPolicy` decides what to let go of on sleep/shutdown and take back on wake. `PeerProtocol` has the link code, key derivation (HKDF), signed messages (HMAC-SHA256) and the replay guard. `HelperProtocol` is the `hither-bt` contract. `HitherSettings`, `DeviceInfo` classification, `StatusText` (menu wording) and `InstallLocation`.
+  - `HitherSystem` is the macOS side: `HelperBluetooth` (in-process reads, changes via the helper), `LANTransport` (Network.framework, Bonjour + remembered address, one line of JSON each way), `BLETransport` (CoreBluetooth GATT, Mac to Mac, chunked), `PeerLink` (races the transports, signs and checks), `PowerMonitor` (IOKit sleep with a held acknowledgement, wake, lid/clamshell, power off), `SelfInstaller`, `HitherLog`.
+  - Tests: `HitherCoreTests` (fakes model the hardware rules) and `HitherSystemTests` (two real LAN transports over loopback, link signing end to end, the helper runner against stand-in scripts).
+- `Helper/` is `hither-bt`, embedded in `Contents/MacOS`. One Bluetooth change per run, one JSON line out. SIGINT stops a page or pairing cleanly.
+- `App/` is the menu bar app: `AppController` owns everything, `MenuContent` is the menu, `LinkView` the one-off linking window. `LSUIElement`: no Dock icon.
+- `project.yml` is the XcodeGen spec; never edit the generated project.
+
+## Bluetooth rules (measured on hardware; don't "simplify" them away)
+
+- A Magic device keeps one pairing and ignores other Macs while its Mac is reachable, asleep included. The holder must forget it (`-remove`, private) before another Mac can pair it.
+- Never `openConnection` to an unpaired device: bluetoothd then pairs it itself and shows a "Connection Request" dialog. Pair with `IOBluetoothDevicePair`; reconnect with `openConnection` only when this Mac holds the pairing.
+- `remoteNameRequest` never calls back on macOS 26+: useless as an "are you awake?" probe.
+- Do Bluetooth changes in a fresh process (the helper). Reads in the app are fine.
+- Let go on sleep (IOKit willSleep, holding the ack until done) and on power off (applicationShouldTerminate while NSWorkspace.willPowerOff), except clamshell sleep. Take back on full wake (display awake), never on a dark wake, never what the other Mac holds or is claiming.
+- A device that's held by a crashed/powered-off Mac needs switching off and on; the menu says so after 25 s.
+
+## Build, test, release
+
+```bash
+xcodegen generate
+(cd Core && swift test --scratch-path ../scratch/core-build)
+xcodebuild -project Hither.xcodeproj -scheme Hither -configuration Debug -derivedDataPath scratch/DerivedData build
+Tests/Functional/functional-test.sh     # real keyboard paired here; tap Shift during pulls
+```
+
+- Run the functional test and `notes/manual-test-checklist.md` (two Macs, sleep, shutdown) before each release.
+- Versions are year.month.n (`MARKETING_VERSION` in `project.yml`). The build number is the commit count.
+- To release: bump the version, merge to `main`, run `scripts/release.sh "What changed"` from an up-to-date `main`. It runs the unit tests, archives, exports with Developer ID, notarises and staples the app, zips it, signs the zip for Sparkle, writes `appcast.xml`, and creates the GitHub release with `Hither.zip` and `appcast.xml`. `--build-only` does everything except publish.
+- Notarisation uses `private_keys/AuthKey_H4THVVDRTA.p8` (git-ignored, copied from Gloaming). Signing uses "Developer ID Application: William Warby (57KPKGV2SY)". Never commit keys.
+- Sparkle: `SUFeedURL` is `releases/latest/download/appcast.xml`; EdDSA private key in the login Keychain (`generate_keys --account hither`); public key is `SUPublicEDKey` in `project.yml`. Losing the private key means installed copies can never update; William keeps a backup (`generate_keys --account hither -x <file>`).
+- Everything builds locally. No GitHub Actions.
+- `scripts/install.sh scratch/release/Hither.zip` installs (the app moves itself into `~/Library/Application Support/Hither`) and launches it.
+- The website is `docs/` (GitHub Pages, `hither.wwarby.com`, Cloudflare CNAME to wwarby.github.io). `scripts/make-icon.py` renders the app icon and the site's images.
+
+## Disk hygiene
+
+- All output lives under `scratch/` (git-ignored). `scripts/clean.sh` is a dry run; `--apply` deletes; `--deep` also deletes the build folders. Run `scripts/clean.sh --apply` at the end of any task that built or tested.
+- Before a release or a long test run, check `df -h /System/Volumes/Data`; under 30 GB free, stop and say so.
+
+## Logs
+
+`~/Library/Logs/Hither/Hither.log` (menu › Show Log), and `log stream --info --predicate 'subsystem == "com.wwarby.hither"'`.

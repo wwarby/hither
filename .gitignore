@@ -1,0 +1,16 @@
+scratch/
+build/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+.DS_Store
+.build/
+.swiftpm/
+Core/.build/
+Core/.swiftpm/
+
+# Local secrets that must never be committed
+.env*
+*.p8
+credentials/
+private_keys/
+Hither.xcodeproj/

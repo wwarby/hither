@@ -1,0 +1,409 @@
+import AppKit
+import Combine
+import CoreBluetooth
+import HitherCore
+import HitherSystem
+import IOBluetooth
+import ServiceManagement
+
+/// Owns everything: settings, the Bluetooth helper, the link to the other
+/// Mac, the switch coordinator, sleep and wake. The menu reads its
+/// published state and calls its actions.
+@MainActor
+final class AppController: NSObject, ObservableObject {
+    static let bundleID = Bundle.main.bundleIdentifier ?? "com.wwarby.hither"
+    static let repoURL = URL(string: "https://github.com/wwarby/hither")!
+    private static let settingsKey = "settings.v1"
+    private static let loginItemSetupKey = "loginItemSetUp"
+    private static let instanceKey = "instanceID"
+    /// Devices let go of on the way to sleep or shutdown, to take back after.
+    private static let letGoKey = "letGoOnPowerDown"
+
+    @Published var settings: HitherSettings {
+        didSet {
+            guard settings != oldValue else { return }
+            save()
+        }
+    }
+    @Published private(set) var phase: SwitchCoordinator.Phase = .idle
+    @Published private(set) var lastResult: SwitchCoordinator.Result?
+    /// Apple keyboards, mice and trackpads this Mac knows, for the Devices menu.
+    @Published private(set) var candidates: [DeviceInfo] = []
+    @Published private(set) var localStates: [String: LocalState] = [:]
+    /// What the other Mac said it holds; nil if it hasn't answered lately.
+    @Published private(set) var peerHeld: Set<String>?
+    @Published private(set) var peerVia: PeerTransportKind?
+    @Published private(set) var peerName: String?
+    @Published private(set) var isLinked = false
+    @Published private(set) var launchAtLogin = false
+    @Published private(set) var bluetoothAllowed = CBManager.authorization == .allowedAlways
+    @Published private(set) var bluetoothOn = true
+
+    let log = HitherLog(category: "app")
+    let bluetooth: HelperBluetooth
+    let link: PeerLink
+    let coordinator: SwitchCoordinator
+    private let power = PowerMonitor()
+    private var permissionProbe: CBCentralManager?
+    private var connectNotification: IOBluetoothUserNotification?
+    private var disconnectNotifications: [String: IOBluetoothUserNotification] = [:]
+    private var refreshTask: Task<Void, Never>?
+    private var poweringOff = false
+    private var started = false
+
+    override init() {
+        settings = Self.loadSettings()
+        let helper = Bundle.main.url(forAuxiliaryExecutable: "hither-bt")
+            ?? Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/hither-bt")
+        bluetooth = HelperBluetooth(helperURL: helper, log: log)
+        let defaults = UserDefaults.standard
+        let instance = defaults.string(forKey: Self.instanceKey) ?? {
+            let id = String(UUID().uuidString.prefix(8)).lowercased()
+            defaults.set(id, forKey: Self.instanceKey)
+            return id
+        }()
+        let name = Host.current().localizedName ?? "Mac"
+        link = PeerLink(myName: name, instanceID: instance,
+                        transports: [LANTransport(instanceID: instance, log: log), BLETransport(log: log)],
+                        store: LinkStore(), log: log)
+        coordinator = SwitchCoordinator(bluetooth: bluetooth, peer: link, clock: SystemClock(), sleeper: TaskSleeper(), log: log)
+        super.init()
+    }
+
+    // MARK: - Lifecycle
+
+    func start() {
+        guard !started else { return }
+        started = true
+        log.log("launch \(Self.version) on \(ProcessInfo.processInfo.operatingSystemVersionString)")
+
+        coordinator.onChange = { [weak self] in self?.syncFromCoordinator() }
+        coordinator.onResult = { [weak self] result, reason in self?.finished(result, reason) }
+        link.onRequest = { [weak self] request in
+            guard let self else { return PeerResponse(re: request.id, ok: false, from: "", ts: 0) }
+            return await self.coordinator.handle(request, devices: self.settings.devices, myName: self.link.myName,
+                                                 now: Date().timeIntervalSince1970)
+        }
+        link.onPeerInfo = { [weak self] name, known in
+            guard let self else { return }
+            self.peerName = name
+            if let known { self.settings.merge(fromPeer: known) }
+        }
+        power.onWillSleep = { [weak self] done in self?.willSleep(done) ?? done() }
+        power.onDidWake = { [weak self] in self?.didWake() }
+        power.onWillPowerOff = { [weak self] in self?.poweringOff = true }
+        power.start(log: log)
+
+        setUpLoginItemOnFirstLaunch()
+        requestBluetoothPermission()
+        isLinked = link.isLinked
+        peerName = link.peerName
+        link.start()
+        startWatchingConnections()
+        Task { await rescan() }
+        Task { await sayHello() }
+        startRefreshLoop()
+        // A shutdown let the devices go; take them back now.
+        takeBackAfterPowerDown()
+        refresh()
+    }
+
+    /// Quitting from the menu keeps the keyboard where it is. Logging out,
+    /// restarting or shutting down lets it go, like sleep does.
+    func shouldTerminate() -> NSApplication.TerminateReply {
+        guard poweringOff else { return .terminateNow }
+        let letGo = PowerPolicy.letGo(on: .powerOff, settings: settings, lid: PowerMonitor.lidState(), pairedHere: pairedHere)
+        guard !letGo.isEmpty else { return .terminateNow }
+        Task {
+            let released = await coordinator.release(letGo)
+            rememberLetGo(released)
+            log.log("let go of \(released.spokenList.lowercased()) for shutdown")
+            NSApp.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
+    }
+
+    static func anotherInstanceIsRunning() -> Bool {
+        let me = ProcessInfo.processInfo.processIdentifier
+        return NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
+            .contains { $0.processIdentifier != me && !$0.isTerminated }
+    }
+
+    static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?" }
+
+    // MARK: - Actions
+
+    var pairedHere: [ManagedDevice] { settings.devices.filter { bluetooth.state(of: $0.address).paired } }
+    var here: [ManagedDevice] { settings.devices.filter { localStates[$0.address]?.isHere ?? false } }
+    var away: [ManagedDevice] { settings.devices.filter { !(localStates[$0.address]?.isHere ?? false) } }
+
+    func pull() {
+        guard !away.isEmpty else { return }
+        coordinator.pull(away, reason: .user)
+    }
+
+    func sendToOtherMac() {
+        let devices = here.isEmpty ? pairedHere : here
+        guard !devices.isEmpty else { return }
+        Task {
+            let result = await coordinator.send(devices)
+            if case .unreachable = result { log.log("other Mac didn't answer; devices are free for whichever Mac pulls next") }
+            await refreshPeer()
+            refresh()
+        }
+    }
+
+    func letGo() {
+        let devices = pairedHere
+        guard !devices.isEmpty else { return }
+        Task { _ = await coordinator.release(devices); refresh() }
+    }
+
+    func cancel() { coordinator.cancel() }
+
+    func setManaged(_ device: ManagedDevice, _ on: Bool) {
+        settings.setManaged(device, on)
+    }
+
+    func setLetGoWhenAsleep(_ on: Bool) { settings.letGoWhenAsleep = on }
+
+    func linkWith(_ code: LinkCode) async -> PeerSendResult {
+        link.link(with: code)
+        isLinked = true
+        return await sayHello()
+    }
+
+    func unlink() {
+        link.unlink()
+        isLinked = false
+        peerName = nil
+        peerHeld = nil
+        peerVia = nil
+    }
+
+    func setLaunchAtLogin(_ on: Bool) {
+        do {
+            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+        } catch {
+            log.log("launch at login \(on): \(error)")
+        }
+        refresh()
+    }
+
+    func openBluetoothSettings() {
+        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Bluetooth")!)
+    }
+
+    func showLog() {
+        NSWorkspace.shared.activateFileViewerSelecting([HitherLog.defaultFileURL])
+    }
+
+    /// hither://pull, hither://send, hither://release: for Shortcuts,
+    /// Raycast, a hotkey tool, or a script.
+    func handle(_ url: URL) {
+        guard url.scheme == "hither" else { return }
+        log.log("url \(url.absoluteString)")
+        switch url.host ?? url.path {
+        case "pull": pull()
+        case "send": sendToOtherMac()
+        case "release": letGo()
+        default: break
+        }
+    }
+
+    // MARK: - Status for the menu
+
+    var iconName: String {
+        if !bluetoothAllowed || !bluetoothOn { return "keyboard.badge.exclamationmark" }
+        if case .needsPIN? = lastResult { return "keyboard.badge.exclamationmark" }
+        if case .gaveUp? = lastResult, phase == .idle { return "keyboard.badge.exclamationmark" }
+        if phase != .idle { return "keyboard.badge.ellipsis" }
+        return here.isEmpty ? "keyboard" : "keyboard.fill"
+    }
+
+    func whereabouts(_ d: ManagedDevice) -> StatusText.Whereabouts {
+        StatusText.whereabouts(of: d, local: localStates[d.address] ?? LocalState(paired: false, connected: false),
+                               peerHeld: peerHeld, peerName: peerName)
+    }
+
+    var progressText: String? { StatusText.progress(phase, peerName: peerName) }
+    var resultText: String? { phase == .idle ? StatusText.result(lastResult) : nil }
+
+    var linkStatus: String {
+        guard isLinked else { return "Not linked to another Mac" }
+        let name = peerName ?? "your other Mac"
+        if let via = peerVia { return "Linked to \(name) (over \(via.rawValue))" }
+        return "Linked to \(name) (not reachable now)"
+    }
+
+    // MARK: - Sleep and wake
+
+    private func willSleep(_ done: @escaping @Sendable () -> Void) {
+        coordinator.cancel()
+        let letGo = PowerPolicy.letGo(on: .sleep, settings: settings, lid: PowerMonitor.lidState(), pairedHere: pairedHere)
+        guard !letGo.isEmpty else { done(); return }
+        Task {
+            let released = await coordinator.release(letGo)
+            rememberLetGo(released)
+            log.log("let go of \(released.spokenList.lowercased()) for sleep")
+            done()
+        }
+    }
+
+    private func didWake() {
+        refresh()
+        guard PowerMonitor.displayAwake else { return }  // a dark wake: hands off
+        takeBackAfterPowerDown()
+        Task { await refreshPeer() }
+    }
+
+    private func rememberLetGo(_ devices: [ManagedDevice]) {
+        guard !devices.isEmpty, let data = try? JSONEncoder().encode(devices) else { return }
+        UserDefaults.standard.set(data, forKey: Self.letGoKey)
+    }
+
+    private func takeBackAfterPowerDown() {
+        let defaults = UserDefaults.standard
+        guard let data = defaults.data(forKey: Self.letGoKey),
+              let devices = try? JSONDecoder().decode([ManagedDevice].self, from: data) else { return }
+        defaults.removeObject(forKey: Self.letGoKey)
+        let back = PowerPolicy.takeBack(letGo: devices, settings: settings)
+        guard !back.isEmpty else { return }
+        log.log("taking back \(back.spokenList.lowercased()) after waking")
+        coordinator.pull(back, reason: .wake)
+    }
+
+    // MARK: - Keeping the menu current
+
+    private func syncFromCoordinator() {
+        phase = coordinator.phase
+        lastResult = coordinator.lastResult
+        refresh()
+    }
+
+    private func finished(_ result: SwitchCoordinator.Result, _ reason: SwitchCoordinator.Reason) {
+        refresh()
+        Task { await refreshPeer() }
+    }
+
+    private func refresh() {
+        var states: [String: LocalState] = [:]
+        for d in settings.devices { states[d.address] = bluetooth.state(of: d.address) }
+        if states != localStates { localStates = states }
+        bluetoothOn = bluetooth.poweredOn
+        bluetoothAllowed = CBManager.authorization == .allowedAlways
+        launchAtLogin = SMAppService.mainApp.status == .enabled
+    }
+
+    func rescan() async {
+        guard bluetoothAllowed else { return }
+        guard let result = await bluetooth.list(extra: settings.devices.map(\.address)) else { return }
+        candidates = result.devices.filter(\.isAppleInputDevice).sorted { $0.kind.sortOrder < $1.kind.sortOrder }
+        settings.adopt(result.devices)
+        refresh()
+    }
+
+    @discardableResult
+    private func sayHello() async -> PeerSendResult {
+        guard link.isLinked else { return .unreachable }
+        let result = await link.send(.hello, devices: [], known: settings.devices, timeout: 4)
+        apply(result)
+        return result
+    }
+
+    private func refreshPeer() async {
+        guard link.isLinked else { return }
+        apply(await link.send(.status, devices: [], known: nil, timeout: 3))
+    }
+
+    private func apply(_ result: PeerSendResult) {
+        switch result {
+        case let .reply(response, via):
+            peerHeld = Set(response.held)
+            peerVia = via
+            peerName = response.from
+        case .unreachable:
+            peerHeld = nil
+            peerVia = nil
+        }
+    }
+
+    private func startRefreshLoop() {
+        refreshTask = Task { [weak self] in
+            var tick = 0
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(15))
+                guard let self else { return }
+                self.refresh()
+                tick += 1
+                if tick % 4 == 0 && self.phase == .idle { await self.refreshPeer() }
+                if tick % 20 == 0 && self.phase == .idle { await self.rescan() }
+            }
+        }
+    }
+
+    /// Connection changes show in the menu at once, without polling.
+    private func startWatchingConnections() {
+        guard bluetoothAllowed, connectNotification == nil else { return }
+        connectNotification = IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(deviceConnected(_:device:)))
+    }
+
+    @objc private func deviceConnected(_ note: IOBluetoothUserNotification, device: IOBluetoothDevice) {
+        if let address = device.addressString.flatMap(BluetoothAddress.normalize), disconnectNotifications[address] == nil {
+            disconnectNotifications[address] = device.register(forDisconnectNotification: self, selector: #selector(deviceDisconnected(_:device:)))
+        }
+        refresh()
+    }
+
+    @objc private func deviceDisconnected(_ note: IOBluetoothUserNotification, device: IOBluetoothDevice) {
+        if let address = device.addressString.flatMap(BluetoothAddress.normalize) {
+            disconnectNotifications.removeValue(forKey: address)?.unregister()
+        }
+        refresh()
+    }
+
+    // MARK: - Permission and login item
+
+    /// IOBluetooth and CoreBluetooth share one permission; CoreBluetooth is
+    /// the one that can ask for it.
+    private func requestBluetoothPermission() {
+        guard CBManager.authorization == .notDetermined else { return }
+        permissionProbe = CBCentralManager(delegate: self, queue: .main)
+    }
+
+    private func setUpLoginItemOnFirstLaunch() {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: Self.loginItemSetupKey) else { return }
+        defaults.set(true, forKey: Self.loginItemSetupKey)
+        setLaunchAtLogin(true)
+    }
+
+    // MARK: - Persistence
+
+    private static func loadSettings() -> HitherSettings {
+        guard let data = UserDefaults.standard.data(forKey: settingsKey),
+              let s = try? JSONDecoder().decode(HitherSettings.self, from: data) else { return HitherSettings() }
+        return s.sanitized()
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(settings) {
+            UserDefaults.standard.set(data, forKey: Self.settingsKey)
+        }
+        refresh()
+    }
+}
+
+extension AppController: CBCentralManagerDelegate {
+    nonisolated func centralManagerDidUpdateState(_ central: CBCentralManager) {
+        MainActor.assumeIsolated {
+            refresh()
+            if bluetoothAllowed {
+                permissionProbe = nil
+                startWatchingConnections()
+                link.start()
+                Task { await rescan() }
+            }
+        }
+    }
+}
