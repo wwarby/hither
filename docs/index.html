@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hither · Your Magic Keyboard, on the Mac you're using</title>
-  <meta name="description" content="Hither is a free menu bar app that pulls your Magic Keyboard onto the Mac you're at, even when your other Mac is asleep or switched off.">
-  <meta name="theme-color" content="#121b33">
+  <meta name="description" content="Hither is a free menu bar app that brings your Magic Keyboard and Magic Mouse to the Mac you're at, even when your other Mac is asleep or switched off.">
+  <meta name="theme-color" content="#f6eee0">
   <link rel="canonical" href="https://hither.wwarby.com/">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" href="img/icon.png" sizes="512x512">
@@ -14,11 +14,11 @@
   <meta property="og:site_name" content="Hither">
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Hither · Your Magic Keyboard, on the Mac you're using">
-  <meta property="og:description" content="One click pulls your Magic Keyboard onto the Mac you're at, even when the other one is asleep or off. Free and open source.">
+  <meta property="og:description" content="One click brings your Magic Keyboard and Mouse to the Mac you're at, even when the other one is asleep or off. Free and open source.">
   <meta property="og:image" content="https://hither.wwarby.com/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Hither icon: an amber arrow curling down onto a keyboard key">
+  <meta property="og:image:alt" content="Hither: a pink dotted hop landing on a blue keyboard key, printed in two inks">
   <meta property="og:url" content="https://hither.wwarby.com/">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -29,7 +29,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://hither.wwarby.com/#app",
         "name": "Hither",
-        "description": "A free, open-source macOS menu bar app that moves a Magic Keyboard (and Magic Mouse) to the Mac you're using, even when the other Mac is asleep or off.",
+        "description": "A free, open-source macOS menu bar app that moves a Magic Keyboard and Magic Mouse to the Mac you're using, even when the other Mac is asleep or off.",
         "url": "https://hither.wwarby.com/",
         "image": "https://hither.wwarby.com/img/icon.png",
         "applicationCategory": "UtilitiesApplication",
@@ -46,103 +46,155 @@
     ]
   }
   </script>
-  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=1">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
-  <a class="skip" href="#how">Skip to content</a>
+  <a class="skip" href="#why">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="/"><img src="img/icon.webp" alt="" width="40" height="40"><span>Hither</span></a>
+    <a class="btn btn-small" href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg">Download</a>
+  </header>
+
   <main>
-    <section class="hero">
-      <img class="icon" src="img/icon.webp" alt="" width="148" height="148">
-      <p class="eyebrow">A menu bar app for Mac</p>
-      <h1>Hither</h1>
-      <p class="tag">Your keyboard, wherever you are.</p>
-      <p class="lede">One Magic Keyboard, two Macs. Click once on the Mac you're at and the keyboard comes to it, even if the other Mac is asleep or switched off.</p>
-      <div class="cta">
-        <a class="btn btn-main" href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
-          Download for Mac
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/wwarby/hither">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
-          View the source
-        </a>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="stamp">Free · for two Macs · one keyboard</p>
+        <h1 class="riso" data-text="Come hither, keyboard.">Come hither, keyboard.</h1>
+        <p class="lede">One Magic Keyboard, one Magic Mouse, two Macs. Click once on the Mac you're at and they hop over to it, even if the other Mac is asleep or switched off.</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            Download for Mac
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/wwarby/hither">View the source</a>
+        </div>
+        <p class="note">macOS 14 or later. Signed, notarised, open source.</p>
       </div>
-      <p class="note">Free and open source, for macOS 14 or later.</p>
 
-      <div class="desk" aria-hidden="true">
-        <div class="mac mac-a">
-          <div class="screen"><span class="label">Work</span><span class="zzz">z z z</span></div>
-          <div class="base"></div>
-        </div>
-        <div class="mac mac-b">
-          <div class="screen"><span class="label">Personal</span>
-            <div class="menu"><span class="kb-icon"></span><span class="item">Bring Keyboard Here</span></div>
-          </div>
-          <div class="base"></div>
-        </div>
-        <div class="keyboard"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="space"></i></div>
-        <svg class="arc" viewBox="0 0 600 140" preserveAspectRatio="none"><path d="M120 120 C 220 10, 380 10, 480 120" fill="none" stroke="#ffaa4c" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 10"/></svg>
+      <figure class="scene" aria-hidden="true">
+        <svg viewBox="0 -20 640 460" role="presentation">
+          <defs>
+            <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+              <circle cx="4.5" cy="4.5" r="1.7" fill="var(--blue)"/>
+            </pattern>
+            <pattern id="dots-big" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+              <circle cx="4.5" cy="4.5" r="3.1" fill="var(--blue)"/>
+            </pattern>
+            <pattern id="dots-pink" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+              <circle cx="4" cy="4" r="1.9" fill="var(--pink)"/>
+            </pattern>
+          </defs>
+
+          <!-- desk -->
+          <rect class="ink-pink" x="0" y="392" width="640" height="48" fill="url(#dots-pink)"/>
+          <line x1="0" y1="392" x2="640" y2="392" stroke="var(--blue)" stroke-width="4"/>
+
+          <!-- the hop -->
+          <path class="ink-pink trail" d="M160 372 C 180 -70, 470 -70, 486 372" fill="none" stroke="var(--pink)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 26"/>
+
+          <!-- work Mac, asleep -->
+          <rect x="24" y="150" width="236" height="156" rx="14" fill="var(--paper)"/>
+          <g class="ink-blue">
+            <rect x="24" y="150" width="236" height="156" rx="14" fill="url(#dots-big)" stroke="var(--blue)" stroke-width="7"/>
+            <path d="M8 312h268l-16 22H24z" fill="var(--blue)"/>
+          </g>
+          <text class="lbl" x="142" y="215" text-anchor="middle">WORK</text>
+          <text class="zzz" x="142" y="262" text-anchor="middle">z z z</text>
+
+          <!-- personal Mac, awake, menu open -->
+          <rect x="380" y="150" width="236" height="156" rx="14" fill="var(--paper)"/>
+          <g class="ink-blue">
+            <rect x="380" y="150" width="236" height="156" rx="14" fill="url(#dots)" stroke="var(--blue)" stroke-width="7"/>
+            <path d="M364 312h268l-16 22H380z" fill="var(--blue)"/>
+          </g>
+          <g class="menu">
+            <rect x="452" y="166" width="150" height="104" rx="9" fill="var(--paper)" stroke="var(--blue)" stroke-width="4"/>
+            <rect class="ink-pink" x="458" y="174" width="138" height="26" rx="6" fill="var(--pink)"/>
+            <text x="468" y="192">Bring Both Here</text>
+            <text x="468" y="222">Bring Keyboard Here</text>
+            <text x="468" y="252">Bring Mouse Here</text>
+          </g>
+
+          <g class="hopper">
+            <g class="ink-blue">
+              <rect x="-62" y="-20" width="124" height="34" rx="7" fill="var(--blue)"/>
+              <g fill="var(--paper)">
+                <rect x="-54" y="-13" width="12" height="8" rx="2"/><rect x="-38" y="-13" width="12" height="8" rx="2"/><rect x="-22" y="-13" width="12" height="8" rx="2"/><rect x="-6" y="-13" width="12" height="8" rx="2"/><rect x="10" y="-13" width="12" height="8" rx="2"/><rect x="26" y="-13" width="12" height="8" rx="2"/><rect x="42" y="-13" width="12" height="8" rx="2"/>
+                <rect x="-28" y="0" width="56" height="7" rx="2"/>
+              </g>
+            </g>
+            <animateMotion dur="5s" repeatCount="indefinite" path="M150 372 C 170 -70, 460 -70, 476 372" keyPoints="0;0;1;1;0;0" keyTimes="0;0.08;0.36;0.58;0.86;1" calcMode="linear"/>
+          </g>
+          <g class="hopper">
+            <ellipse class="ink-pink" cx="0" cy="-4" rx="13" ry="20" fill="var(--pink)"/>
+            <animateMotion dur="5s" repeatCount="indefinite" path="M246 380 C 262 -30, 548 -30, 562 380" keyPoints="0;0;1;1;0;0" keyTimes="0;0.13;0.41;0.58;0.91;1" calcMode="linear"/>
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="why wrap" id="why">
+      <h2>Switching shouldn't need <mark>both Macs awake.</mark></h2>
+      <div class="why-body">
+        <p>A Magic Keyboard only keeps one pairing, and it waits faithfully for the Mac it's paired with, even a sleeping one. That's why switching apps stall when the other Mac is shut, and why you end up reaching for the cable.</p>
+        <p>Hither has each Mac let go as it goes to sleep or shuts down, and take back what it had when it wakes, unless the other Mac has it. So the Mac you're at never has to wait for one that isn't there.</p>
       </div>
     </section>
 
-    <section class="wrap why" id="how">
-      <h2>Switching shouldn't need both Macs awake.</h2>
-      <p class="body">A Magic Keyboard only keeps one pairing, and it waits faithfully for the Mac it's paired with, even a sleeping one. That's why switching apps stall when the other Mac is shut, and why you end up reaching for the cable. Hither has each Mac let go of the keyboard as it goes to sleep or shuts down, and take it back when it wakes if nobody else has it. So the Mac you're at never has to wait for one that isn't there.</p>
-    </section>
-
-    <section class="wrap cards" aria-label="Features">
+    <section class="cards wrap" aria-label="Features">
       <article>
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
-        <h3>Works when the other Mac is asleep or off</h3>
-        <p>Close a lid or shut a Mac down and it lets go on the way. Pull from the other one and the keyboard arrives in seconds.</p>
+        <span class="num">01</span>
+        <h3>Asleep, shut, or off</h3>
+        <p>Close a lid or shut a Mac down and it lets go on the way. Bring it from the other Mac and it arrives in seconds.</p>
       </article>
       <article>
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></div>
+        <span class="num">02</span>
+        <h3>Keyboard, mouse, or both</h3>
+        <p>Pick one from the menu, or bring both at once. A Magic Trackpad should work too, though nobody has tried one yet.</p>
+      </article>
+      <article>
+        <span class="num">03</span>
         <h3>Gets through work networks</h3>
-        <p>When both Macs are awake, Hither asks the other one to let go over Wi-Fi and Bluetooth at once, so a VPN or a locked-down network doesn't get in the way.</p>
+        <p>When both Macs are awake they talk over Wi-Fi and Bluetooth at once, so a VPN or a locked-down network doesn't get in the way.</p>
       </article>
       <article>
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-        <h3>Quick, and it keeps trying</h3>
-        <p>An awake keyboard pairs in a second or two. If it has dozed off, press a key and it joins. Hither keeps looking for it for a quarter of an hour.</p>
-      </article>
-      <article>
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/></svg></div>
+        <span class="num">04</span>
         <h3>Just a menu bar icon</h3>
-        <p>No Dock icon, no window, nothing in Applications. No clipboard syncing or other extras: it moves your keyboard, and mouse if you have one, and that's all.</p>
+        <p>No Dock icon, no window, nothing in Applications, no clipboard syncing or other extras. It moves your keyboard and mouse, and that's all.</p>
       </article>
     </section>
 
-    <section class="wrap install" id="install">
+    <section class="install wrap" id="install">
       <div>
         <h2>Install it</h2>
         <ol class="steps">
-          <li>Download <a href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg">Hither.dmg</a> on <strong>both</strong> Macs, open it and double-click Hither. There's nothing to drag to Applications. It's signed and notarised by Apple. It tucks itself away in your Library folder, starts at login, and a keyboard appears in the menu bar.</li>
+          <li>Download <a href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg">Hither.dmg</a> on <strong>both</strong> Macs, open it and double-click Hither. There's nothing to drag to Applications: it tucks itself away in your Library folder, starts at login, and a keyboard appears in the menu bar.</li>
           <li>Allow <strong>Bluetooth</strong> and <strong>Local Network</strong> when asked.</li>
           <li>Link the two Macs once: <strong>Other Mac › Link Your Other Mac…</strong>, show a code on one and type it on the other.</li>
-          <li>On whichever Mac you're at, choose <strong>Bring Keyboard Here</strong>.</li>
+          <li>On whichever Mac you're at, choose <strong>Bring Both Here</strong>, or just the keyboard or mouse.</li>
         </ol>
         <p class="aside"><strong>Quit it by accident?</strong> Find Hither with Spotlight and open it again. It updates itself when a new version comes out.</p>
         <h3 class="sub" id="uninstall">Uninstall it</h3>
-        <ol class="steps">
-          <li>Choose <strong>Quit Hither</strong> from its menu. Your keyboard stays where it is.</li>
+        <ol class="steps small">
+          <li>Choose <strong>Quit Hither</strong> from its menu. Your keyboard and mouse stay where they are.</li>
           <li>Delete <code>~/Library/Application Support/Hither</code>, and remove Hither from System Settings › General › Login Items if it's still listed.</li>
           <li>Optional: delete <code>~/Library/Preferences/com.wwarby.hither.plist</code> and <code>~/Library/Logs/Hither</code>.</li>
         </ol>
       </div>
-      <div class="caveat">
+      <aside class="caveat">
         <h2>No support. Use at your own risk.</h2>
-        <p>Hither is a tool I built for my own desk and share as it is, under the MIT licence. There's <strong>no support, no roadmap and no warranty</strong>. It forgets Bluetooth pairings through a private Apple method that a macOS update could break. The Magic Mouse and Trackpad support hasn't been tested.</p>
-        <p>If a Mac crashes or loses power while it has the keyboard, it can't let go. <strong>Switch the keyboard off and on</strong> and pull again. The charging cable always works too.</p>
-      </div>
+        <p>Hither is a tool I built for my own desk and share as it is, under the MIT licence. There's <strong>no support, no roadmap and no warranty</strong>. It forgets Bluetooth pairings through a private Apple method that a macOS update could break. I don't own a Magic Mouse, so the mouse works on paper but hasn't been tried.</p>
+        <p>If a Mac crashes or loses power while it has the keyboard, it can't let go. <strong>Switch the keyboard off and on</strong> and bring it again. The charging cable always works too.</p>
+      </aside>
     </section>
   </main>
-  <footer>
-    <div class="wrap footer-inner">
-      <p>Made by <a href="https://wwarby.com">William Warby</a></p>
-      <nav aria-label="Footer"><a href="https://github.com/wwarby/hither">GitHub</a><a href="https://github.com/wwarby/hither/blob/main/LICENSE">MIT licence</a></nav>
-    </div>
+  <footer class="wrap">
+    <p>Printed in two inks by <a href="https://wwarby.com">William Warby</a></p>
+    <nav aria-label="Footer"><a href="https://github.com/wwarby/hither">GitHub</a><a href="https://github.com/wwarby/hither/blob/main/LICENSE">MIT licence</a></nav>
   </footer>
+  <script>
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".scene svg").forEach(s => s.pauseAnimations());
+  </script>
 </body>
 </html>

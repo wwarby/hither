@@ -27,7 +27,7 @@ settings:
     MACOSX_DEPLOYMENT_TARGET: "14.0"
     # Versions are year.month.n; bump here before a release. The build
     # number is set by scripts/release.sh from the commit count.
-    MARKETING_VERSION: "2026.12.2"
+    MARKETING_VERSION: "2026.12.3"
     CURRENT_PROJECT_VERSION: 1
 
 targets:

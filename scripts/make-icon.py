@@ -1,100 +1,148 @@
 #!/usr/bin/env python3
-"""Renders Hither's icon: an ink-blue tile, a cream keycap, and an amber
-arrow curling in towards it ("come hither"). Writes the app icon set and
-the website images.
+"""Renders Hither's icon in its risograph style: two inks, riso blue and
+fluorescent pink, printed on warm paper. A blue keycap with a halftone face
+and a pink dotted hop landing in it ("come hither"). Where the inks
+overlap they multiply to purple, the pink plate is a touch out of register,
+and both inks carry a little grain, as a real riso print does.
+
+Writes the app icon set and the website's icon images.
 
     python3 scripts/make-icon.py
 """
 import json, math, os
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-S = 4096  # supersampled canvas; the macOS grid is 1024
+S = 2048           # supersampled canvas
+K = S / 1024       # macOS icon grid is 1024
+
+PAPER = (246, 238, 224)
+BLUE = (34, 78, 224)      # riso "medium blue"
+PINK = (255, 72, 150)     # riso "fluorescent pink"
+
+rng = np.random.default_rng(7)
 
 
-def lerp(a, b, t):
-    return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(len(a)))
+def u(v):
+    return v * K
 
 
-def vertical_gradient(size, stops):
-    w, h = size
-    img = Image.new("RGBA", size)
-    px = img.load()
-    for y in range(h):
-        t = y / (h - 1)
-        for i in range(len(stops) - 1):
-            (t0, c0), (t1, c1) = stops[i], stops[i + 1]
-            if t0 <= t <= t1:
-                c = lerp(c0, c1, (t - t0) / (t1 - t0))
-                break
-        for x in range(w):
-            px[x, y] = c
-    return img
+def mask():
+    return Image.new("L", (S, S), 0)
 
 
-def rounded_mask(size, box, radius):
-    m = Image.new("L", size, 0)
-    ImageDraw.Draw(m).rounded_rectangle(box, radius=radius, fill=255)
+def grain(strength, blur):
+    """Ink density that wanders a little, like a riso drum."""
+    n = rng.random((S, S)).astype(np.float32)
+    img = Image.fromarray((n * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(blur))
+    n = np.asarray(img, dtype=np.float32) / 255
+    n = (n - n.mean()) / (n.std() + 1e-6)
+    return np.clip(1 - strength + strength * (0.5 + 0.25 * n), 0, 1)
+
+
+def halftone(box, radius, angle=math.radians(22), pitch=26):
+    """Dots on a rotated grid, getting bigger towards the bottom of box."""
+    m = mask()
+    d = ImageDraw.Draw(m)
+    x0, y0, x1, y1 = [u(v) for v in box]
+    p = u(pitch)
+    ca, sa = math.cos(angle), math.sin(angle)
+    span = int((x1 - x0 + y1 - y0) / p) + 4
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    for i in range(-span, span):
+        for j in range(-span, span):
+            x = cx + (i * ca - j * sa) * p
+            y = cy + (i * sa + j * ca) * p
+            if not (x0 - p < x < x1 + p and y0 - p < y < y1 + p):
+                continue
+            t = min(max((y - y0) / (y1 - y0), 0), 1)
+            r = p * (0.16 + 0.30 * t)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+    clip = mask()
+    ImageDraw.Draw(clip).rounded_rectangle(box_px(box), radius=u(radius), fill=255)
+    return Image.fromarray(np.minimum(np.asarray(m), np.asarray(clip)))
+
+
+def box_px(box):
+    return [u(v) for v in box]
+
+
+def blue_plate():
+    m = mask()
+    d = ImageDraw.Draw(m)
+    # Keycap: the solid skirt, then a knocked-out face with halftone dots.
+    d.rounded_rectangle(box_px((372, 432, 812, 852)), radius=u(78), fill=255)
+    face = (420, 452, 764, 760)
+    d.rounded_rectangle(box_px(face), radius=u(54), fill=0)
+    return Image.fromarray(np.maximum(np.asarray(m), np.asarray(halftone(face, 54))))
+
+
+def bezier(p0, p1, p2, p3, t):
+    return tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * e
+                 for a, b, c, e in zip(p0, p1, p2, p3))
+
+
+def pink_plate():
+    """A dotted hop from the far side of the tile, landing in the key."""
+    m = mask()
+    d = ImageDraw.Draw(m)
+    p0, p1, p2, p3 = (226, 690), (210, 150), (592, 130), (592, 505)
+    # Arc length table, so the dots are evenly spaced.
+    ts = np.linspace(0, 1, 2000)
+    pts = [bezier(p0, p1, p2, p3, t) for t in ts]
+    lens = np.concatenate([[0], np.cumsum([math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)])])
+    total = lens[-1]
+    # A trail of dots that grow as they near the key, like a ball's path.
+    n, stop = 7, 240
+    for i in range(n):
+        sd = (total - stop) * i / (n - 1)
+        x, y = pts[int(np.searchsorted(lens, sd))]
+        r = u(19 + 17 * i / (n - 1))
+        d.ellipse([u(x) - r, u(y) - r, u(x) + r, u(y) + r], fill=255)
+    # Arrowhead along the final tangent.
+    tip = pts[-1]
+    back = pts[int(np.searchsorted(lens, total - 40))]
+    ang = math.atan2(tip[1] - back[1], tip[0] - back[0])
+    L, W = 140, 96
+    bx, by = tip[0] - L * math.cos(ang), tip[1] - L * math.sin(ang)
+    nx, ny = -math.sin(ang), math.cos(ang)
+    tipx, tipy = tip[0] + 20 * math.cos(ang), tip[1] + 20 * math.sin(ang)
+    d.polygon([(u(tipx), u(tipy)), (u(bx + nx * W), u(by + ny * W)), (u(bx - nx * W), u(by - ny * W))], fill=255)
     return m
 
 
-def arc_points(cx, cy, r, a0, a1, n=400):
-    return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
-             cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+def tile_mask():
+    m = mask()
+    ImageDraw.Draw(m).rounded_rectangle(box_px((100, 100, 924, 924)), radius=u(186), fill=255)
+    return m
 
 
 def render():
-    k = S / 1024
-    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    inset = 100 * k
-    side = S - 2 * inset
-    tile = (inset, inset, inset + side, inset + side)
-    # Tile: ink blue, warming slightly at the bottom.
-    grad = vertical_gradient((S // 8, S // 8), [(0, (24, 36, 66, 255)), (0.6, (31, 49, 92, 255)), (1, (54, 52, 96, 255))]).resize((S, S))
-    img.paste(grad, (0, 0), rounded_mask((S, S), tile, side * 0.2237))
+    paper = np.empty((S, S, 3), np.float32)
+    paper[:] = PAPER
+    # Paper fibres: faint speckle.
+    paper *= (0.985 + 0.03 * grain(1, 0.6))[..., None]
+    out = paper / 255
+    shift = (int(u(7)), int(u(-5)))  # pink plate out of register
+    for plate, ink, offset in ((blue_plate(), BLUE, (0, 0)), (pink_plate(), PINK, shift)):
+        a = np.asarray(plate.filter(ImageFilter.GaussianBlur(K * 0.8)), np.float32) / 255
+        a = np.roll(a, offset, axis=(1, 0))
+        a *= grain(0.22, K * 1.2) * 0.96
+        inkf = np.array(ink, np.float32) / 255
+        out *= 1 - a[..., None] * (1 - inkf)
+    rgb = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), "RGB")
 
-    # Warm glow behind the key.
-    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    cx, cy = S * 0.46, S * 0.56
-    gd.ellipse((cx - 300 * k, cy - 260 * k, cx + 300 * k, cy + 260 * k), fill=(255, 176, 92, 90))
-    glow = glow.filter(ImageFilter.GaussianBlur(120 * k))
-    img.alpha_composite(Image.composite(glow, Image.new("RGBA", (S, S)), rounded_mask((S, S), tile, side * 0.2237)))
-
-    # Keycap: a soft shadow, the skirt, then the dished top.
-    kw, kh = 400 * k, 380 * k
-    kx, ky = S * 0.46 - kw / 2, S * 0.585 - kh / 2
-    shadow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((kx + 10 * k, ky + 40 * k, kx + kw + 10 * k, ky + kh + 50 * k), radius=70 * k, fill=(6, 10, 24, 170))
-    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(40 * k)))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle((kx, ky, kx + kw, ky + kh), radius=72 * k, fill=(214, 204, 188, 255))
-    top = (kx + 34 * k, ky + 22 * k, kx + kw - 34 * k, ky + kh - 70 * k)
-    topgrad = vertical_gradient((64, 64), [(0, (255, 250, 240, 255)), (1, (240, 231, 216, 255))]).resize((int(top[2] - top[0]), int(top[3] - top[1])))
-    img.paste(topgrad, (int(top[0]), int(top[1])), rounded_mask(topgrad.size, (0, 0, topgrad.size[0] - 1, topgrad.size[1] - 1), 52 * k))
-
-    # Amber arrow sweeping in from the right and curling down onto the key.
-    amber = (255, 170, 76, 255)
-    keycx = kx + kw / 2
-    acx, acy, ar = keycx + 40 * k, ky - 40 * k, 200 * k
-    width = 64 * k
-    ring = Image.new("L", (S, S), 0)
-    rd = ImageDraw.Draw(ring)
-    ro, ri = ar + width / 2, ar - width / 2
-    rd.ellipse((acx - ro, acy - ro, acx + ro, acy + ro), fill=255)
-    rd.ellipse((acx - ri, acy - ri, acx + ri, acy + ri), fill=0)
-    sector = Image.new("L", (S, S), 0)
-    ImageDraw.Draw(sector).pieslice((acx - ro - 4, acy - ro - 4, acx + ro + 4, acy + ro + 4), start=180, end=380, fill=255)
-    from PIL import ImageChops
-    img.paste(Image.new("RGBA", (S, S), amber), (0, 0), ImageChops.multiply(ring, sector))
-    d = ImageDraw.Draw(img)
-    sx, sy = arc_points(acx, acy, ar, 20, 20, 1)[0]
-    d.ellipse((sx - width / 2, sy - width / 2, sx + width / 2, sy + width / 2), fill=amber)
-    # Arrowhead at the left end, pointing down onto the keycap.
-    ex, ey = acx - ar, acy
-    h = 130 * k
-    d.polygon([(ex - h * 0.6, ey - 2 * k), (ex + h * 0.6, ey - 2 * k), (ex, ey + h)], fill=amber)
-    return img
+    canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    shadow = Image.new("RGBA", (S, S), (20, 20, 40, 0))
+    sm = tile_mask().filter(ImageFilter.GaussianBlur(u(14)))
+    sm = Image.fromarray((np.asarray(sm, np.float32) * 0.35).astype(np.uint8))
+    shadow.putalpha(sm)
+    canvas.alpha_composite(shadow, (0, int(u(12))))
+    tile = rgb.convert("RGBA")
+    tile.putalpha(tile_mask())
+    canvas.alpha_composite(tile)
+    return canvas
 
 
 def main():
