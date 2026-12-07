@@ -209,6 +209,7 @@ struct StatusTextTests {
         #expect(!DeviceKind.trackpad.isTested)
         #expect(StatusText.line(for: ManagedDevice(address: "aa-bb-cc-dd-ee-03", name: "Magic Trackpad", kind: .trackpad), .here)
                 == "Magic Trackpad (untested): on this Mac")
+    }
 
     @Test func progress() {
         #expect(StatusText.progress(.idle, peerName: nil) == nil)
