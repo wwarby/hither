@@ -283,6 +283,15 @@ struct InstallLocationTests {
                 == .move(from: "/var/folders/x/T/AppTranslocation/ABC/d/Hither.app", to: dir + "/Hither.app"))
     }
 
+    @Test func theInstalledCopyKnowsWhichCopyToWaitFor() {
+        let args = ["/x/Hither"] + InstallLocation.relaunchArguments(pid: 4242)
+        #expect(InstallLocation.relocatedFromPID(arguments: args) == 4242)
+        #expect(InstallLocation.relocatedFromPID(arguments: ["/x/Hither"]) == nil)
+        #expect(InstallLocation.relocatedFromPID(arguments: ["/x/Hither", InstallLocation.relocatedFromFlag]) == nil)
+        #expect(InstallLocation.relocatedFromPID(arguments: ["/x/Hither", InstallLocation.relocatedFromFlag, "nope"]) == nil)
+        #expect(InstallLocation.relocatedFromPID(arguments: ["/x/Hither", InstallLocation.relocatedFromFlag, "-3"]) == nil)
+    }
+
     @Test func staysWhenInstalledBuiltOrToldTo() {
         #expect(InstallLocation.decide(bundlePath: dir + "/Hither.app/", installDirectory: dir, environment: [:]) == .stay)
         #expect(InstallLocation.decide(bundlePath: "/Users/w/GIT/hither/scratch/DerivedData/Build/Products/Debug/Hither.app", installDirectory: dir, environment: [:]) == .stay)

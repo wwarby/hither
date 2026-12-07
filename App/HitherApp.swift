@@ -1,3 +1,4 @@
+import HitherCore
 import HitherSystem
 import Sparkle
 import SwiftUI
@@ -44,12 +45,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSApp.terminate(nil)
             return
         }
-        if AppController.anotherInstanceIsRunning() {
-            NSApp.terminate(nil)
-            return
+        // Just installed by the copy that's still quitting (from the disk
+        // image or Downloads): wait for it first, or the single-instance
+        // check below would see it and quit this, the copy that should stay.
+        let installer = InstallLocation.relocatedFromPID(arguments: ProcessInfo.processInfo.arguments)
+        Task { @MainActor in
+            if let installer { await Self.waitForExit(of: installer, upTo: 15) }
+            if AppController.anotherInstanceIsRunning() {
+                NSApp.terminate(nil)
+                return
+            }
+            _ = updater
+            controller.start()
         }
-        _ = updater
-        controller.start()
+    }
+
+    private static func waitForExit(of pid: Int32, upTo seconds: Double) async {
+        let deadline = Date().addingTimeInterval(seconds)
+        while Date() < deadline, let app = NSRunningApplication(processIdentifier: pid), !app.isTerminated {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
