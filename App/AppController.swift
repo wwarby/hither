@@ -137,9 +137,13 @@ final class AppController: NSObject, ObservableObject {
     var here: [ManagedDevice] { settings.devices.filter { localStates[$0.address]?.isHere ?? false } }
     var away: [ManagedDevice] { settings.devices.filter { !(localStates[$0.address]?.isHere ?? false) } }
 
-    func pull() {
-        guard !away.isEmpty else { return }
-        coordinator.pull(away, reason: .user)
+    /// Everything that isn't here (the hither://pull URL).
+    func pull() { pull(away) }
+
+    func pull(_ devices: [ManagedDevice]) {
+        let wanted = devices.filter { d in away.contains { $0.address == d.address } }
+        guard !wanted.isEmpty else { return }
+        coordinator.pull(wanted, reason: .user)
     }
 
     func sendToOtherMac() {

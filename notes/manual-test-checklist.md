@@ -17,7 +17,7 @@ Each item: note the seconds from the menu's "connected in N s" line.
 - [ ] A wrong code on Work: "The other Mac didn't answer yet". Re-link with the right one.
 
 ## Switching, both awake
-- [ ] Keyboard on Work. On Air: Pull Keyboard Here. Arrives in under 5 s without touching it.
+- [ ] Keyboard on Work. On Air: Bring Keyboard Here. Arrives in under 5 s without touching it.
 - [ ] Back again from Work. Same.
 - [ ] Turn Wi-Fi off on Work (Bluetooth route only): pull from Air still works; Other Mac says "over Bluetooth".
 - [ ] Connect Work to its VPN: pull still works.

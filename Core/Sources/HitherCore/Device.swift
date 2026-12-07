@@ -41,7 +41,9 @@ public enum DeviceKind: String, Codable, Sendable, CaseIterable {
     }
 
     /// Only the keyboard has been tried on real hardware.
-    public var isTested: Bool { self == .keyboard }
+    /// Keyboard and mouse behave the same way (one pairing, page to connect);
+    /// a trackpad should too, but it's left marked until someone tries one.
+    public var isTested: Bool { self == .keyboard || self == .mouse }
 }
 
 /// A device Hither moves between Macs. The address is the device's own, so

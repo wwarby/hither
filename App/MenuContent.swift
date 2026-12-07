@@ -34,8 +34,14 @@ struct MenuContent: View {
         Divider()
 
         if controller.phase == .idle {
-            Button(StatusText.pullTitle(controller.away)) { controller.pull() }
-                .disabled(controller.away.isEmpty || !controller.bluetoothAllowed)
+            let choices = StatusText.bringChoices(controller.away)
+            if choices.isEmpty {
+                Button("Bring Here") {}.disabled(true)
+            }
+            ForEach(choices) { choice in
+                Button(choice.title) { controller.pull(choice.devices) }
+                    .disabled(!controller.bluetoothAllowed)
+            }
             if controller.isLinked {
                 Button("Send to \(controller.peerName ?? "Other Mac")") { controller.sendToOtherMac() }
                     .disabled(controller.pairedHere.isEmpty)

@@ -109,10 +109,50 @@ step "Zip the stapled app (for Sparkle updates)"
 ditto -c -k --sequesterRsrc --keepParent $APP $OUT/Hither.zip
 
 step "Disk image (for downloads)"
+# Like SpectraSpace's: a styled Finder window with a HiDPI background, set up
+# by Finder itself on a writable image, then compressed. Just the app (it
+# installs itself), centred above the "Double-click Hither to install" line
+# in the background. Keep WINDOW and ICON_AT in step with
+# scripts/make-dmg-background.py.
+WINDOW=(660 400); ICON_AT=(330 168); ICON_SIZE=128
+TITLE_BAR=32   # Finder's bounds include the title bar; the background fills what's below it.
 DMG_SRC=$OUT/dmg
-mkdir -p $DMG_SRC
+mkdir -p $DMG_SRC/.background
 ditto $APP $DMG_SRC/Hither.app
-hdiutil create -volname Hither -srcfolder $DMG_SRC -fs HFS+ -format UDZO -ov $OUT/Hither.dmg -quiet
+tiffutil -cathidpicheck scripts/dmg/background.png scripts/dmg/background@2x.png -out $DMG_SRC/.background/background.tiff
+hdiutil create -volname Hither -srcfolder $DMG_SRC -fs HFS+ -format UDRW -ov $OUT/Hither-rw.dmg -quiet
+DMG_MOUNT=$(hdiutil attach -readwrite -noverify -noautoopen $OUT/Hither-rw.dmg | sed -nE 's#^/dev/[^[:space:]]+[[:space:]]+Apple_HFS[[:space:]]+(.*)$#\1#p' | head -1)
+[[ -d $DMG_MOUNT ]] || { echo "couldn't mount the writable disk image" >&2; exit 1; }
+DMG_VOLUME=${DMG_MOUNT:t}
+# Finder lays out the window and writes .DS_Store. The first run asks for
+# permission to control Finder; allow it.
+osascript <<OSA
+tell application "Finder"
+  tell disk "$DMG_VOLUME"
+    open
+    set current view of container window to icon view
+    set toolbar visible of container window to false
+    set statusbar visible of container window to false
+    -- The path bar follows the user's global Finder setting unless turned off per window.
+    set pathbar visible of container window to false
+    set the bounds of container window to {200, 120, $((200 + WINDOW[1])), $((120 + WINDOW[2] + TITLE_BAR))}
+    set opts to the icon view options of container window
+    set arrangement of opts to not arranged
+    set icon size of opts to $ICON_SIZE
+    set text size of opts to 13
+    set background picture of opts to file ".background:background.tiff"
+    set position of item "Hither.app" of container window to {${ICON_AT[1]}, ${ICON_AT[2]}}
+    update without registering applications
+    delay 1
+    close
+  end tell
+end tell
+OSA
+SetFile -a V $DMG_MOUNT/.background 2>/dev/null || chflags hidden $DMG_MOUNT/.background
+sync
+hdiutil detach $DMG_MOUNT -quiet || { sleep 2; hdiutil detach $DMG_MOUNT -force -quiet; }
+hdiutil convert $OUT/Hither-rw.dmg -format UDZO -imagekey zlib-level=9 -ov -o $OUT/Hither.dmg -quiet
+rm -f $OUT/Hither-rw.dmg
 codesign --sign "$SIGNING_IDENTITY" --timestamp $OUT/Hither.dmg
 notarise $OUT/Hither.dmg
 xcrun stapler staple $OUT/Hither.dmg

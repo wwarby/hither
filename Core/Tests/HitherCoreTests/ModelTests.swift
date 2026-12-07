@@ -184,11 +184,31 @@ struct StatusTextTests {
 
     @Test func lines() {
         #expect(StatusText.line(for: keyboard, .here) == "Magic Keyboard: on this Mac")
-        #expect(StatusText.line(for: mouse, .otherMac(nil)) == "Magic Mouse (untested): on your other Mac")
+        #expect(StatusText.line(for: mouse, .otherMac(nil)) == "Magic Mouse: on your other Mac")
         #expect(StatusText.line(for: keyboard, .otherMac("Work Mac")) == "Magic Keyboard: on Work Mac")
         #expect(StatusText.line(for: keyboard, .notConnected) == "Magic Keyboard: not connected")
-        #expect(StatusText.pullTitle([keyboard, mouse]) == "Pull Keyboard and Mouse Here")
-        #expect(StatusText.pullTitle([]) == "Pull Here")
+    }
+
+    @Test func bringChoices() {
+        #expect(StatusText.bringChoices([]).isEmpty)
+        #expect(StatusText.bringChoices([keyboard]).map(\.title) == ["Bring Keyboard Here"])
+        let both = StatusText.bringChoices([mouse, keyboard])
+        #expect(both.map(\.title) == ["Bring Both Here", "Bring Keyboard Here", "Bring Mouse Here"])
+        #expect(both[0].devices == [keyboard, mouse])
+        #expect(both[1].devices == [keyboard])
+        #expect(both[2].devices == [mouse])
+        let pad = ManagedDevice(address: "aa-bb-cc-dd-ee-03", name: "Magic Trackpad", kind: .trackpad)
+        #expect(StatusText.bringChoices([keyboard, mouse, pad]).first?.title == "Bring All Here")
+        let second = ManagedDevice(address: "aa-bb-cc-dd-ee-04", name: "Office Keyboard", kind: .keyboard)
+        #expect(StatusText.bringChoices([keyboard, second]).map(\.title)
+                == ["Bring Both Here", "Bring Magic Keyboard Here", "Bring Office Keyboard Here"])
+    }
+
+    @Test func mouseIsSupported() {
+        #expect(DeviceKind.keyboard.isTested && DeviceKind.mouse.isTested)
+        #expect(!DeviceKind.trackpad.isTested)
+        #expect(StatusText.line(for: ManagedDevice(address: "aa-bb-cc-dd-ee-03", name: "Magic Trackpad", kind: .trackpad), .here)
+                == "Magic Trackpad (untested): on this Mac")
     }
 
     @Test func progress() {
