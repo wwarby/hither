@@ -14,7 +14,7 @@ public final class LANTransport: PeerTransport {
     public var onRequest: ((Data) async -> Data?)?
 
     public static let serviceType = "_hither._tcp"
-    static let maxMessage = 64 * 1024
+    nonisolated static let maxMessage = 64 * 1024
 
     private let instanceID: String
     private let log: EventLog
@@ -170,17 +170,9 @@ public final class LANTransport: PeerTransport {
             targets = found
             if targets.isEmpty { return nil }
         }
-        return await withTaskGroup(of: Data?.self) { group in
-            for endpoint in targets {
-                group.addTask { @MainActor [weak self] in await self?.exchange(request, with: endpoint, timeout: timeout) }
-            }
-            for await reply in group {
-                if let reply {
-                    group.cancelAll()
-                    return reply
-                }
-            }
-            return nil
+        return await firstResult(of: targets.count) { [weak self] index -> Data? in
+            guard let self else { return nil }
+            return await self.exchange(request, with: targets[index], timeout: timeout)
         }
     }
 
@@ -222,7 +214,7 @@ public final class LANTransport: PeerTransport {
     nonisolated static func readLine(_ connection: NWConnection, timeout: TimeInterval, _ done: @escaping @Sendable (Data?) -> Void) {
         let buffer = LineBuffer()
         let once = OneShotCallback(done)
-        func next() {
+        @Sendable func next() {
             connection.receive(minimumIncompleteLength: 1, maximumLength: 16 * 1024) { data, _, isComplete, error in
                 if let data { buffer.append(data) }
                 if let line = buffer.line() { once.call(line); return }

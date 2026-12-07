@@ -76,6 +76,51 @@ final class OneShot<T: Sendable>: @unchecked Sendable {
     }
 }
 
+/// Runs `count` attempts at once on the main actor and returns the first
+/// non-nil result, cancelling the others, or nil once every attempt has
+/// given up. Plain tasks and a continuation rather than a task group: Swift
+/// 6.4's region checker fails ("pattern ... does not understand") on
+/// main-actor child tasks that capture `self`.
+@MainActor
+func firstResult<T: Sendable>(of count: Int, _ attempt: @escaping @MainActor (Int) async -> T?) async -> T? {
+    guard count > 0 else { return nil }
+    let race = Race<T>(remaining: count)
+    return await withTaskCancellationHandler {
+        await withCheckedContinuation { (continuation: CheckedContinuation<T?, Never>) in
+            race.continuation = continuation
+            for index in 0..<count {
+                race.tasks.append(Task { @MainActor in race.finish(await attempt(index)) })
+            }
+        }
+    } onCancel: {
+        Task { @MainActor in race.cancelAll() }
+    }
+}
+
+@MainActor
+private final class Race<T: Sendable> {
+    var remaining: Int
+    var continuation: CheckedContinuation<T?, Never>?
+    var tasks: [Task<Void, Never>] = []
+
+    init(remaining: Int) { self.remaining = remaining }
+
+    func finish(_ result: T?) {
+        remaining -= 1
+        guard let continuation else { return }
+        if let result {
+            self.continuation = nil
+            continuation.resume(returning: result)
+            cancelAll()
+        } else if remaining == 0 {
+            self.continuation = nil
+            continuation.resume(returning: nil)
+        }
+    }
+
+    func cancelAll() { for task in tasks { task.cancel() } }
+}
+
 /// The application support folder: settings live in UserDefaults; the link
 /// secret and the install live here.
 public enum HitherPaths {
