@@ -121,29 +121,31 @@ public final class PeerLink: PeerMessaging {
         let request = PeerRequest(op: op, devices: devices, from: myName, ts: wallClock(), known: known, instance: instanceID)
         guard let bytes = try? signer.seal(request) else { return .unreachable }
 
-        // Every transport at once; the first good reply wins.
-        let result: PeerSendResult = await withTaskGroup(of: PeerSendResult.self) { group in
-            for t in transports {
-                let kind = t.kind
-                group.addTask { @MainActor in
-                    guard let reply = await t.exchange(bytes, timeout: timeout),
-                          let response = try? signer.openResponse(reply, to: request) else { return .unreachable }
-                    return .reply(response, via: kind)
-                }
-            }
-            for await r in group {
-                if case .reply = r {
-                    group.cancelAll()
-                    return r
-                }
-            }
-            return .unreachable
-        }
+        let result = await race(bytes: bytes, signer: signer, request: request, timeout: timeout)
         if case let .reply(response, via) = result {
             lastHeardVia = via
             noteName(response.from, known: response.known)
         }
         return result
+    }
+
+    /// Every transport at once; the first good reply wins.
+    private func race(bytes: Data, signer: PeerSigner, request: PeerRequest, timeout: TimeInterval) async -> PeerSendResult {
+        let reply = await firstResult(of: transports.count) { [weak self] index -> PeerSendResult? in
+            guard let self else { return nil }
+            let result = await self.ask(index, bytes: bytes, signer: signer, request: request, timeout: timeout)
+            if case .reply = result { return result }
+            return nil
+        }
+        return reply ?? .unreachable
+    }
+
+    private func ask(_ index: Int, bytes: Data, signer: PeerSigner, request: PeerRequest,
+                     timeout: TimeInterval) async -> PeerSendResult {
+        let transport = transports[index]
+        guard let reply = await transport.exchange(bytes, timeout: timeout),
+              let response = try? signer.openResponse(reply, to: request) else { return .unreachable }
+        return .reply(response, via: transport.kind)
     }
 
     private func noteName(_ name: String, known: [ManagedDevice]?) {
@@ -175,3 +177,4 @@ public final class PeerLink: PeerMessaging {
         return try? signer.seal(response)
     }
 }
+

@@ -68,7 +68,7 @@ targets:
             CFBundleURLSchemes:
               - hither
         SUFeedURL: https://github.com/wwarby/hither/releases/latest/download/appcast.xml
-        SUPublicEDKey: SPARKLE_PUBLIC_KEY_PLACEHOLDER
+        SUPublicEDKey: TABHLujuDfKr4yvDiMKtn7zwpGjIjdBYj3A+nXsqAFg=
         SUEnableAutomaticChecks: true
         SUAutomaticallyUpdate: true
         SUScheduledCheckInterval: 86400

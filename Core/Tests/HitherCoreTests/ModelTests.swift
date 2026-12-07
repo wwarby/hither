@@ -97,24 +97,29 @@ struct SettingsTests {
             DeviceInfo(address: "da-23-fd-9b-2a-f8", name: "HP 420/425 BT Mouse", paired: true, connected: false, vendorID: 0x3F0),
         ]
         s.ignored = ["aa-bb-cc-dd-ee-02"]
-        #expect(s.adopt(seen))
+        let changed1 = s.adopt(seen)
+        #expect(changed1)
         #expect(s.devices.map(\.address) == ["aa-bb-cc-dd-ee-01"])
-        #expect(!s.adopt(seen))
+        let changed2 = s.adopt(seen)
+        #expect(!changed2)
     }
 
     @Test func adoptFollowsRenames() {
         var s = HitherSettings()
         s.devices = [keyboard]
         let renamed = DeviceInfo(address: keyboard.address, name: "Desk Keyboard", paired: true, connected: true, vendorID: 0x4C)
-        #expect(s.adopt([renamed]))
+        let changed3 = s.adopt([renamed])
+        #expect(changed3)
         #expect(s.devices.first?.name == "Desk Keyboard")
     }
 
     @Test func mergeTakesThePeersDevicesItDoesNotKnow() {
         var s = HitherSettings()
-        #expect(s.merge(fromPeer: [keyboard, mouse]))
+        let changed4 = s.merge(fromPeer: [keyboard, mouse])
+        #expect(changed4)
         #expect(s.devices == [keyboard, mouse])
-        #expect(!s.merge(fromPeer: [keyboard]))
+        let changed5 = s.merge(fromPeer: [keyboard])
+        #expect(!changed5)
         var t = HitherSettings()
         t.ignored = [mouse.address]
         t.merge(fromPeer: [mouse, ManagedDevice(address: "bad", name: "x", kind: .trackpad)])

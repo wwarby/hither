@@ -1,4 +1,4 @@
-import CoreBluetooth
+@preconcurrency import CoreBluetooth
 import Foundation
 import HitherCore
 
@@ -32,7 +32,9 @@ public final class BLETransport: NSObject, PeerTransport {
     // Client side
     private var partner: CBPeripheral?
     private var exchange: Exchange?
-    private var waitingForPartner: [CheckedContinuation<CBPeripheral?, Never>] = []
+    /// Waiters for a scan; resumed with whether a partner turned up (the
+    /// peripheral itself stays here, on the main actor).
+    private var waitingForPartner: [CheckedContinuation<Bool, Never>] = []
     private var lastPartnerID: UUID? {
         get { UserDefaults.standard.string(forKey: "ble.partner").flatMap(UUID.init(uuidString:)) }
         set { UserDefaults.standard.set(newValue?.uuidString, forKey: "ble.partner") }
@@ -60,7 +62,7 @@ public final class BLETransport: NSObject, PeerTransport {
         partner = nil
         exchange?.finish(nil)
         exchange = nil
-        for c in waitingForPartner { c.resume(returning: nil) }
+        for c in waitingForPartner { c.resume(returning: false) }
         waitingForPartner = []
         inbox = [:]
         outbox = []
@@ -68,7 +70,7 @@ public final class BLETransport: NSObject, PeerTransport {
 
     // MARK: Chunks
 
-    static func chunks(_ data: Data, size: Int) -> [Data] {
+    nonisolated static func chunks(_ data: Data, size: Int) -> [Data] {
         let size = max(20, size) - 1
         var out: [Data] = []
         var i = data.startIndex
@@ -131,7 +133,7 @@ public final class BLETransport: NSObject, PeerTransport {
                 self.endExchange(nil)
                 let waiting = self.waitingForPartner
                 self.waitingForPartner = []
-                for c in waiting { c.resume(returning: nil) }
+                for c in waiting { c.resume(returning: false) }
             }
         }
     }
@@ -164,7 +166,7 @@ public final class BLETransport: NSObject, PeerTransport {
             return known
         }
         cm.scanForPeripherals(withServices: [serviceUUID])
-        return await withCheckedContinuation { cont in
+        let found = await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
             waitingForPartner.append(cont)
             DispatchQueue.main.asyncAfter(deadline: .now() + min(timeout, 3)) { [weak self] in
                 MainActor.assumeIsolated {
@@ -172,10 +174,11 @@ public final class BLETransport: NSObject, PeerTransport {
                     self.centralManager?.stopScan()
                     let waiting = self.waitingForPartner
                     self.waitingForPartner = []
-                    for c in waiting { c.resume(returning: self.partner) }
+                    for c in waiting { c.resume(returning: self.partner != nil) }
                 }
             }
         }
+        return found ? partner : nil
     }
 
     private func discover(_ peripheral: CBPeripheral) {
@@ -236,6 +239,8 @@ extension BLETransport: CBPeripheralManagerDelegate {
     }
 
     nonisolated public func peripheralManager(_ peripheral: CBPeripheralManager, didReceiveWrite requests: [CBATTRequest]) {
+        // Delivered on the main queue; CBATTRequest isn't Sendable.
+        nonisolated(unsafe) let requests = requests
         MainActor.assumeIsolated {
             for r in requests where r.characteristic.uuid == Self.requestUUID {
                 if let value = r.value { received(value, from: r.central) }
@@ -268,7 +273,7 @@ extension BLETransport: CBCentralManagerDelegate, CBPeripheralDelegate {
             lastPartnerID = peripheral.identifier
             let waiting = waitingForPartner
             waitingForPartner = []
-            for c in waiting { c.resume(returning: peripheral) }
+            for c in waiting { c.resume(returning: true) }
         }
     }
 
