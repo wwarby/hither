@@ -1,6 +1,6 @@
 # Hither
 
-A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Magic Keyboard and Magic Mouse (and, untested, a Magic Trackpad) to whichever of his two MacBooks he's at, even when the other one is asleep or off. Free, MIT, no support, distributed as a notarised DMG on GitHub Releases (plus a zip for Sparkle updates) (never the App Store, so private APIs are fine). Same structure and release flow as Gloaming. Keep it small: no dependencies apart from Sparkle, and no features beyond moving devices (William explicitly doesn't want clipboard sharing, "transfer before sleep" options and the like).
+A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Magic Keyboard (and, untested, a Magic Mouse or Trackpad) to whichever of his two MacBooks he's at, even when the other one is asleep or off. Free, MIT, no support, distributed as a notarised zip on GitHub Releases (never the App Store, so private APIs are fine). Same structure and release flow as Gloaming. Keep it small: no dependencies apart from Sparkle, and no features beyond moving devices (William explicitly doesn't want clipboard sharing, "transfer before sleep" options and the like).
 
 ## Architecture
 
@@ -33,7 +33,7 @@ Tests/Functional/functional-test.sh     # real keyboard paired here; tap Shift d
 ```
 
 - Run the functional test and `notes/manual-test-checklist.md` (two Macs, sleep, shutdown) before each release.
-- Versions are year.month.n (`MARKETING_VERSION` in `project.yml`). The build number is the commit count.
+- Versions are year.month.n (`MARKETING_VERSION` in `project.yml`). The build number is the UTC build time (`YYYYMMDDHHMM`), so it always rises; Sparkle compares it. Never go back to the commit count: squash-merges shrank it and a local build then outranked the release.
 - To release: bump the version, merge to `main`, run `scripts/release.sh "What changed"` from an up-to-date `main`. It runs the unit tests, archives, exports with Developer ID, notarises and staples the app, zips it (Sparkle's update download) and signs the zip for Sparkle, builds, signs, notarises and staples `Hither.dmg` (the download people click: just the app, no Applications shortcut), writes `appcast.xml`, and creates the GitHub release with `Hither.dmg`, `Hither.zip` and `appcast.xml`. `--build-only` does everything except publish.
 - Notarisation uses `private_keys/AuthKey_H4THVVDRTA.p8` (git-ignored, copied from Gloaming). Signing uses "Developer ID Application: William Warby (57KPKGV2SY)". Never commit keys.
 - Sparkle: `SUFeedURL` is `releases/latest/download/appcast.xml`; EdDSA private key in the login Keychain (`generate_keys --account hither`); public key is `SUPublicEDKey` in `project.yml`. Losing the private key means installed copies can never update; William keeps a backup (`generate_keys --account hither -x <file>`).
