@@ -14,3 +14,4 @@ Core/.swiftpm/
 credentials/
 private_keys/
 Hither.xcodeproj/
+App/Info.plist
