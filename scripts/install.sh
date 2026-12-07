@@ -1,19 +1,26 @@
 #!/bin/zsh
-# Installs a built Hither.app (or the app inside a release zip) and launches
+# Installs a built Hither.app (or the app inside a release dmg or zip) and launches
 # it. Hither lives in ~/Library/Application Support/Hither, not
 # /Applications: opened from anywhere else it moves itself there, so this
 # just quits any running copy and opens the new one.
 #
+#   scripts/install.sh scratch/release/Hither.dmg
 #   scripts/install.sh scratch/release/Hither.zip
 #   scripts/install.sh path/to/Hither.app
 set -euo pipefail
-SRC=${1:?usage: scripts/install.sh <Hither.zip|Hither.app>}
+SRC=${1:?usage: scripts/install.sh <Hither.dmg|Hither.zip|Hither.app>}
 SRC=${SRC:A}
 TMP=""
 cleanup() { [[ -n $TMP ]] && rm -rf $TMP || true }
 trap cleanup EXIT
 
-if [[ $SRC == *.zip ]]; then
+if [[ $SRC == *.dmg ]]; then
+  TMP=$(mktemp -d)
+  hdiutil attach -nobrowse -readonly -mountpoint $TMP/mnt $SRC -quiet
+  ditto $TMP/mnt/Hither.app $TMP/Hither.app
+  hdiutil detach $TMP/mnt -quiet
+  APP=$TMP/Hither.app
+elif [[ $SRC == *.zip ]]; then
   TMP=$(mktemp -d)
   ditto -x -k $SRC $TMP
   APP=$TMP/Hither.app

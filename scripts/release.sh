@@ -2,10 +2,11 @@
 # Builds, signs, notarises and publishes a release on GitHub, entirely on this Mac.
 #
 # Run it from a clean, up-to-date checkout of main after bumping
-# MARKETING_VERSION in project.yml (year.month.n). It uploads Hither.zip,
-# which the README and website link to as releases/latest/download/Hither.zip.
-# (A zip, not a DMG: Hither installs itself into Application Support when
-# first opened, so there's nothing to drag to Applications.)
+# MARKETING_VERSION in project.yml (year.month.n). It uploads Hither.dmg,
+# which the README and website link to as releases/latest/download/Hither.dmg,
+# and Hither.zip, which Sparkle downloads for updates. The disk image holds
+# only the app, with no Applications shortcut: Hither installs itself into
+# Application Support when it's opened and then ejects the disk image.
 #
 # The app and its hither-bt helper are signed with the Developer ID
 # certificate in the login Keychain and notarised by Apple, so they open
@@ -103,8 +104,18 @@ notarise $OUT/Hither-notarise.zip
 xcrun stapler staple $APP
 spctl --assess --type execute --verbose $APP
 
-step "Zip the stapled app"
+step "Zip the stapled app (for Sparkle updates)"
 ditto -c -k --sequesterRsrc --keepParent $APP $OUT/Hither.zip
+
+step "Disk image (for downloads)"
+DMG_SRC=$OUT/dmg
+mkdir -p $DMG_SRC
+ditto $APP $DMG_SRC/Hither.app
+hdiutil create -volname Hither -srcfolder $DMG_SRC -fs HFS+ -format UDZO -ov $OUT/Hither.dmg -quiet
+codesign --sign "$SIGNING_IDENTITY" --timestamp $OUT/Hither.dmg
+notarise $OUT/Hither.dmg
+xcrun stapler staple $OUT/Hither.dmg
+spctl --assess --type open --context context:primary-signature --verbose $OUT/Hither.dmg
 
 step "Sign the update and write appcast.xml"
 SPARKLE_BIN=$PWD/scratch/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin
@@ -133,12 +144,12 @@ APPCAST
 xmllint --noout $OUT/appcast.xml
 
 if [[ $BUILD_ONLY == 1 ]]; then
-  print "\nBuilt $OUT/Hither.zip (not published)"
+  print "\nBuilt $OUT/Hither.dmg and $OUT/Hither.zip (not published)"
   exit 0
 fi
 
 step "Publish $TAG"
 if [[ -n $NOTES ]]; then NOTE_ARGS=(--notes "$NOTES"); else NOTE_ARGS=(--generate-notes); fi
 gh release create $TAG --repo $REPO --target $(git rev-parse HEAD) \
-  --title "Hither $VERSION" $NOTE_ARGS $OUT/Hither.zip $OUT/appcast.xml
+  --title "Hither $VERSION" $NOTE_ARGS $OUT/Hither.dmg $OUT/Hither.zip $OUT/appcast.xml
 print "\nReleased $TAG: https://github.com/$REPO/releases/tag/$TAG"

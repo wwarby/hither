@@ -348,15 +348,32 @@ final class AppController: NSObject, ObservableObject {
         connectNotification = IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(deviceConnected(_:device:)))
     }
 
-    @objc private func deviceConnected(_ note: IOBluetoothUserNotification, device: IOBluetoothDevice) {
+    // IOBluetooth posts these from a CoreBluetooth queue, not the main
+    // thread, so they must be nonisolated: a main-actor @objc method traps
+    // in the isolation check the moment any Bluetooth device connects.
+    @objc nonisolated private func deviceConnected(_ note: IOBluetoothUserNotification, device: IOBluetoothDevice) {
+        nonisolated(unsafe) let device = device
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated { self.noteConnected(device) }
+        }
+    }
+
+    @objc nonisolated private func deviceDisconnected(_ note: IOBluetoothUserNotification, device: IOBluetoothDevice) {
+        let address = device.addressString.flatMap(BluetoothAddress.normalize)
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated { self.noteDisconnected(address) }
+        }
+    }
+
+    private func noteConnected(_ device: IOBluetoothDevice) {
         if let address = device.addressString.flatMap(BluetoothAddress.normalize), disconnectNotifications[address] == nil {
             disconnectNotifications[address] = device.register(forDisconnectNotification: self, selector: #selector(deviceDisconnected(_:device:)))
         }
         refresh()
     }
 
-    @objc private func deviceDisconnected(_ note: IOBluetoothUserNotification, device: IOBluetoothDevice) {
-        if let address = device.addressString.flatMap(BluetoothAddress.normalize) {
+    private func noteDisconnected(_ address: String?) {
+        if let address {
             disconnectNotifications.removeValue(forKey: address)?.unregister()
         }
         refresh()
