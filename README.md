@@ -4,7 +4,9 @@
 
 A free, open-source macOS menu bar app that pulls your Magic Keyboard (and Magic Mouse) onto the Mac you're using, and off the other one. It works when the other Mac is asleep or switched off.
 
-> **Use at your own risk. No support of any kind is offered.** Hither forgets Bluetooth pairings through a private IOBluetooth method. It's built for its author's own use and published as is.
+> **Use at your own risk.** Hither forgets Bluetooth pairings through a private IOBluetooth method. It's built for its author's own use and published as is, with no warranty.
+>
+> **Support is best endeavours only.** If you find a bug or need help, [raise an issue](https://github.com/wwarby/hither/issues). I'll look when I can, but there's no guarantee it will be answered or fixed.
 
 **Download:** [Hither.dmg](https://github.com/wwarby/hither/releases/latest/download/Hither.dmg) · **Website:** [hither.wwarby.com](https://hither.wwarby.com)
 
