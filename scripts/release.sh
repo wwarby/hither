@@ -65,7 +65,8 @@ FREE_GB=$(df -g /System/Volumes/Data | awk 'NR == 2 {print $4}')
 # Fresh output folder each run; scripts/clean.sh removes it afterwards.
 [[ -e $OUT ]] && { echo "$OUT exists from an earlier run; run scripts/clean.sh --apply first." >&2; exit 1; }
 mkdir -p $OUT
-BUILD=$(git rev-list --count HEAD)
+# UTC timestamp: only ever goes up, unlike a commit count that squash-merging can shrink.
+BUILD=$(date -u +%Y%m%d%H%M)
 
 step "Unit tests"
 (cd Core && swift test --scratch-path $PWD/../scratch/core-build)
