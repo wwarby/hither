@@ -1,6 +1,6 @@
 # Hither
 
-A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Magic Keyboard (and, untested, a Magic Mouse or Trackpad) to whichever of his two MacBooks he's at, even when the other one is asleep or off. Free, MIT, no support, distributed as a notarised zip on GitHub Releases (never the App Store, so private APIs are fine). Same structure and release flow as Gloaming. Keep it small: no dependencies apart from Sparkle, and no features beyond moving devices (William explicitly doesn't want clipboard sharing, "transfer before sleep" options and the like).
+A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Magic Keyboard and Magic Mouse (and, untested, a Magic Trackpad) to whichever of his two MacBooks he's at, even when the other one is asleep or off. Free, MIT, no support, distributed as a notarised DMG on GitHub Releases (plus a zip for Sparkle updates) (never the App Store, so private APIs are fine). Same structure and release flow as Gloaming. Keep it small: no dependencies apart from Sparkle, and no features beyond moving devices (William explicitly doesn't want clipboard sharing, "transfer before sleep" options and the like).
 
 ## Architecture
 

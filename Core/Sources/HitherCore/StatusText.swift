@@ -23,8 +23,26 @@ public enum StatusText {
         }
     }
 
-    public static func pullTitle(_ devices: [ManagedDevice]) -> String {
-        devices.isEmpty ? "Pull Here" : "Pull \(devices.spokenList) Here"
+    /// One menu item that brings a set of devices to this Mac.
+    public struct BringChoice: Equatable, Sendable, Identifiable {
+        public let title: String
+        public let devices: [ManagedDevice]
+        public var id: String { title }
+    }
+
+    /// "Bring Keyboard Here" for one device. For several: one item each, then
+    /// "Bring Both Here" (or "Bring All Here") first, as the usual choice.
+    public static func bringChoices(_ away: [ManagedDevice]) -> [BringChoice] {
+        let sorted = away.sorted { ($0.kind.sortOrder, $0.name) < ($1.kind.sortOrder, $1.name) }
+        guard !sorted.isEmpty else { return [] }
+        let nouns = sorted.map(\.kind.noun)
+        let nounsAreUnique = Set(nouns).count == nouns.count
+        let singles = sorted.map { d in
+            BringChoice(title: "Bring \(nounsAreUnique ? d.kind.noun : d.name) Here", devices: [d])
+        }
+        guard sorted.count > 1 else { return singles }
+        let all = BringChoice(title: sorted.count == 2 ? "Bring Both Here" : "Bring All Here", devices: sorted)
+        return [all] + singles
     }
 
     public static func progress(_ phase: SwitchCoordinator.Phase, peerName: String?) -> String? {
