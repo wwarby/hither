@@ -38,6 +38,7 @@ public enum SelfInstaller {
         let config = NSWorkspace.OpenConfiguration()
         config.activates = false
         config.createsNewApplicationInstance = true
+        config.arguments = InstallLocation.relaunchArguments(pid: getpid())
         let original = originalLocation(of: bundle)
         NSWorkspace.shared.openApplication(at: target, configuration: config) { _, error in
             if let error { log.log("couldn't start the installed copy: \(error)") }
