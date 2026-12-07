@@ -6,7 +6,7 @@ Run before each release, with the release build installed on **both** Macs
 Each item: note the seconds from the menu's "connected in N s" line.
 
 ## Install
-- [ ] Download Hither.zip in Safari, open the app: no Gatekeeper warning, it disappears from Downloads and reappears in `~/Library/Application Support/Hither`, no Dock icon, keyboard icon in the menu bar.
+- [ ] Download Hither.dmg in Safari, open it and double-click Hither: no Gatekeeper warning, the disk image ejects itself, the app appears in `~/Library/Application Support/Hither`, no Dock icon, keyboard icon in the menu bar.
 - [ ] Bluetooth permission prompt appears once; Local Network prompt appears once (macOS 15+).
 - [ ] Launch at Login is ticked; log out and in: it starts.
 - [ ] Opening a second copy quits the second copy.

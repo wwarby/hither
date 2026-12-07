@@ -6,11 +6,11 @@ A free, open-source macOS menu bar app that pulls your Magic Keyboard (and Magic
 
 > **Use at your own risk. No support of any kind is offered.** Hither forgets Bluetooth pairings through a private IOBluetooth method. It's built for its author's own use and published as is.
 
-**Download:** [Hither.zip](https://github.com/wwarby/hither/releases/latest/download/Hither.zip) · **Website:** [hither.wwarby.com](https://hither.wwarby.com)
+**Download:** [Hither.dmg](https://github.com/wwarby/hither/releases/latest/download/Hither.dmg) · **Website:** [hither.wwarby.com](https://hither.wwarby.com)
 
 ## Using it
 
-1. Download Hither.zip on **both** Macs, double-click it to unzip, then double-click the Hither app that appears. It installs itself into `~/Library/Application Support/Hither` (nothing in Applications, nothing in the Dock), starts at login, and asks for Bluetooth permission.
+1. Download Hither.dmg on **both** Macs, open it, and double-click Hither. There's nothing to drag anywhere: it installs itself into `~/Library/Application Support/Hither` (nothing in Applications, nothing in the Dock), ejects the disk image, starts at login, and asks for Bluetooth permission.
 2. On one Mac choose **Other Mac › Link Your Other Mac… › Show a Code**; on the other choose **Enter a Code** and type it. Once.
 3. On whichever Mac you're at, click the keyboard in the menu bar and choose **Pull Keyboard Here**.
 

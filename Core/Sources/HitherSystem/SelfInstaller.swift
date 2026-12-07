@@ -42,9 +42,14 @@ public enum SelfInstaller {
         NSWorkspace.shared.openApplication(at: target, configuration: config) { _, error in
             if let error { log.log("couldn't start the installed copy: \(error)") }
         }
-        // Tidy the download away so Spotlight and Launchpad only know one Hither.
-        if let original, original.path != target.path, fm.isDeletableFile(atPath: original.path) {
-            try? fm.trashItem(at: original, resultingItemURL: nil)
+        // Tidy the download away so Spotlight and Launchpad only know one Hither:
+        // eject the disk image it came on, or bin a loose copy.
+        if let original, original.path != target.path {
+            if let volume = diskImageVolume(of: original) {
+                ejectWhenQuit(volume, log: log)
+            } else if fm.isDeletableFile(atPath: original.path) {
+                try? fm.trashItem(at: original, resultingItemURL: nil)
+            }
         }
         return true
     }
@@ -62,6 +67,32 @@ public enum SelfInstaller {
         guard isTranslocated(url as CFURL, &flag, nil).boolValue, flag.boolValue else { return url }
         let original = unsafeBitCast(origSym, to: OriginalPath.self)
         return original(url as CFURL, nil)?.takeRetainedValue() as URL?
+    }
+
+    /// The mount point, if the app is on a mounted disk image (Hither.dmg).
+    static func diskImageVolume(of url: URL) -> URL? {
+        let parts = url.standardizedFileURL.pathComponents   // ["/", "Volumes", "Hither", "Hither.app"]
+        guard parts.count >= 3, parts[1] == "Volumes" else { return nil }
+        let volume = URL(fileURLWithPath: "/Volumes/\(parts[2])", isDirectory: true)
+        let values = try? volume.resourceValues(forKeys: [.volumeIsReadOnlyKey])
+        // Only a read-only volume: never eject someone's external drive.
+        guard values?.volumeIsReadOnly == true else { return nil }
+        return volume
+    }
+
+    /// This process is running from the disk image, so it can't be ejected yet.
+    /// A detached shell waits for us to quit and then ejects it.
+    static func ejectWhenQuit(_ volume: URL, log: EventLog) {
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/bin/sh")
+        p.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.5; done; sleep 1; /usr/bin/hdiutil detach \"$2\" -quiet || /usr/bin/hdiutil detach \"$2\" -force -quiet",
+                       "hither-eject", String(getpid()), volume.path]
+        do {
+            try p.run()
+            log.log("will eject \(volume.path)")
+        } catch {
+            log.log("couldn't eject \(volume.path): \(error)")
+        }
     }
 
     @discardableResult
