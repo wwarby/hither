@@ -39,3 +39,5 @@ Each item: note the seconds from the menu's "connected in N s" line.
 
 ## Updates
 - [ ] Check for Updates… says it's up to date (or offers the newer release).
+- [ ] Report an Issue… opens github.com/wwarby/hither/issues; hovering it
+      shows the best-endeavours note.
