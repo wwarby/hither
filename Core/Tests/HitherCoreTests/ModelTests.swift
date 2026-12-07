@@ -237,6 +237,12 @@ struct HelperProtocolTests {
         #expect(HelperCommand.parse(args) == nil)
     }
 
+    @Test(arguments: [(Int32(0x02), ClaimOutcome.noAnswer), (0x04, .noAnswer), (0x05, .noAnswer),
+                      (0x1F, .noAnswer), (-99, .noAnswer), (0x18, .failed), (0x06, .failed), (0, .connected)])
+    func mapsPairingStatus(status: Int32, expected: ClaimOutcome) {
+        #expect(ClaimOutcome.forPairingStatus(status, timeout: -99) == expected)
+    }
+
     @Test func decodesTheLastJSONLine() {
         let result = HelperClaimResult(outcome: .connected, detail: "paired", milliseconds: 1234)
         let output = "2026-12-07 noise from a framework\n" + HelperJSON.encode(result) + "\n"
