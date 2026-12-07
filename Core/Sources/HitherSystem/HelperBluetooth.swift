@@ -1,3 +1,4 @@
+@preconcurrency import CoreBluetooth
 import Foundation
 import HitherCore
 import IOBluetooth
@@ -9,10 +10,15 @@ import IOBluetooth
 public final class HelperBluetooth: BluetoothControlling {
     private let helperURL: URL
     private let log: EventLog
+    private let isAuthorized: () -> Bool
 
-    public init(helperURL: URL, log: EventLog) {
+    /// `isAuthorized` is injectable so tests can run stand-in helpers
+    /// without the test runner holding Bluetooth permission.
+    public init(helperURL: URL, log: EventLog,
+                isAuthorized: @escaping () -> Bool = { CBManager.authorization == .allowedAlways }) {
         self.helperURL = helperURL
         self.log = log
+        self.isAuthorized = isAuthorized
     }
 
     public func state(of address: String) -> LocalState {
@@ -40,7 +46,9 @@ public final class HelperBluetooth: BluetoothControlling {
         guard let out, let result = HelperJSON.decodeLast(HelperClaimResult.self, from: out) else {
             return HelperClaimResult(outcome: .failed, detail: "helper gave no answer", milliseconds: 0)
         }
-        if result.outcome != .noAnswer { log.log("claim \(address) \(mode.rawValue): \(result.outcome.rawValue) \(result.detail) \(result.milliseconds) ms") }
+        // Every pairing failure is logged with its raw code (the detail),
+        // retryable or not, so the real codes can be learnt on hardware.
+        if result.outcome != .noAnswer || result.detail.hasPrefix("pairing failed") { log.log("claim \(address) \(mode.rawValue): \(result.outcome.rawValue) \(result.detail) \(result.milliseconds) ms") }
         return result
     }
 
@@ -48,6 +56,12 @@ public final class HelperBluetooth: BluetoothControlling {
     /// or overran `timeout` (then it's killed). Cancelling the calling task
     /// interrupts the helper, which stops its page or pairing cleanly.
     private func run(_ command: HelperCommand, timeout: TimeInterval) async -> String? {
+        // The app asks for Bluetooth permission first; until it's granted
+        // the helper would only be refused (or abort), so don't start it.
+        guard isAuthorized() else {
+            log.log("helper \(command.arguments.first ?? "") skipped: Bluetooth permission not granted yet")
+            return nil
+        }
         let process = Process()
         process.executableURL = helperURL
         process.arguments = command.arguments

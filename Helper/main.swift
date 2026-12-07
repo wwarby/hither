@@ -28,8 +28,10 @@ guard let command = HelperCommand.parse(Array(CommandLine.arguments.dropFirst())
 }
 
 // Without Bluetooth permission IOBluetooth aborts the process; say so instead.
+// .notDetermined too: the app asks first, and the helper never runs before
+// the answer.
 switch CBManager.authorization {
-case .denied, .restricted:
+case .denied, .restricted, .notDetermined:
     emit(Failure(error: "Bluetooth permission denied"), exit: .notPermitted)
 default:
     break
@@ -169,10 +171,11 @@ func claim(_ address: String, mode: ClaimMode, answerWithin: TimeInterval) -> Ne
             pairing.stop()
             done(.failed, interrupt.requested ? "interrupted" : "pairing timed out")
         }
-        // 0x4 is a page timeout: asleep or held elsewhere.
+        // The detail carries the raw code so the app's log records every
+        // one; ClaimOutcome.forPairingStatus decides which are retryable.
         if status != kIOReturnSuccess {
             let code = String(UInt32(bitPattern: status), radix: 16)
-            done(status == 0x4 || status == 0x2 || status == kIOReturnTimeout ? .noAnswer : .failed, "pairing failed 0x\(code)")
+            done(ClaimOutcome.forPairingStatus(status, timeout: kIOReturnTimeout), "pairing failed 0x\(code)")
         }
         guard let paired = device(address), paired.isPaired() else { done(.failed, "pairing reported success but nothing is paired") }
         if !paired.isConnected() { _ = openConnection(address, within: 5) }

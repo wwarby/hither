@@ -79,6 +79,23 @@ public enum ClaimOutcome: String, Codable, Sendable, Equatable {
     case failed
 }
 
+extension ClaimOutcome {
+    /// What an IOBluetoothDevicePair error (an HCI status) means for a
+    /// switch. Codes that say "the device didn't take this pairing right
+    /// now" are retryable: page timeout and no connection (asleep, off, out
+    /// of range), authentication failure (still bonded to the other Mac,
+    /// which may let go any moment), unspecified (seen in blueutil reports
+    /// during the same hand-over), and a plain timeout. Anything else is a
+    /// real failure. Unconfirmed on hardware: the helper logs every raw code.
+    public static func forPairingStatus(_ status: Int32, timeout: Int32) -> ClaimOutcome {
+        switch status {
+        case 0: return .connected
+        case 0x02, 0x04, 0x05, 0x1F, timeout: return .noAnswer
+        default: return .failed
+        }
+    }
+}
+
 public struct HelperListResult: Codable, Sendable, Equatable {
     public var devices: [DeviceInfo]
     public var poweredOn: Bool

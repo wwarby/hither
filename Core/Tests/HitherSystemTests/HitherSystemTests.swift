@@ -140,7 +140,7 @@ struct HelperRunnerTests {
         """#
         try body.write(to: script, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: script.path)
-        let bt = HelperBluetooth(helperURL: script, log: Silent())
+        let bt = HelperBluetooth(helperURL: script, log: Silent(), isAuthorized: { true })
         let r = await bt.claim("aa-bb-cc-dd-ee-01", mode: .reconnect, answerWithin: 3)
         #expect(r.outcome == .connected)
         #expect(r.detail.contains("claim aa-bb-cc-dd-ee-01 --mode reconnect --answer-within 3.0"))
@@ -154,7 +154,7 @@ struct HelperRunnerTests {
         let script = dir.appendingPathComponent("hung-bt")
         try "#!/bin/sh\nsleep 100\n".write(to: script, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: script.path)
-        let bt = HelperBluetooth(helperURL: script, log: Silent())
+        let bt = HelperBluetooth(helperURL: script, log: Silent(), isAuthorized: { true })
         let started = Date()
         let r = await bt.list(extra: [])  // 10 s budget
         #expect(r == nil)
@@ -162,8 +162,25 @@ struct HelperRunnerTests {
     }
 
     @MainActor
+    @Test func neverRunsTheHelperBeforeBluetoothIsAllowed() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("hither-gate-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let marker = dir.appendingPathComponent("ran")
+        let script = dir.appendingPathComponent("hither-bt")
+        try "#!/bin/sh\ntouch '\(marker.path)'\n".write(to: script, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: script.path)
+        let bt = HelperBluetooth(helperURL: script, log: Silent(), isAuthorized: { false })
+        let listed = await bt.list(extra: [])
+        let claimed = await bt.claim("aa-bb-cc-dd-ee-01", mode: .pairFresh, answerWithin: 1)
+        #expect(listed == nil)
+        #expect(claimed.outcome == .failed)
+        #expect(!FileManager.default.fileExists(atPath: marker.path))
+    }
+
+    @MainActor
     @Test func aMissingHelperFailsCleanly() async {
-        let bt = HelperBluetooth(helperURL: URL(fileURLWithPath: "/nonexistent/hither-bt"), log: Silent())
+        let bt = HelperBluetooth(helperURL: URL(fileURLWithPath: "/nonexistent/hither-bt"), log: Silent(), isAuthorized: { true })
         let r = await bt.claim("aa-bb-cc-dd-ee-01", mode: .pairFresh, answerWithin: 1)
         #expect(r.outcome == .failed)
     }

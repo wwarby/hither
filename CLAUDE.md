@@ -12,7 +12,9 @@ A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Ma
 - `App/` is the menu bar app: `AppController` owns everything, `MenuContent` is the menu, `LinkView` the one-off linking window. `LSUIElement`: no Dock icon.
 - `project.yml` is the XcodeGen spec; never edit the generated project.
 
-## Bluetooth rules (measured on hardware; don't "simplify" them away)
+## Bluetooth rules (from research; confirm on hardware)
+
+These are assumptions from blueutil, Magic Switch and forum reports until the two-Mac checklist (`notes/manual-test-checklist.md`) confirms them; update this section with what's measured. Don't "simplify" them away without that evidence.
 
 - A Magic device keeps one pairing and ignores other Macs while its Mac is reachable, asleep included. The holder must forget it (`-remove`, private) before another Mac can pair it.
 - Never `openConnection` to an unpaired device: bluetoothd then pairs it itself and shows a "Connection Request" dialog. Pair with `IOBluetoothDevicePair`; reconnect with `openConnection` only when this Mac holds the pairing.
