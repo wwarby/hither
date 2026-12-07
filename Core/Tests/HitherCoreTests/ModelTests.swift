@@ -272,16 +272,32 @@ struct HelperProtocolTests {
 }
 
 struct InstallLocationTests {
-    let dir = "/Users/w/Library/Application Support/Hither"
+    let legacy = "/Users/w/Library/Application Support/Hither/Hither.app"
+    let apps = "/Applications"
 
-    @Test func movesAFreshDownloadIntoApplicationSupport() {
-        #expect(InstallLocation.decide(bundlePath: "/Users/w/Downloads/Hither.app", installDirectory: dir, environment: [:])
-                == .move(from: "/Users/w/Downloads/Hither.app", to: dir + "/Hither.app"))
-        #expect(InstallLocation.decide(bundlePath: "/Applications/Hither.app", installDirectory: dir, environment: [:])
-                == .move(from: "/Applications/Hither.app", to: dir + "/Hither.app"))
-        let translocated = "/private/var/folders/x/T/AppTranslocation/ABC/d/Hither.app"
-        #expect(InstallLocation.decide(bundlePath: translocated, installDirectory: dir, environment: [:])
-                == .move(from: "/var/folders/x/T/AppTranslocation/ABC/d/Hither.app", to: dir + "/Hither.app"))
+    func decide(_ path: String, legacyExists: Bool = false, env: [String: String] = [:]) -> InstallLocation.Decision {
+        InstallLocation.decide(bundlePath: path, legacyAppPath: legacy, applicationsDirectory: apps,
+                               legacyExists: legacyExists, environment: env)
+    }
+
+    @Test func aLegacyCopyMovesItselfToApplications() {
+        #expect(decide(legacy, legacyExists: true) == .moveToApplications(from: legacy, to: "/Applications/Hither.app"))
+        #expect(decide(legacy + "/", legacyExists: true) == .moveToApplications(from: legacy, to: "/Applications/Hither.app"))
+        #expect(InstallLocation.decide(bundlePath: legacy, legacyAppPath: legacy, applicationsDirectory: "/Users/w/Applications/",
+                                       legacyExists: true, environment: [:])
+                == .moveToApplications(from: legacy, to: "/Users/w/Applications/Hither.app"))
+    }
+
+    @Test func theApplicationsCopyRemovesALegacyCopy() {
+        #expect(decide("/Applications/Hither.app", legacyExists: true) == .removeLegacy(legacy))
+        #expect(decide("/Applications/Hither.app") == .stay)
+    }
+
+    @Test func otherCopiesStayWhereTheyAre() {
+        // Standard install: nothing moves itself; you drag it to Applications.
+        #expect(decide("/Volumes/Hither/Hither.app") == .stay)
+        #expect(decide("/Users/w/Downloads/Hither.app") == .stay)
+        #expect(decide("/private/var/folders/x/T/AppTranslocation/ABC/d/Hither.app") == .stay)
     }
 
     @Test func theInstalledCopyKnowsWhichCopyToWaitFor() {
@@ -293,10 +309,9 @@ struct InstallLocationTests {
         #expect(InstallLocation.relocatedFromPID(arguments: ["/x/Hither", InstallLocation.relocatedFromFlag, "-3"]) == nil)
     }
 
-    @Test func staysWhenInstalledBuiltOrToldTo() {
-        #expect(InstallLocation.decide(bundlePath: dir + "/Hither.app/", installDirectory: dir, environment: [:]) == .stay)
-        #expect(InstallLocation.decide(bundlePath: "/Users/w/GIT/hither/scratch/DerivedData/Build/Products/Debug/Hither.app", installDirectory: dir, environment: [:]) == .stay)
-        #expect(InstallLocation.decide(bundlePath: "/Users/w/Downloads/Hither.app", installDirectory: dir, environment: ["HITHER_NO_RELOCATE": "1"]) == .stay)
-        #expect(InstallLocation.decide(bundlePath: "/usr/local/bin/hither-bt", installDirectory: dir, environment: [:]) == .stay)
+    @Test func staysWhenBuiltOrToldTo() {
+        #expect(decide("/Users/w/GIT/hither/scratch/DerivedData/Build/Products/Debug/Hither.app", legacyExists: true) == .stay)
+        #expect(decide(legacy, legacyExists: true, env: ["HITHER_NO_RELOCATE": "1"]) == .stay)
+        #expect(decide("/usr/local/bin/hither-bt", legacyExists: true) == .stay)
     }
 }

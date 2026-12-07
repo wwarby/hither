@@ -4,9 +4,9 @@
 # Run it from a clean, up-to-date checkout of main after bumping
 # MARKETING_VERSION in project.yml (year.month.n). It uploads Hither.dmg,
 # which the README and website link to as releases/latest/download/Hither.dmg,
-# and Hither.zip, which Sparkle downloads for updates. The disk image holds
-# only the app, with no Applications shortcut: Hither installs itself into
-# Application Support when it's opened and then ejects the disk image.
+# and Hither.zip, which Sparkle downloads for updates. The disk image is the
+# standard kind, as Gloaming's and SpectraSpace's are: Hither on the left, an
+# Applications shortcut on the right, an arrow between them.
 #
 # The app and its hither-bt helper are signed with the Developer ID
 # certificate in the login Keychain and notarised by Apple, so they open
@@ -109,16 +109,16 @@ step "Zip the stapled app (for Sparkle updates)"
 ditto -c -k --sequesterRsrc --keepParent $APP $OUT/Hither.zip
 
 step "Disk image (for downloads)"
-# Like SpectraSpace's: a styled Finder window with a HiDPI background, set up
-# by Finder itself on a writable image, then compressed. Just the app (it
-# installs itself), centred above the "Double-click Hither to install" line
-# in the background. Keep WINDOW and ICON_AT in step with
-# scripts/make-dmg-background.py.
-WINDOW=(660 400); ICON_AT=(330 168); ICON_SIZE=128
+# Drag to Applications, like Gloaming's and SpectraSpace's: a styled Finder
+# window with a HiDPI background (the Studio wash and a blue arrow), set up by
+# Finder itself on a writable image, then compressed. Keep WINDOW, APP_AT and
+# APPS_AT in step with scripts/make-dmg-background.py.
+WINDOW=(660 400); APP_AT=(180 180); APPS_AT=(480 180); ICON_SIZE=128
 TITLE_BAR=32   # Finder's bounds include the title bar; the background fills what's below it.
 DMG_SRC=$OUT/dmg
 mkdir -p $DMG_SRC/.background
 ditto $APP $DMG_SRC/Hither.app
+ln -s /Applications $DMG_SRC/Applications
 tiffutil -cathidpicheck scripts/dmg/background.png scripts/dmg/background@2x.png -out $DMG_SRC/.background/background.tiff
 hdiutil create -volname Hither -srcfolder $DMG_SRC -fs HFS+ -format UDRW -ov $OUT/Hither-rw.dmg -quiet
 DMG_MOUNT=$(hdiutil attach -readwrite -noverify -noautoopen $OUT/Hither-rw.dmg | sed -nE 's#^/dev/[^[:space:]]+[[:space:]]+Apple_HFS[[:space:]]+(.*)$#\1#p' | head -1)
@@ -135,13 +135,17 @@ tell application "Finder"
     set statusbar visible of container window to false
     -- The path bar follows the user's global Finder setting unless turned off per window.
     set pathbar visible of container window to false
+    try
+      set sidebar width of container window to 0
+    end try
     set the bounds of container window to {200, 120, $((200 + WINDOW[1])), $((120 + WINDOW[2] + TITLE_BAR))}
     set opts to the icon view options of container window
     set arrangement of opts to not arranged
     set icon size of opts to $ICON_SIZE
     set text size of opts to 13
     set background picture of opts to file ".background:background.tiff"
-    set position of item "Hither.app" of container window to {${ICON_AT[1]}, ${ICON_AT[2]}}
+    set position of item "Hither.app" of container window to {${APP_AT[1]}, ${APP_AT[2]}}
+    set position of item "Applications" of container window to {${APPS_AT[1]}, ${APPS_AT[2]}}
     update without registering applications
     delay 1
     close

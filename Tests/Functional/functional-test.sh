@@ -11,14 +11,15 @@
 # and trackpad keep working throughout. Default 3 release/pull cycles.
 #
 # Checks: the bundle is menu-bar only and signed, with its helper; the app
-# runs from ~/Library/Application Support/Hither; release forgets the
+# runs from /Applications; release forgets the
 # keyboard within seconds; pull pairs and connects it again, timed; a pull
-# when it's already here changes nothing; a copy opened from elsewhere
-# installs itself and quits; the log records every step.
+# when it's already here changes nothing; an old self-installed copy moves
+# itself to Applications and is deleted; the log records every step.
 set -u
 CYCLES=${1:-3}
 BID=com.wwarby.hither
-APP="$HOME/Library/Application Support/Hither/Hither.app"
+APP=/Applications/Hither.app
+[[ -d $APP ]] || APP=$HOME/Applications/Hither.app
 OUT=${0:A:h:h:h}/scratch/functional
 mkdir -p $OUT
 LOG="$HOME/Library/Logs/Hither/Hither.log"
@@ -67,7 +68,45 @@ plutil -extract LSUIElement raw "$APP/Contents/Info.plist" 2>/dev/null | grep -q
 codesign --verify --deep --strict "$APP" 2>/dev/null && pass "signature valid" || fail "signature valid"
 [[ ! -e /Applications/Hither.app ]] && pass "nothing in /Applications" || fail "nothing in /Applications"
 pgrep -f "$APP/Contents/MacOS/Hither" >/dev/null || { open -g "$APP"; sleep 3 }
-pgrep -f "$APP/Contents/MacOS/Hither" >/dev/null && pass "running from Application Support" || fail "running from Application Support"
+pgrep -f "$APP/Contents/MacOS/Hither" >/dev/null && pass "running from Applications" || fail "running from Applications"
+
+# 2. Start from here
+if [[ $(kb_state) != connected ]]; then
+  open -g "hither://pull"
+  wait_state connected 60 >/dev/null || { fail "keyboard here to start with"; exit 1 }
+fi
+pass "keyboard connected here"
+
+# 3. Release and pull, timed
+for i in $(seq 1 $CYCLES); do
+  open -g "hither://release"
+  if t=$(wait_state none 10); then pass "cycle $i: release forgot the keyboard in $t s"; else fail "cycle $i: release"; fi
+  print "  tap Shift on the Magic Keyboard…"
+  open -g "hither://pull"
+  if t=$(wait_state connected 60); then pass "cycle $i: pull connected it in $t s"; else fail "cycle $i: pull within 60 s"; fi
+  sleep 2
+done
+
+# 4. Pull when it's already here does nothing
+open -g "hither://pull"; sleep 3
+[[ $(kb_state) == connected ]] && pass "pull when already here leaves it alone" || fail "pull when already here"
+
+# 5. Moving across: an old self-installed copy (in a scratch "Application
+#    Support") moves itself to a scratch "Applications", and the new copy
+#    deletes the old one.
+osascript -e "tell application id \"$BID\" to quit" >/dev/null 2>&1; sleep 2
+TMPHOME=$(mktemp -d); TMPAPPS=$(mktemp -d)
+ditto "$APP" "$TMPHOME/Hither.app"
+open -g --env HITHER_HOME=$TMPHOME --env HITHER_APPLICATIONS=$TMPAPPS "$TMPHOME/Hither.app"
+for _ in {1..60}; do [[ -d $TMPAPPS/Hither.app && ! -d $TMPHOME/Hither.app ]] && break; sleep 0.25; done
+sleep 2
+[[ -d $TMPAPPS/Hither.app ]] && pass "an old copy moves itself to Applications" || fail "an old copy moves itself to Applications"
+[[ ! -d $TMPHOME/Hither.app ]] && pass "the new copy deletes the old one" || fail "the new copy deletes the old one"
+pgrep -f "$TMPAPPS/Hither.app/Contents/MacOS/Hither" >/dev/null && pass "the moved copy is running" || fail "the moved copy is running"
+pkill -f "$TMPAPPS/Hither.app/Contents/MacOS/Hither" 2>/dev/null; sleep 1
+rm -rf $TMPHOME $TMPAPPS
+open -g "$APP"; sleep 3 }
+pgrep -f "$APP/Contents/MacOS/Hither" >/dev/null && pass "running from Applications" || fail "running from Applications"
 
 # 2. Start from here
 if [[ $(kb_state) != connected ]]; then
