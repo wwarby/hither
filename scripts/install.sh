@@ -1,8 +1,8 @@
 #!/bin/zsh
 # Installs a built Hither.app (or the app inside a release dmg or zip) and launches
-# it. Hither lives in ~/Library/Application Support/Hither, not
-# /Applications: opened from anywhere else it moves itself there, so this
-# just quits any running copy and opens the new one.
+# it from /Applications, as dragging it there from the disk image would. On
+# its first launch there it quits and deletes any old copy in
+# ~/Library/Application Support/Hither.
 #
 #   scripts/install.sh scratch/release/Hither.dmg
 #   scripts/install.sh scratch/release/Hither.zip
@@ -34,10 +34,11 @@ if pgrep -xq Hither; then
   for _ in {1..20}; do pgrep -xq Hither || break; sleep 0.25; done
 fi
 
-# Copy to a neutral place first: the app relocates itself from there.
-STAGE=$(mktemp -d)/Hither.app
-ditto $APP $STAGE
-open $STAGE
-DEST="$HOME/Library/Application Support/Hither/Hither.app"
-for _ in {1..40}; do [[ -d $DEST ]] && pgrep -xq Hither && break; sleep 0.25; done
+DEST=/Applications/Hither.app
+[[ -w /Applications ]] || DEST=$HOME/Applications/Hither.app
+mkdir -p ${DEST:h}
+rm -rf $DEST
+ditto $APP $DEST
+open $DEST
+for _ in {1..40}; do pgrep -xq Hither && break; sleep 0.25; done
 print "Installed $(defaults read "$DEST/Contents/Info" CFBundleShortVersionString) to $DEST"

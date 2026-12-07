@@ -38,25 +38,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // Opened from Downloads or a zip: install into Application Support,
-        // start that copy, quit this one.
-        if SelfInstaller.relocateIfNeeded(log: controller.log) {
+        // The old self-installed copy (updated in place by Sparkle) moves
+        // itself to Applications, starts that copy and quits.
+        if SelfInstaller.moveLegacyCopyIfNeeded(log: controller.log) {
             relocating = true
             NSApp.terminate(nil)
             return
         }
-        // Just installed by the copy that's still quitting (from the disk
-        // image or Downloads): wait for it first, or the single-instance
-        // check below would see it and quit this, the copy that should stay.
-        let installer = InstallLocation.relocatedFromPID(arguments: ProcessInfo.processInfo.arguments)
+        // Started by that moving copy: wait for it to quit first, or the
+        // single-instance check below would see it and quit this copy.
+        let mover = InstallLocation.relocatedFromPID(arguments: ProcessInfo.processInfo.arguments)
         Task { @MainActor in
-            if let installer { await Self.waitForExit(of: installer, upTo: 15) }
+            if let mover { await Self.waitForExit(of: mover, upTo: 15) }
+            // An old copy in Application Support: quit it, remove its login
+            // item and delete it, before it counts as a second Hither.
+            let removedLegacy = await SelfInstaller.removeLegacyCopyIfPresent(log: controller.log)
             if AppController.anotherInstanceIsRunning() {
                 NSApp.terminate(nil)
                 return
             }
             _ = updater
             controller.start()
+            if removedLegacy { controller.setLaunchAtLogin(true) }
         }
     }
 

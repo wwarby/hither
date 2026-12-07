@@ -6,7 +6,8 @@ Run before each release, with the release build installed on **both** Macs
 Each item: note the seconds from the menu's "connected in N s" line.
 
 ## Install
-- [ ] Download Hither.dmg in Safari, open it and double-click Hither: no Gatekeeper warning, the disk image ejects itself, the app appears in `~/Library/Application Support/Hither`, no Dock icon, keyboard icon in the menu bar.
+- [ ] Download Hither.dmg in Safari and open it: styled window, Hither on the left, Applications on the right, no toolbar. Drag to Applications, open from there: no Gatekeeper warning, no Dock icon, keyboard icon in the menu bar, listed in Login Items.
+- [ ] Upgrade from 2026.12.3 (installed in `~/Library/Application Support/Hither`): Check for Updates installs the new version, which moves to /Applications, deletes the old app (link.json stays, still linked) and is the one in Login Items.
 - [ ] Bluetooth permission prompt appears once; Local Network prompt appears once (macOS 15+).
 - [ ] Launch at Login is ticked; log out and in: it starts.
 - [ ] Opening a second copy quits the second copy.
