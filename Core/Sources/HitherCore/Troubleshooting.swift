@@ -45,15 +45,25 @@ public enum Troubleshooting {
         let isKeyboard = devices.contains { $0.kind == .keyboard }
         var steps: [Step] = []
 
+        let powerCycleDetail: String = switch (one, isKeyboard) {
+        case (true, true):
+            String(localized: "Use the switch on the back edge, wait a moment, then press a key. After being let go for more than about 30 seconds, the \(noun) stops answering until it's restarted.", bundle: .module,
+                   comment: "Troubleshooting step detail for a keyboard. Argument: the device in a sentence.")
+        case (true, false):
+            String(localized: "Use the switch on the underside, wait a moment, then click. After being let go for more than about 30 seconds, the \(noun) stops answering until it's restarted.", bundle: .module,
+                   comment: "Troubleshooting step detail for a mouse or trackpad. Argument: the device in a sentence.")
+        case (false, true):
+            String(localized: "Use the switch on each: the keyboard's is on its back edge, the others' underneath. Wait a moment, then press a key. After being let go for more than about 30 seconds, the \(noun) stop answering until they're restarted.", bundle: .module,
+                   comment: "Troubleshooting step detail for a keyboard and other devices. Argument: devices in a sentence, e.g. 'keyboard and mouse'.")
+        case (false, false):
+            String(localized: "Use the switch on the underside of each, wait a moment, then click. After being let go for more than about 30 seconds, the \(noun) stop answering until they're restarted.", bundle: .module,
+                   comment: "Troubleshooting step detail for several mice or trackpads. Argument: devices in a sentence.")
+        }
         let powerCycle = Step(
             kind: .powerCycle,
             title: String(localized: "Switch the \(noun) off and on", bundle: .module,
                           comment: "Troubleshooting step title. Argument: devices in a sentence, e.g. 'keyboard and mouse'."),
-            detail: isKeyboard
-                ? String(localized: "Use the switch on the back edge, wait a moment, then press a key. After being let go for more than about 30 seconds, the \(noun) stops answering until it's restarted.", bundle: .module,
-                         comment: "Troubleshooting step detail when a keyboard is involved. Argument: devices in a sentence.")
-                : String(localized: "Use the switch on the underside, wait a moment, then click. After being let go for more than about 30 seconds, the \(noun) stops answering until it's restarted.", bundle: .module,
-                         comment: "Troubleshooting step detail for a mouse or trackpad. Argument: devices in a sentence."))
+            detail: powerCycleDetail)
         if probablyQuiet {
             steps.append(powerCycle)
         } else {
@@ -82,8 +92,11 @@ public enum Troubleshooting {
                 title: one
                     ? String(localized: "Free it on your other Mac", bundle: .module, comment: "Troubleshooting step title. One device.")
                     : String(localized: "Free them on your other Mac", bundle: .module, comment: "Troubleshooting step title. Several devices."),
-                detail: String(localized: "While another Mac has the \(noun), even asleep, the \(noun) ignores this one. If your other Mac is nearby, wake it and choose Let Go in Hither's menu there. If it's off or away, use the cable below. (Linking your Macs makes this automatic when both are awake.)", bundle: .module,
-                               comment: "Troubleshooting step detail. Both arguments: devices in a sentence. 'Let Go' is a menu item.")))
+                detail: one
+                    ? String(localized: "While another Mac has the \(noun), even asleep, the \(noun) ignores this one. If your other Mac is nearby, wake it and choose Let Go in Hither's menu there. If it's off or away, use the cable below. (Linking your Macs makes this automatic when both are awake.)", bundle: .module,
+                             comment: "Troubleshooting step detail. Both arguments: the device in a sentence. 'Let Go' is a menu item.")
+                    : String(localized: "While another Mac has the \(noun), even asleep, the \(noun) ignore this one. If your other Mac is nearby, wake it and choose Let Go in Hither's menu there. If it's off or away, use the cable below. (Linking your Macs makes this automatic when both are awake.)", bundle: .module,
+                             comment: "Troubleshooting step detail. Both arguments: devices in a sentence. 'Let Go' is a menu item.")))
         case .unreachable(let name):
             steps.append(Step(
                 kind: .otherMac,
@@ -113,8 +126,21 @@ public enum Troubleshooting {
         steps.append(Step(
             kind: .settings,
             title: String(localized: "Still nothing?", bundle: .module, comment: "Troubleshooting last step title."),
-            detail: String(localized: "Open Bluetooth settings. If the \(noun) is listed, click Connect. If it isn't, switch it off and on and look under Nearby Devices.", bundle: .module,
-                           comment: "Troubleshooting last step detail. Argument: devices in a sentence. 'Connect' and 'Nearby Devices' are System Settings labels.")))
+            detail: one
+                ? String(localized: "Open Bluetooth settings. If the \(noun) is listed, click Connect. If it isn't, switch it off and on and look under Nearby Devices.", bundle: .module,
+                         comment: "Troubleshooting last step detail. Argument: the device in a sentence. 'Connect' and 'Nearby Devices' are System Settings labels.")
+                : String(localized: "Open Bluetooth settings and click Connect beside each of the \(noun). If one isn't listed, switch it off and on and look under Nearby Devices.", bundle: .module,
+                         comment: "Troubleshooting last step detail. Argument: devices in a sentence. 'Connect' and 'Nearby Devices' are System Settings labels.")))
         return steps
+    }
+
+    /// The line above the steps while Hither is still trying by itself. Once
+    /// it has stopped, the status says to click Try Again instead, so there's
+    /// no line: "keeps trying" would contradict it.
+    public static func intro(isTrying: Bool) -> String? {
+        isTrying
+            ? String(localized: "Work down this list. Hither keeps trying the whole time, so there's nothing to click after each step.", bundle: .module,
+                     comment: "Troubleshooting window, above the steps, while Hither is still trying to connect.")
+            : nil
     }
 }

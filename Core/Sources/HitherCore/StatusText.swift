@@ -74,7 +74,9 @@ public enum StatusText {
             case .pressAKey:
                 return waiting.contains { $0.kind == .keyboard }
                     ? String(localized: "Press a key on the keyboard to wake it", bundle: .module, comment: "Menu hint while connecting.")
-                    : String(localized: "Click the \(noun) to wake it", bundle: .module, comment: "Menu hint while connecting. Argument: devices in a sentence.")
+                    : waiting.count == 1
+                        ? String(localized: "Click the \(noun) to wake it", bundle: .module, comment: "Menu hint while connecting. Argument: the device in a sentence.")
+                        : String(localized: "Click the \(noun) to wake them", bundle: .module, comment: "Menu hint while connecting. Argument: devices in a sentence.")
             case .powerCycle:
                 return String(localized: "Still waiting. Switch the \(noun) off and on", bundle: .module,
                               comment: "Menu hint while connecting. Argument: devices in a sentence.")
