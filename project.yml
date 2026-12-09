@@ -4,6 +4,10 @@ options:
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
+  # English only for now; every user-facing string goes through
+  # App/Localizable.xcstrings, App/InfoPlist.xcstrings (Info.plist text) and
+  # Core's Localizable.xcstrings. scripts/sync-strings.sh refreshes them.
+  developmentLanguage: en
 
 packages:
   Core:
@@ -29,6 +33,8 @@ settings:
     # number is set by scripts/release.sh from the UTC build time.
     MARKETING_VERSION: "2026.12.6"
     CURRENT_PROJECT_VERSION: 1
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
 
 targets:
   Hither:
@@ -77,6 +83,39 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.wwarby.hither
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
+    scheme:
+      testTargets:
+        - HitherAppTests
+
+  # Snapshot tests of the windows (Tests/AppTests, references in
+  # Tests/Snapshots). Not hosted in the app, which would start Hither (and
+  # quit at once if an installed copy is running): the window sources are
+  # compiled in directly, without the @main app and the menu.
+  HitherAppTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: App
+        excludes:
+          - HitherApp.swift
+          - MenuContent.swift
+          - "*.xcassets"
+          - "*.xcstrings"
+      - path: Tests/AppTests
+    dependencies:
+      - package: Core
+        product: HitherCore
+      - package: Core
+        product: HitherSystem
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wwarby.hither.apptests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: NO
+        # The pixel comparer loops over every pixel: optimise it even in Debug.
+        SWIFT_OPTIMIZATION_LEVEL: -O
 
   HitherBluetoothHelper:
     type: tool

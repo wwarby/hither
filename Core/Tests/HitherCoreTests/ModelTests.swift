@@ -55,6 +55,13 @@ struct DeviceKindTests {
         #expect([mouse, keyboard].spokenList == "Keyboard and Mouse")
         let pad = ManagedDevice(address: "aa-bb-cc-dd-ee-03", name: "Pad", kind: .trackpad)
         #expect([pad, mouse, keyboard].spokenList == "Keyboard, Mouse and Trackpad")
+        #expect([pad, mouse, keyboard].spokenListInSentence == "keyboard, mouse and trackpad")
+        #expect([mouse, mouse].spokenListInSentence == "mouse")
+    }
+
+    @Test func untestedKindsAreMarkedInTheirName() {
+        #expect(keyboard.displayName == "Magic Keyboard")
+        #expect(ManagedDevice(address: "aa-bb-cc-dd-ee-03", name: "Pad", kind: .trackpad).displayName == "Pad (untested)")
     }
 }
 
@@ -221,6 +228,8 @@ struct StatusTextTests {
         #expect(StatusText.progress(.pulling(waitingFor: [keyboard], hint: .none), peerName: nil) == "Connecting keyboard…")
         #expect(StatusText.progress(.pulling(waitingFor: [keyboard], hint: .pressAKey), peerName: nil) == "Press a key on the keyboard to wake it")
         #expect(StatusText.progress(.pulling(waitingFor: [mouse], hint: .pressAKey), peerName: nil) == "Click the mouse to wake it")
+        let pad = ManagedDevice(address: "aa-bb-cc-dd-ee-03", name: "Pad", kind: .trackpad)
+        #expect(StatusText.progress(.pulling(waitingFor: [mouse, pad], hint: .pressAKey), peerName: nil) == "Click the mouse and trackpad to wake them")
         #expect(StatusText.progress(.pulling(waitingFor: [keyboard], hint: .powerCycle), peerName: nil) == "Still waiting. Switch the keyboard off and on")
         #expect(StatusText.progress(.releasing, peerName: nil) == "Letting go…")
     }
@@ -321,6 +330,29 @@ struct InstallLocationTests {
 }
 
 struct TroubleshootingTests {
+    @Test func severalDevicesGetPluralWording() {
+        let detail = { (devices: [ManagedDevice], kind: Troubleshooting.Step.Kind) in
+            Troubleshooting.steps(for: devices, otherMac: .notLinked).first { $0.kind == kind }?.detail ?? ""
+        }
+        let both = [keyboard, mouse]
+        #expect(detail(both, .powerCycle).contains("the keyboard and mouse stop answering until they're restarted"))
+        #expect(detail(both, .powerCycle).contains("the keyboard's is on its back edge"))
+        #expect(detail(both, .otherMac).contains("the keyboard and mouse ignore this one"))
+        #expect(detail(both, .settings) == "Open Bluetooth settings and click Connect beside each of the keyboard and mouse. If one isn't listed, switch it off and on and look under Nearby Devices.")
+        let pad = ManagedDevice(address: "aa-bb-cc-dd-ee-03", name: "Pad", kind: .trackpad)
+        #expect(detail([mouse, pad], .powerCycle).hasPrefix("Use the switch on the underside of each"))
+        #expect(detail([mouse, pad], .powerCycle).contains("the mouse and trackpad stop answering"))
+        // One device keeps the singular wording.
+        #expect(detail([keyboard], .powerCycle).contains("the keyboard stops answering until it's restarted"))
+        #expect(detail([keyboard], .otherMac).contains("the keyboard ignores this one"))
+        #expect(detail([mouse], .settings).hasPrefix("Open Bluetooth settings. If the mouse is listed, click Connect."))
+    }
+
+    @Test func introOnlyPromisesTryingWhileHitherIsTrying() {
+        #expect(Troubleshooting.intro(isTrying: true)?.contains("keeps trying") == true)
+        #expect(Troubleshooting.intro(isTrying: false) == nil)
+    }
+
     @Test func stepsFollowWhatHitherKnowsAboutTheOtherMac() {
         let kinds = { (o: Troubleshooting.OtherMac) in Troubleshooting.steps(for: [keyboard], otherMac: o).map(\.kind) }
         #expect(kinds(.notLinked) == [.wake, .otherMac, .powerCycle, .cable, .settings])

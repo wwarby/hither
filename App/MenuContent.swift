@@ -51,7 +51,8 @@ struct MenuContent: View {
                     .disabled(!controller.bluetoothAllowed)
             }
             if controller.isLinked {
-                Button("Send to \(controller.peerName ?? "Other Mac")") { controller.sendToOtherMac() }
+                Button(controller.peerName.map { String(localized: "Send to \($0)", comment: "Menu item. Argument: the other Mac's name.") }
+                       ?? String(localized: "Send to Other Mac", comment: "Menu item, when the other Mac's name isn't known.")) { controller.sendToOtherMac() }
                     .disabled(controller.pairedHere.isEmpty)
             } else {
                 Button("Let Go") { controller.letGo() }
@@ -65,7 +66,7 @@ struct MenuContent: View {
 
         Menu("Devices") {
             ForEach(deviceChoices) { d in
-                Toggle(d.kind.isTested ? d.name : "\(d.name) (untested)", isOn: Binding(
+                Toggle(d.displayName, isOn: Binding(
                     get: { controller.settings.devices.contains { $0.address == d.address } },
                     set: { controller.setManaged(d, $0) }))
             }

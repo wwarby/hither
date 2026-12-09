@@ -14,6 +14,13 @@ public final class NearbyLink {
         public let check: String
         /// The owner clicked Link for this Mac over there.
         public let theyConfirmed: Bool
+
+        public init(id: String, name: String, check: String, theyConfirmed: Bool) {
+            self.id = id
+            self.name = name
+            self.check = check
+            self.theyConfirmed = theyConfirmed
+        }
     }
 
     public private(set) var found: [Found] = []
