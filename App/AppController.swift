@@ -207,6 +207,13 @@ final class AppController: NSObject, ObservableObject {
         return false
     }
 
+    /// Past the point where a key press helps (about 30 s after a release).
+    var deviceProbablyQuiet: Bool {
+        if case .pulling(_, hint: .powerCycle) = phase { return true }
+        if case .gaveUp? = lastResult, phase == .idle { return true }
+        return false
+    }
+
     var otherMacForTroubleshooting: Troubleshooting.OtherMac {
         guard isLinked else { return .notLinked }
         let name = peerName ?? "Your other Mac"

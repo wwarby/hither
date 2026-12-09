@@ -20,7 +20,8 @@ struct TroubleshootView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 12) {
-                    let steps = Troubleshooting.steps(for: devices, otherMac: controller.otherMacForTroubleshooting)
+                    let steps = Troubleshooting.steps(for: devices, otherMac: controller.otherMacForTroubleshooting,
+                                                      probablyQuiet: controller.deviceProbablyQuiet)
                     ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
                         stepRow(index + 1, step)
                     }

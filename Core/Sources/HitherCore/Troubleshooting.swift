@@ -31,15 +31,25 @@ public enum Troubleshooting {
         case doesNotHold(name: String)
     }
 
-    public static func steps(for devices: [ManagedDevice], otherMac: OtherMac) -> [Step] {
+    /// `probablyQuiet`: the device has most likely been left alone for 30 s
+    /// or more since a Mac let go of it. Then switching it off and on comes
+    /// first and "press a key" is dropped: measured, a key press doesn't
+    /// wake it by then.
+    public static func steps(for devices: [ManagedDevice], otherMac: OtherMac, probablyQuiet: Bool = false) -> [Step] {
         let noun = devices.spokenList.lowercased()
         let it = devices.count == 1 ? "it" : "them"
         let isKeyboard = devices.contains { $0.kind == .keyboard }
         var steps: [Step] = []
 
-        steps.append(Step(kind: .wake,
-                          title: isKeyboard ? "Press a key" : "Click or touch the \(noun)",
-                          detail: "Bluetooth devices doze off to save power, and only answer once they're woken."))
+        let powerCycle = Step(kind: .powerCycle, title: "Switch the \(noun) off and on",
+                              detail: "Use the switch on the \(isKeyboard ? "back edge" : "underside"), wait a moment, then \(isKeyboard ? "press a key" : "click"). After being let go for more than about 30 seconds, the \(noun) stops answering until it's restarted.")
+        if probablyQuiet {
+            steps.append(powerCycle)
+        } else {
+            steps.append(Step(kind: .wake,
+                              title: isKeyboard ? "Press a key" : "Click or touch the \(noun)",
+                              detail: "Bluetooth devices doze off to save power, and only answer once they're woken."))
+        }
 
         switch otherMac {
         case .holds(let name):
@@ -55,8 +65,7 @@ public enum Troubleshooting {
             break
         }
 
-        steps.append(Step(kind: .powerCycle, title: "Switch the \(noun) off and on",
-                          detail: "Use the switch on the \(isKeyboard ? "back edge" : "underside"), wait a moment, then \(isKeyboard ? "press a key" : "click"). After being let go for more than about 30 seconds, the \(noun) stops answering until it's restarted."))
+        if !probablyQuiet { steps.append(powerCycle) }
 
         steps.append(Step(kind: .cable, title: "Plug \(it) into this Mac with \(devices.count == 1 ? "its" : "their") cable",
                           detail: "A few seconds on the cable pairs the \(noun) with this Mac, whatever any other Mac is doing: even one that's asleep with \(it), switched off, or in a bag at work. Then unplug \(it)."))

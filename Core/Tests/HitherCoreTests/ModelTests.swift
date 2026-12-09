@@ -329,4 +329,13 @@ struct TroubleshootingTests {
         #expect(both[3].title == "Plug them into this Mac with their cable")
         #expect(Troubleshooting.steps(for: [mouse], otherMac: .notLinked)[0].title.hasPrefix("Click"))
     }
+
+    @Test func aDeviceLeftAloneIsSwitchedOffAndOnFirst() {
+        let kinds = { (o: Troubleshooting.OtherMac) in
+            Troubleshooting.steps(for: [keyboard], otherMac: o, probablyQuiet: true).map(\.kind)
+        }
+        #expect(kinds(.doesNotHold(name: "Work")) == [.powerCycle, .cable, .settings])
+        #expect(kinds(.unreachable(name: "Work")) == [.powerCycle, .otherMac, .cable, .settings])
+        #expect(Troubleshooting.steps(for: [keyboard], otherMac: .notLinked, probablyQuiet: true)[0].title == "Switch the keyboard off and on")
+    }
 }
