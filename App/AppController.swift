@@ -36,6 +36,18 @@ final class AppController: NSObject, ObservableObject {
     @Published private(set) var peerVia: PeerTransportKind?
     @Published private(set) var peerName: String?
     @Published private(set) var isLinked = false
+    /// A code is on screen or being typed, and the other Mac hasn't answered yet.
+    @Published private(set) var isTryingCode = false
+    /// Macs found by nearby linking, while the link window is looking.
+    @Published private(set) var nearbyFound: [NearbyLink.Found] = []
+    @Published private(set) var nearbyConfirmed: String?
+    enum NearbyOutcome: Equatable { case linking(String), linked(String), failed(String) }
+    /// After both Macs clicked Link: how the new link is going.
+    @Published var nearbyOutcome: NearbyOutcome?
+    /// Bumped each time the menu opens the link window, so it starts afresh
+    /// even if SwiftUI kept the old window's state.
+    @Published private(set) var linkWindowOpenings = 0
+    func openingLinkWindow() { linkWindowOpenings += 1 }
     @Published private(set) var launchAtLogin = false
     @Published private(set) var bluetoothAllowed = CBManager.authorization == .allowedAlways
     @Published private(set) var bluetoothOn = true
@@ -43,6 +55,8 @@ final class AppController: NSObject, ObservableObject {
     let log = HitherLog(category: "app")
     let bluetooth: HelperBluetooth
     let link: PeerLink
+    /// Linking without a code, while the link window is open.
+    let nearby: NearbyLink
     let coordinator: SwitchCoordinator
     private let power = PowerMonitor()
     private var permissionProbe: CBCentralManager?
@@ -67,6 +81,11 @@ final class AppController: NSObject, ObservableObject {
         link = PeerLink(myName: name, instanceID: instance,
                         transports: [LANTransport(instanceID: instance, log: log), BLETransport(log: log)],
                         store: LinkStore(), log: log)
+        nearby = NearbyLink(myName: name, instanceID: instance,
+                            transports: [LANTransport(instanceID: instance, log: log,
+                                                      defaults: UserDefaults(suiteName: "com.wwarby.hither.pairing") ?? .standard),
+                                         BLETransport(log: log, partnerKey: "ble.pairingPartner")],
+                            log: log)
         coordinator = SwitchCoordinator(bluetooth: bluetooth, peer: link, clock: SystemClock(), sleeper: TaskSleeper(), log: log)
         super.init()
     }
@@ -84,6 +103,27 @@ final class AppController: NSObject, ObservableObject {
             guard let self else { return PeerResponse(re: request.id, ok: false, from: "", ts: 0) }
             return await self.coordinator.handle(request, devices: self.settings.devices, myName: self.link.myName,
                                                  now: Date().timeIntervalSince1970)
+        }
+        link.onLinked = { [weak self] name in
+            guard let self else { return }
+            self.isTryingCode = false
+            self.isLinked = true
+            self.peerName = name
+            Task { await self.sayHello() }
+        }
+        nearby.onChange = { [weak self] in
+            guard let self else { return }
+            self.nearbyFound = self.nearby.found
+            self.nearbyConfirmed = self.nearby.confirmed
+        }
+        nearby.onAgreed = { [weak self] key, name in
+            guard let self else { return }
+            self.nearbyOutcome = .linking(name)
+            Task {
+                let linked = await self.tryKey(key)
+                guard self.nearbyOutcome == .linking(name) else { return }
+                self.nearbyOutcome = linked ? .linked(self.peerName ?? name) : .failed(name)
+            }
         }
         link.onPeerInfo = { [weak self] name, known in
             guard let self else { return }
@@ -172,15 +212,80 @@ final class AppController: NSObject, ObservableObject {
 
     func setLetGoWhenAsleep(_ on: Bool) { settings.letGoWhenAsleep = on }
 
-    func linkWith(_ code: LinkCode) async -> PeerSendResult {
-        link.link(with: code)
-        isLinked = true
-        return await sayHello()
+    /// Starts looking for a nearby Mac with its link window open. The link's
+    /// own transports pause meanwhile (one Bluetooth advert at a time).
+    func startNearby() {
+        nearbyOutcome = nil
+        guard !nearby.isRunning, !link.isTrying else { return }
+        link.stop()
+        nearby.start()
+    }
+
+    func stopNearby() {
+        guard nearby.isRunning else { return }
+        nearby.stop()
+        nearbyFound = []
+        nearbyConfirmed = nil
+        if !link.isTrying { link.start() }
+    }
+
+    /// The owner checked the number and clicked Link for this Mac.
+    func confirmNearby(_ id: String) { nearby.confirm(id) }
+
+    /// Shows a code here: it's tried, and saved when the other Mac types it.
+    func showCode(_ code: LinkCode) {
+        beginTrying(LinkKey(code: code))
+    }
+
+    /// Tries a code typed here. True once linked.
+    func enterCode(_ code: LinkCode) async -> Bool {
+        await tryKey(LinkKey(code: code))
+    }
+
+    /// Tries a new key for up to `patience` seconds, saying hello until the
+    /// other Mac answers. True once linked; otherwise the old link is back.
+    func tryKey(_ key: LinkKey, patience: TimeInterval = 20) async -> Bool {
+        beginTrying(key)
+        let deadline = Date().addingTimeInterval(patience)
+        while link.isTrying, link.key == key, !Task.isCancelled {
+            if case .reply = await sayHello() { return true }
+            guard Date() < deadline else { break }
+            try? await Task.sleep(for: .seconds(1))
+        }
+        if link.isTrying, link.key == key { cancelLinking() }
+        return isLinked && link.key == key
+    }
+
+    /// Gives up on a new link the other Mac never answered; any earlier link stays.
+    func cancelLinking() {
+        guard link.isTrying else { return }
+        link.cancelTrying()
+        isTryingCode = false
+        isLinked = link.isLinked
+        peerName = link.peerName
+        peerHeld = nil
+        peerVia = nil
+        if isLinked { Task { await sayHello() } }
+    }
+
+    private func beginTrying(_ key: LinkKey) {
+        if nearby.isRunning {
+            nearby.stop()
+            nearbyFound = []
+            nearbyConfirmed = nil
+        }
+        link.tryKey(key)
+        isTryingCode = true
+        isLinked = false
+        peerName = nil
+        peerHeld = nil
+        peerVia = nil
     }
 
     func unlink() {
         link.unlink()
         isLinked = false
+        isTryingCode = false
         peerName = nil
         peerHeld = nil
         peerVia = nil
@@ -235,6 +340,7 @@ final class AppController: NSObject, ObservableObject {
     var resultText: String? { phase == .idle ? StatusText.result(lastResult) : nil }
 
     var linkStatus: String {
+        if isTryingCode { return "Linking…" }
         guard isLinked else { return "Not linked to another Mac" }
         let name = peerName ?? "your other Mac"
         if let via = peerVia { return "Linked to \(name) (over \(via.rawValue))" }

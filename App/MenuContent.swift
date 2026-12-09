@@ -69,6 +69,7 @@ struct MenuContent: View {
             Text(controller.linkStatus)
             Divider()
             Button(controller.isLinked ? "Link Again…" : "Link Your Other Mac…") {
+                controller.openingLinkWindow()
                 NSApp.activate(ignoringOtherApps: true)
                 openWindow(id: LinkView.windowID)
             }

@@ -13,9 +13,14 @@ Each item: note the seconds from the menu's "connected in N s" line.
 - [ ] Opening a second copy quits the second copy.
 
 ## Linking
-- [ ] Air: Other Mac › Link Your Other Mac… › Show a Code. Work: Enter a Code. Both menus say "Linked to …".
+- [ ] Unlinked: with the other Mac asleep, Bring Both Here works. With it awake, it doesn't (expected), and Let Go there makes it work.
+- [ ] Both: Other Mac › Link Your Other Mac…. Each finds the other within a few seconds and shows the same six-digit number. Link on one: the other says "Clicked Link on …". Link on the other: both say "Linked with …", and both menus say "Linked to …".
+- [ ] Close the window on one Mac before clicking Link: nothing is saved, and the menu still says what it said before.
+- [ ] Wi-Fi off on Work: they still find each other over Bluetooth.
+- [ ] Use a Code Instead: Show a Code on Air, press Cancel: Air is not linked. Show again, type it on Work (letters go upper case, dashes appear, it links when complete). Both say "Linked with …".
+- [ ] A wrong code on Work: after about 20 s, "No Mac answered with this code… Nothing was saved."
+- [ ] Unlink, then open Link Your Other Mac… again: it starts on the nearby screen, not an old code.
 - [ ] Work's Devices menu lists Air's keyboard even if Work has never paired it.
-- [ ] A wrong code on Work: "The other Mac didn't answer yet". Re-link with the right one.
 
 ## Switching, both awake
 - [ ] Keyboard on Work. On Air: Bring Keyboard Here. Arrives in under 5 s without touching it.

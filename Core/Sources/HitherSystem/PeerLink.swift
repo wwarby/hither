@@ -53,6 +53,11 @@ public final class PeerLink: PeerMessaging {
     public private(set) var key: LinkKey?
     public private(set) var peerName: String?
     public var isLinked: Bool { key != nil }
+    /// A new code is being tried: it's used, but nothing is saved until the
+    /// other Mac answers with it. Cancelling goes back to the saved link.
+    public private(set) var isTrying = false
+    /// Called once when the other Mac first answers a code being tried.
+    public var onLinked: ((String) -> Void)?
     public let myName: String
     public let instanceID: String
     /// Handles a checked request from the other Mac.
@@ -100,10 +105,37 @@ public final class PeerLink: PeerMessaging {
         log.log("linked with code (link \(key!.linkID))")
     }
 
+    /// Tries a new code (shown here, or typed here) without saving it. It
+    /// becomes the link as soon as a checked message arrives either way.
+    public func tryCode(_ code: LinkCode) { tryKey(LinkKey(code: code)) }
+
+    /// The same for a key agreed with a nearby Mac (no code typed).
+    public func tryKey(_ newKey: LinkKey) {
+        stop()
+        key = newKey
+        isTrying = true
+        start()
+        log.log("trying a new link (link \(newKey.linkID))")
+    }
+
+    /// Stops trying a code that the other Mac never answered, and goes back
+    /// to the saved link, if there is one.
+    public func cancelTrying() {
+        guard isTrying else { return }
+        stop()
+        isTrying = false
+        let stored = store.load()
+        key = stored.map { LinkKey(secret: $0.secret) }
+        peerName = stored?.peerName
+        start()
+        log.log("stopped trying the link code")
+    }
+
     public func unlink() {
         stop()
         key = nil
         peerName = nil
+        isTrying = false
         try? store.save(nil)
         log.log("unlinked")
     }
@@ -122,6 +154,7 @@ public final class PeerLink: PeerMessaging {
         guard let bytes = try? signer.seal(request) else { return .unreachable }
 
         let result = await race(bytes: bytes, signer: signer, request: request, timeout: timeout)
+        guard self.key == key else { return .unreachable }  // the code changed while we waited
         if case let .reply(response, via) = result {
             lastHeardVia = via
             noteName(response.from, known: response.known)
@@ -150,7 +183,13 @@ public final class PeerLink: PeerMessaging {
 
     private func noteName(_ name: String, known: [ManagedDevice]?) {
         let trimmed = String(name.prefix(64))
-        if trimmed != peerName {
+        if isTrying {
+            isTrying = false
+            peerName = trimmed
+            persist()
+            log.log("linked with \(trimmed)")
+            onLinked?(trimmed)
+        } else if trimmed != peerName {
             peerName = trimmed
             persist()
         }

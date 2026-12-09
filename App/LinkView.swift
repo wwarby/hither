@@ -1,85 +1,336 @@
+import AppKit
 import HitherCore
 import SwiftUI
 
-/// Linking the two Macs, once: one shows a code, the other types it.
+/// Linking the two Macs, once, and optionally. By default both Macs find
+/// each other nearby and show the same six-digit number; a code shown on one
+/// and typed on the other is the fallback. Nothing is saved until the two
+/// Macs have actually heard each other, so giving up part way leaves things
+/// as they were.
 struct LinkView: View {
     static let windowID = "link"
     @ObservedObject var controller: AppController
     @Environment(\.dismiss) private var dismiss
 
-    enum Mode { case choose, show(LinkCode), enter }
-    @State private var mode: Mode = .choose
+    enum Mode: Equatable { case nearby, choose, show(LinkCode), enter }
+    enum Attempt: Equatable { case idle, looking, failed, linked(String) }
+
+    @State private var mode: Mode = .nearby
     @State private var typed = ""
-    @State private var status: String?
-    @State private var working = false
+    @State private var attempt: Attempt = .idle
+    @State private var attemptTask: Task<Void, Never>?
+    @FocusState private var fieldFocused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 18) {
             switch mode {
-            case .choose:
-                Text("Link your other Mac").font(.title2.weight(.semibold))
-                Text("Hither runs on both Macs. Linking lets this Mac ask the other one to let go of the keyboard when you pull it here. Do this once: show a code on one Mac and type it on the other.")
-                    .fixedSize(horizontal: false, vertical: true)
-                    .foregroundStyle(.secondary)
-                HStack {
-                    Button("Show a Code") {
-                        let code = LinkCode.random()
-                        Task { _ = await controller.linkWith(code) }
-                        mode = .show(code)
-                    }
-                    .keyboardShortcut(.defaultAction)
-                    Button("Enter a Code") { mode = .enter }
-                }
-            case .show(let code):
-                Text("Type this on your other Mac").font(.title2.weight(.semibold))
-                Text(code.description)
-                    .font(.system(size: 30, weight: .medium, design: .monospaced))
-                    .textSelection(.enabled)
-                Text("In Hither's menu on the other Mac: Other Mac › Link Your Other Mac… › Enter a Code.")
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let name = controller.peerName, controller.peerVia != nil {
-                    Label("Linked with \(name)", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-                } else {
-                    Label("Waiting for the other Mac…", systemImage: "hourglass").foregroundStyle(.secondary)
-                }
-                HStack { Spacer(); Button("Done") { dismiss() }.keyboardShortcut(.defaultAction) }
-            case .enter:
-                Text("Enter the code from your other Mac").font(.title2.weight(.semibold))
-                TextField("XXXX-XXXX-XXXX-XXXX", text: $typed)
-                    .font(.system(size: 20, design: .monospaced))
-                    .textFieldStyle(.roundedBorder)
-                    .onSubmit(submit)
-                if let status { Text(status).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
-                HStack {
-                    Button("Back") { mode = .choose; status = nil }
-                    Spacer()
-                    if working { ProgressView().controlSize(.small) }
-                    Button("Link", action: submit)
-                        .keyboardShortcut(.defaultAction)
-                        .disabled(LinkCode(typed) == nil || working)
-                }
+            case .nearby: nearby
+            case .choose: choose
+            case .show(let code): show(code)
+            case .enter: enter
             }
         }
         .padding(24)
-        .frame(width: 440)
+        .frame(width: 460)
+        .onAppear(perform: startAfresh)
+        .onChange(of: controller.linkWindowOpenings) { _, _ in startAfresh() }
+        .onDisappear {
+            attemptTask?.cancel()
+            controller.stopNearby()
+            controller.cancelLinking()
+            controller.nearbyOutcome = nil
+            reset()
+        }
     }
 
-    private func submit() {
-        guard let code = LinkCode(typed), !working else { return }
-        working = true
-        status = "Looking for your other Mac…"
-        Task {
-            let result = await controller.linkWith(code)
-            working = false
-            switch result {
-            case let .reply(response, via):
-                status = "Linked with \(response.from) over \(via.rawValue)."
-                try? await Task.sleep(for: .seconds(1.5))
-                dismiss()
-            case .unreachable:
-                status = "Saved. The other Mac didn't answer yet: check Hither is running there and showing this code. They'll find each other when both are awake."
+    // MARK: Nearby
+
+    private var nearby: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Link your other Mac").font(.title2.weight(.semibold))
+            Text("This is optional. Without it, Hither still takes your keyboard and mouse from your other Mac when that Mac is asleep or off. Linking lets this Mac take them while the other one is awake too.")
+                .fixedSize(horizontal: false, vertical: true)
+                .foregroundStyle(.secondary)
+            Text("On your other Mac, choose Other Mac › Link Your Other Mac… in Hither's menu, and keep both windows open.")
+                .fixedSize(horizontal: false, vertical: true)
+            nearbyStatus
+            HStack {
+                Button("Use a Code Instead") {
+                    controller.stopNearby()
+                    mode = .choose
+                }
+                .buttonStyle(.link)
+                .disabled(isNearbyBusy)
+                Spacer()
+                if case .linked = controller.nearbyOutcome {
+                    Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
+                } else {
+                    Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+                }
             }
         }
+    }
+
+    private var isNearbyBusy: Bool {
+        if case .linking = controller.nearbyOutcome { true } else if case .linked = controller.nearbyOutcome { true } else { false }
+    }
+
+    @ViewBuilder private var nearbyStatus: some View {
+        switch controller.nearbyOutcome {
+        case .linking(let name):
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small)
+                Text("Linking with \(name)…").foregroundStyle(.secondary)
+            }
+        case .linked(let name):
+            Label("Linked with \(name)", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+        case .failed(let name):
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Couldn't finish linking with \(name). Nothing was saved.", systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+                Button("Try Again") { controller.startNearby() }
+            }
+        case nil:
+            if controller.nearbyFound.isEmpty {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Looking for your other Mac nearby…").foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 6)
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(controller.nearbyFound) { mac in nearbyRow(mac) }
+                    Text("Check that both Macs show the same number, then click Link on both.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
+    private func nearbyRow(_ mac: NearbyLink.Found) -> some View {
+        let clickedHere = controller.nearbyConfirmed == mac.id
+        return HStack(spacing: 14) {
+            Image(systemName: "laptopcomputer")
+                .font(.system(size: 22))
+                .foregroundStyle(.tint)
+                .frame(width: 30)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(mac.name).font(.headline)
+                if clickedHere {
+                    Text("Now click Link on \(mac.name)").font(.callout).foregroundStyle(.secondary)
+                } else if mac.theyConfirmed {
+                    Text("Clicked Link on \(mac.name)").font(.callout).foregroundStyle(.secondary)
+                } else {
+                    Text("Shows this number too").font(.callout).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            Text(mac.check)
+                .font(.system(size: 22, weight: .medium, design: .monospaced))
+            Button("Link") { controller.confirmNearby(mac.id) }
+                .keyboardShortcut(controller.nearbyFound.count == 1 ? .defaultAction : nil)
+                .disabled(clickedHere)
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.08)))
+    }
+
+    // MARK: Choose
+
+    private var choose: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Link with a code").font(.title2.weight(.semibold))
+            Text("Use this if your Macs can't find each other nearby. Show a code on one Mac and type it on the other.")
+                .fixedSize(horizontal: false, vertical: true)
+                .foregroundStyle(.secondary)
+            VStack(spacing: 10) {
+                ChoiceButton(symbol: "number.square", title: "Show a Code on This Mac",
+                             detail: "Then type it on your other Mac.") {
+                    let code = LinkCode.random()
+                    controller.showCode(code)
+                    mode = .show(code)
+                }
+                ChoiceButton(symbol: "keyboard", title: "Type a Code From Your Other Mac",
+                             detail: "Use this if the other Mac is already showing one.") {
+                    mode = .enter
+                    fieldFocused = true
+                }
+            }
+            if controller.isLinked {
+                Label("Linked to \(controller.peerName ?? "your other Mac") now. A new link replaces it, but only once the new one works.",
+                      systemImage: "info.circle")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            HStack {
+                Button("Back") {
+                    mode = .nearby
+                    controller.startNearby()
+                }
+                Spacer()
+                Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+            }
+        }
+    }
+
+    // MARK: Show
+
+    private func show(_ code: LinkCode) -> some View {
+        let linkedName = controller.isLinked && !controller.isTryingCode ? controller.peerName ?? "your other Mac" : nil
+        return VStack(alignment: .leading, spacing: 18) {
+            Text("Type this code on your other Mac").font(.title2.weight(.semibold))
+            HStack {
+                Text(code.description)
+                    .font(.system(size: 30, weight: .medium, design: .monospaced))
+                    .textSelection(.enabled)
+                Spacer()
+                Button {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(code.description, forType: .string)
+                } label: { Image(systemName: "doc.on.doc") }
+                    .buttonStyle(.borderless)
+                    .help("Copy the code")
+            }
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.1)))
+            Text("On the other Mac, open Hither's menu and choose Other Mac › Link Your Other Mac… › Use a Code Instead › Type a Code From Your Other Mac.")
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if let linkedName {
+                Label("Linked with \(linkedName)", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+            } else {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Waiting for your other Mac… Keep this window open until it links.").foregroundStyle(.secondary)
+                }
+            }
+            HStack {
+                if linkedName == nil {
+                    Button("Back") { controller.cancelLinking(); mode = .choose }
+                    Spacer()
+                    Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+                } else {
+                    Spacer()
+                    Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
+                }
+            }
+        }
+    }
+
+    // MARK: Enter
+
+    private var enter: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Type the code from your other Mac").font(.title2.weight(.semibold))
+            TextField("XXXX-XXXX-XXXX-XXXX", text: $typed)
+                .font(.system(size: 22, design: .monospaced))
+                .textFieldStyle(.roundedBorder)
+                .focused($fieldFocused)
+                .disabled(attempt == .looking)
+                .onSubmit(submit)
+                .onChange(of: typed) { _, new in
+                    let shown = LinkCode.formatting(new)
+                    if shown != new { typed = shown }
+                    if attempt == .failed { attempt = .idle }
+                    if LinkCode(shown) != nil, attempt == .idle { submit() }
+                }
+            Group {
+                switch attempt {
+                case .idle:
+                    Text("Letters and numbers only: the dashes go in by themselves.").foregroundStyle(.secondary)
+                case .looking:
+                    HStack(spacing: 8) {
+                        ProgressView().controlSize(.small)
+                        Text("Looking for your other Mac…").foregroundStyle(.secondary)
+                    }
+                case .failed:
+                    Label("No Mac answered with this code. Check it matches the one on your other Mac, that its window is still open there, and that both Macs are on the same network or have Bluetooth on. Nothing was saved.",
+                          systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                case .linked(let name):
+                    Label("Linked with \(name)", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Button("Back") {
+                    attemptTask?.cancel()
+                    controller.cancelLinking()
+                    attempt = .idle
+                    typed = ""
+                    mode = .choose
+                }
+                .disabled(isLinkedNow)
+                Spacer()
+                Button(attempt == .failed ? "Try Again" : "Link", action: submit)
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(LinkCode(typed) == nil || attempt == .looking || isLinkedNow)
+            }
+        }
+    }
+
+    private var isLinkedNow: Bool { if case .linked = attempt { true } else { false } }
+
+    private func submit() {
+        guard let code = LinkCode(typed), attempt != .looking, !isLinkedNow else { return }
+        attempt = .looking
+        attemptTask = Task {
+            let linked = await controller.enterCode(code)
+            guard !Task.isCancelled else { return }
+            if linked {
+                attempt = .linked(controller.peerName ?? "your other Mac")
+                try? await Task.sleep(for: .seconds(1.5))
+                if !Task.isCancelled { dismiss() }
+            } else {
+                attempt = .failed
+                fieldFocused = true
+            }
+        }
+    }
+
+    private func startAfresh() {
+        attemptTask?.cancel()
+        controller.cancelLinking()
+        reset()
+        controller.startNearby()
+    }
+
+    private func reset() {
+        attemptTask = nil
+        mode = .nearby
+        typed = ""
+        attempt = .idle
+    }
+}
+
+/// A big, plain row for one of the two ways to link.
+private struct ChoiceButton: View {
+    let symbol: String
+    let title: String
+    let detail: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: symbol)
+                    .font(.system(size: 22))
+                    .foregroundStyle(.tint)
+                    .frame(width: 30)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.headline)
+                    Text(detail).font(.callout).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+            }
+            .padding(12)
+            .contentShape(Rectangle())
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.08)))
+        }
+        .buttonStyle(.plain)
     }
 }
