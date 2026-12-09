@@ -88,7 +88,7 @@ struct MenuContent: View {
                 Button("Unlink") { controller.unlink() }
             }
         }
-        Toggle("Let Go When This Mac Sleeps", isOn: Binding(
+        Toggle("Let Go When This Mac Sleeps or Shuts Down", isOn: Binding(
             get: { controller.settings.letGoWhenAsleep },
             set: { controller.setLetGoWhenAsleep($0) }))
 

@@ -7,16 +7,17 @@ public struct HitherSettings: Codable, Equatable, Sendable {
     /// Addresses the owner turned off in the Devices menu, so a fresh scan
     /// doesn't switch them straight back on.
     public var ignored: [String] = []
-    /// Forget the devices as this Mac sleeps or shuts down, so a Mac that's
-    /// asleep or off has always let go: the Mac you're at can take them
-    /// without the sleeping one's help. Taken back on wake if nobody else
-    /// has them. This is what makes switching work when the other Mac
-    /// isn't on.
-    public var letGoWhenAsleep = true
+    /// Forget the devices as this Mac sleeps or shuts down, so the Mac you're
+    /// at can pair them without the sleeping one's help. Off by default
+    /// (William, 2026-12-09): measured, a let-go keyboard stops answering
+    /// after about 30 s until it's switched off and on, even to come back to
+    /// the same Mac after a sleep. Stored under a new key, so copies that had
+    /// the old default of on start off.
+    public var letGoWhenAsleep = false
 
     public init() {}
 
-    enum CodingKeys: String, CodingKey { case devices, ignored, letGoWhenAsleep }
+    enum CodingKeys: String, CodingKey { case devices, ignored, letGoWhenAsleep = "letGoOnSleep" }
 
     /// Tolerant decoding: a missing key keeps its default, so older
     /// settings always load.
@@ -24,7 +25,7 @@ public struct HitherSettings: Codable, Equatable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         devices = (try? c.decode([ManagedDevice].self, forKey: .devices)) ?? []
         ignored = (try? c.decode([String].self, forKey: .ignored)) ?? []
-        letGoWhenAsleep = (try? c.decode(Bool.self, forKey: .letGoWhenAsleep)) ?? true
+        letGoWhenAsleep = (try? c.decode(Bool.self, forKey: .letGoWhenAsleep)) ?? false
     }
 
     /// Valid addresses only, no duplicates, at most one of each kind.
