@@ -49,7 +49,7 @@ struct LinkView: View {
     private var nearby: some View {
         VStack(alignment: .leading, spacing: 18) {
             Text("Link your other Mac").font(.title2.weight(.semibold))
-            Text("This is optional. Without it, Hither still takes your keyboard and mouse from your other Mac when that Mac is asleep or off. Linking lets this Mac take them while the other one is awake too.")
+            Text("This is optional. Linking lets this Mac ask your other Mac to let go of your keyboard and mouse while it's awake, so they come over in one click. Without it, Hither guides you through moving them by hand.")
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(.secondary)
             Text("On your other Mac, choose Other Mac › Link Your Other Mac… in Hither's menu, and keep both windows open.")
