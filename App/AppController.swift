@@ -30,6 +30,10 @@ final class AppController: NSObject, ObservableObject {
     @Published private(set) var lastResult: SwitchCoordinator.Result?
     /// Apple keyboards, mice and trackpads this Mac knows, for the Devices menu.
     @Published private(set) var candidates: [DeviceInfo] = []
+    /// A Bluetooth search for nearby devices is running (Look Again).
+    @Published private(set) var isSearching = false
+    /// Apple input devices found nearby this session that aren't paired here.
+    private var foundNearby: [String: DeviceInfo] = [:]
     @Published private(set) var localStates: [String: LocalState] = [:]
     /// What the other Mac said it holds; nil if it hasn't answered lately.
     @Published private(set) var peerHeld: Set<String>?
@@ -406,12 +410,30 @@ final class AppController: NSObject, ObservableObject {
         launchAtLogin = SMAppService.mainApp.status == .enabled
     }
 
-    func rescan() async {
+    /// What this Mac knows: paired devices and the managed ones. With
+    /// `searchNearby` (Look Again, or nothing chosen yet), also a Bluetooth
+    /// search, which finds a keyboard or mouse that no Mac holds right now.
+    func rescan(searchNearby: Bool = false) async {
         guard bluetoothAllowed else { return }
         guard let result = await bluetooth.list(extra: settings.devices.map(\.address)) else { return }
-        candidates = result.devices.filter(\.isAppleInputDevice).sorted { $0.kind.sortOrder < $1.kind.sortOrder }
         settings.adopt(result.devices)
+        updateCandidates(result.devices)
         refresh()
+        guard searchNearby || settings.devices.isEmpty, !isSearching else { return }
+        isSearching = true
+        defer { isSearching = false }
+        guard let nearby = await bluetooth.discover(seconds: 8) else { return }
+        for d in nearby.devices where d.isAppleInputDevice { foundNearby[d.address] = d }
+        log.log("searched nearby: \(nearby.devices.filter(\.isAppleInputDevice).map(\.name))")
+        settings.adopt(nearby.devices, includeUnpaired: true)
+        updateCandidates(result.devices)
+        refresh()
+    }
+
+    private func updateCandidates(_ known: [DeviceInfo]) {
+        var all = known.filter(\.isAppleInputDevice)
+        for d in foundNearby.values where !all.contains(where: { $0.address == d.address }) { all.append(d) }
+        candidates = all.sorted { ($0.kind.sortOrder, $0.name) < ($1.kind.sortOrder, $1.name) }
     }
 
     @discardableResult

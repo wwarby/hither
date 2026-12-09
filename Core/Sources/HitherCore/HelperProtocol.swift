@@ -12,6 +12,9 @@ import Foundation
 public enum HelperCommand: Equatable, Sendable {
     /// Every paired device, plus any of `extra` that isn't paired.
     case list(extra: [String])
+    /// Search for nearby devices for this many seconds (a Bluetooth inquiry),
+    /// paired or not: a Magic Keyboard that no Mac holds shows up here.
+    case discover(seconds: Int)
     /// Forget these devices on this Mac (System Settings' "Forget").
     case release([String])
     /// One attempt to take a device.
@@ -21,6 +24,8 @@ public enum HelperCommand: Equatable, Sendable {
         switch self {
         case .list(let extra):
             return ["list"] + extra
+        case .discover(let seconds):
+            return ["discover", String(seconds)]
         case .release(let addresses):
             return ["release"] + addresses
         case let .claim(address, mode, answerWithin):
@@ -35,6 +40,9 @@ public enum HelperCommand: Equatable, Sendable {
         case "list":
             let extra = rest.compactMap(BluetoothAddress.normalize)
             return extra.count == rest.count ? .list(extra: extra) : nil
+        case "discover":
+            guard rest.count == 1, let n = Int(rest[0]), (1...30).contains(n) else { return nil }
+            return .discover(seconds: n)
         case "release":
             let addresses = rest.compactMap(BluetoothAddress.normalize)
             return !addresses.isEmpty && addresses.count == rest.count ? .release(addresses) : nil

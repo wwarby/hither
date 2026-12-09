@@ -19,8 +19,12 @@ struct MenuContent: View {
         }
 
         if controller.settings.devices.isEmpty {
-            Text("No Magic Keyboard or Mouse yet")
-            Text("Pair one here, or link the Mac it's on")
+            if controller.isSearching {
+                Text("Looking for your keyboard and mouse…")
+            } else {
+                Text("No keyboard or mouse chosen yet")
+                Text(controller.candidates.isEmpty ? "Switch it on nearby, then Devices › Look Again" : "Choose yours under Devices")
+            }
         }
         ForEach(controller.settings.devices) { d in
             Text(StatusText.line(for: d, controller.whereabouts(d)))
@@ -61,9 +65,14 @@ struct MenuContent: View {
                     get: { controller.settings.devices.contains { $0.address == d.address } },
                     set: { controller.setManaged(d, $0) }))
             }
-            if deviceChoices.isEmpty { Text("No Apple keyboard, mouse or trackpad found") }
+            if controller.isSearching {
+                Text("Looking nearby…")
+            } else if deviceChoices.isEmpty {
+                Text("No Apple keyboard, mouse or trackpad found")
+            }
             Divider()
-            Button("Look Again") { Task { await controller.rescan() } }
+            Button("Look Again") { Task { await controller.rescan(searchNearby: true) } }
+                .disabled(controller.isSearching)
         }
         Menu("Other Mac") {
             Text(controller.linkStatus)

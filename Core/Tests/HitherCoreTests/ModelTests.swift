@@ -104,6 +104,16 @@ struct SettingsTests {
         #expect(!changed2)
     }
 
+    @Test func adoptsAnUnpairedNearbyDeviceOnlyFromASearch() {
+        var s = HitherSettings()
+        let free = DeviceInfo(address: "aa-bb-cc-dd-ee-01", name: "Magic Keyboard with Numeric Keypad", paired: false,
+                              connected: false, classOfDevice: DeviceKindTests.cod(0x10))
+        #expect(!s.adopt([free]))
+        #expect(s.devices.isEmpty)
+        #expect(s.adopt([free], includeUnpaired: true))
+        #expect(s.devices.map(\.address) == ["aa-bb-cc-dd-ee-01"])
+    }
+
     @Test func adoptFollowsRenames() {
         var s = HitherSettings()
         s.devices = [keyboard]
@@ -238,6 +248,7 @@ struct HelperProtocolTests {
         let commands: [HelperCommand] = [
             .list(extra: []), .list(extra: [keyboard.address]),
             .release([keyboard.address, mouse.address]),
+            .discover(seconds: 8),
             .claim(address: keyboard.address, mode: .reconnect, answerWithin: 4),
             .claim(address: keyboard.address, mode: .pairFresh, answerWithin: 2.5),
         ]
@@ -252,7 +263,8 @@ struct HelperProtocolTests {
     @Test(arguments: [[String](), ["frobnicate"], ["release"], ["release", "nope"], ["claim"], ["claim", "x"],
                       ["claim", "aa:bb:cc:dd:ee:01", "--mode"], ["claim", "aa:bb:cc:dd:ee:01", "--mode", "steal"],
                       ["claim", "aa:bb:cc:dd:ee:01", "--answer-within", "0"], ["claim", "aa:bb:cc:dd:ee:01", "--answer-within", "999"],
-                      ["claim", "aa:bb:cc:dd:ee:01", "--bogus", "1"], ["list", "nope"]])
+                      ["claim", "aa:bb:cc:dd:ee:01", "--bogus", "1"], ["list", "nope"],
+                      ["discover"], ["discover", "0"], ["discover", "99"], ["discover", "x"]])
     func rejectsBadInput(args: [String]) {
         #expect(HelperCommand.parse(args) == nil)
     }
