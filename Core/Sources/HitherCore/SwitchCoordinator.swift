@@ -30,6 +30,9 @@ public final class SwitchCoordinator {
         public var fastWindow: TimeInterval = 60
         /// After this, ask for a key press: the device has probably dozed off.
         public var wakeHintAfter: TimeInterval = 8
+        /// While a pull the owner asked for waits, ask the linked other Mac
+        /// to let go again this often: it may have just been woken.
+        public var reaskEvery: TimeInterval = 5
         /// After this, suggest switching it off and on.
         public var powerCycleHintAfter: TimeInterval = 25
         /// Then keep watching, more slowly, until this long has passed in all.
@@ -181,6 +184,8 @@ public final class SwitchCoordinator {
             return
         }
 
+        var lastAsked = clock.now
+
         // 2. Choose how to approach each device. A record here for a device
         //    the other Mac just let go of is stale: the device would refuse
         //    it. A record we can't vouch for gets one native reconnect first,
@@ -206,6 +211,18 @@ public final class SwitchCoordinator {
                 : elapsed >= timing.wakeHintAfter ? .pressAKey : .none
             phase = .pulling(waitingFor: remaining, hint: hint)
             rounds += 1
+            // The other Mac may have been asleep with them, and woken since
+            // (the guide suggests waking it): ask again now and then.
+            if reason == .user, peer.isLinked, clock.now - lastAsked >= timing.reaskEvery {
+                lastAsked = clock.now
+                if case let .reply(response, _) = await peer.send(.release, devices: remaining.map(\.address), known: nil,
+                                                                  timeout: timing.peerTimeout) {
+                    if Task.isCancelled || gen != generation { return }
+                    for a in response.released { mode[a] = .pairFresh }
+                    if !response.released.isEmpty { log.log("other Mac let go of \(response.released) when asked again") }
+                }
+                if Task.isCancelled || gen != generation { return }
+            }
             for d in remaining {
                 if Task.isCancelled || gen != generation { return }
                 if bluetooth.state(of: d.address).isHere {
