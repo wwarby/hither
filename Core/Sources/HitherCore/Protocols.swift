@@ -31,14 +31,8 @@ public struct LocalState: Equatable, Sendable {
 public protocol BluetoothControlling: AnyObject {
     func state(of address: String) -> LocalState
     func list(extra: [String]) async -> HelperListResult?
-    /// Nearby devices found by a Bluetooth inquiry, paired or not.
-    func discover(seconds: Int) async -> HelperListResult?
     func release(_ addresses: [String]) async -> HelperReleaseResult?
     func claim(_ address: String, mode: ClaimMode, answerWithin: TimeInterval) async -> HelperClaimResult
-}
-
-extension BluetoothControlling {
-    public func discover(seconds: Int) async -> HelperListResult? { nil }
 }
 
 public enum PeerTransportKind: String, Sendable {

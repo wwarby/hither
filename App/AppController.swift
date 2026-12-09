@@ -30,11 +30,10 @@ final class AppController: NSObject, ObservableObject {
     @Published private(set) var lastResult: SwitchCoordinator.Result?
     /// Apple keyboards, mice and trackpads this Mac knows, for the Devices menu.
     @Published private(set) var candidates: [DeviceInfo] = []
-    /// A Bluetooth search for nearby devices is running (Look Again).
-    @Published private(set) var isSearching = false
-    /// Apple input devices found nearby this session that aren't paired here.
-    private var foundNearby: [String: DeviceInfo] = [:]
-    private var lastSearch: Date?
+    /// What the owner last asked to bring here, for the troubleshooting window.
+    @Published private(set) var troubleDevices: [ManagedDevice] = []
+    /// The troubleshooting window opens by itself once per pull the owner asked for.
+    private var troubleshooterShownForPull = true
     @Published private(set) var localStates: [String: LocalState] = [:]
     /// What the other Mac said it holds; nil if it hasn't answered lately.
     @Published private(set) var peerHeld: Set<String>?
@@ -189,7 +188,30 @@ final class AppController: NSObject, ObservableObject {
     func pull(_ devices: [ManagedDevice]) {
         let wanted = devices.filter { d in away.contains { $0.address == d.address } }
         guard !wanted.isEmpty else { return }
+        troubleDevices = wanted
+        troubleshooterShownForPull = false
         coordinator.pull(wanted, reason: .user)
+    }
+
+    func showTroubleshooter() {
+        if troubleDevices.isEmpty { troubleDevices = away.isEmpty ? settings.devices : away }
+        troubleshooterShownForPull = true
+        TroubleshootWindow.show(controller: self)
+    }
+
+    /// Something has gone wrong worth helping with: a pull is struggling, or gave up.
+    var needsHelp: Bool {
+        if case .pulling(_, hint: let hint) = phase, hint != .none { return true }
+        if case .gaveUp? = lastResult, phase == .idle { return true }
+        if case .needsPIN? = lastResult, phase == .idle { return true }
+        return false
+    }
+
+    var otherMacForTroubleshooting: Troubleshooting.OtherMac {
+        guard isLinked else { return .notLinked }
+        let name = peerName ?? "Your other Mac"
+        guard peerVia != nil, let held = peerHeld else { return .unreachable(name: name) }
+        return troubleDevices.contains { held.contains($0.address) } ? .holds(name: name) : .doesNotHold(name: name)
     }
 
     func sendToOtherMac() {
@@ -395,6 +417,12 @@ final class AppController: NSObject, ObservableObject {
         phase = coordinator.phase
         lastResult = coordinator.lastResult
         refresh()
+        // A pull the owner asked for that needs them: open the guide once.
+        if !troubleshooterShownForPull, case .pulling(_, hint: .powerCycle) = phase {
+            troubleshooterShownForPull = true
+            Task { await refreshPeer() }
+            TroubleshootWindow.show(controller: self)
+        }
     }
 
     private func finished(_ result: SwitchCoordinator.Result, _ reason: SwitchCoordinator.Reason) {
@@ -411,36 +439,14 @@ final class AppController: NSObject, ObservableObject {
         launchAtLogin = SMAppService.mainApp.status == .enabled
     }
 
-    /// What this Mac knows: paired devices and the managed ones. With
-    /// `searchNearby` (Look Again, or nothing chosen yet), also a Bluetooth
-    /// search, which finds a keyboard or mouse that no Mac holds right now.
-    func rescan(searchNearby: Bool = false) async {
+    /// What this Mac knows: paired devices and the managed ones. (macOS
+    /// doesn't let Hither search for unpaired ones: see CLAUDE.md.)
+    func rescan() async {
         guard bluetoothAllowed else { return }
         guard let result = await bluetooth.list(extra: settings.devices.map(\.address)) else { return }
+        candidates = result.devices.filter(\.isAppleInputDevice).sorted { $0.kind.sortOrder < $1.kind.sortOrder }
         settings.adopt(result.devices)
-        updateCandidates(result.devices)
         refresh()
-        // Unprompted searches (nothing chosen yet) at most every 2 minutes:
-        // an inquiry slows other Bluetooth traffic while it runs.
-        let due = lastSearch.map { Date().timeIntervalSince($0) > 120 } ?? true
-        guard searchNearby || (settings.devices.isEmpty && due), !isSearching else { return }
-        lastSearch = Date()
-        isSearching = true
-        defer { isSearching = false }
-        guard let nearby = await bluetooth.discover(seconds: 8) else { return }
-        for d in nearby.devices where d.isAppleInputDevice { foundNearby[d.address] = d }
-        let others = nearby.devices.filter { !$0.isAppleInputDevice }
-            .map { "\($0.name) (\($0.address), class \(String($0.classOfDevice, radix: 16)))" }
-        log.log("searched nearby: \(nearby.devices.filter(\.isAppleInputDevice).map(\.name)); also heard \(others)")
-        settings.adopt(nearby.devices, includeUnpaired: true)
-        updateCandidates(result.devices)
-        refresh()
-    }
-
-    private func updateCandidates(_ known: [DeviceInfo]) {
-        var all = known.filter(\.isAppleInputDevice)
-        for d in foundNearby.values where !all.contains(where: { $0.address == d.address }) { all.append(d) }
-        candidates = all.sorted { ($0.kind.sortOrder, $0.name) < ($1.kind.sortOrder, $1.name) }
     }
 
     @discardableResult

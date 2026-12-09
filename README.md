@@ -13,8 +13,11 @@ A free, open-source macOS menu bar app that pulls your Magic Keyboard (and Magic
 ## Using it
 
 1. Download Hither.dmg on **both** Macs, open it, and drag Hither to Applications. Open it from Applications: a keyboard appears in the menu bar (there's no Dock icon), it starts at login, and it asks for Bluetooth and Local Network permission.
-2. On whichever Mac you're at, click the keyboard in the menu bar and choose **Bring Both Here**, or just the keyboard or the mouse. That works straight away whenever the other Mac is asleep or off, because Hither lets go when a Mac sleeps or shuts down.
-3. **Optional:** to take them from the other Mac while it's awake too, link the two Macs once. Choose **Other Mac › Link Your Other Mac…** on both, check they show the same six-digit number and click **Link** on both. If they can't find each other, use a code instead.
+2. Pair your keyboard (and mouse) once with **each** Mac in **System Settings › Bluetooth**, the usual way. macOS doesn't let apps search for a keyboard they've never seen, so this one step is yours; Hither knows it from then on.
+3. On whichever Mac you're at, click the keyboard in the menu bar and choose **Bring Both Here**, or just the keyboard or the mouse. That works straight away whenever the other Mac is asleep or off, because Hither lets go when a Mac sleeps or shuts down.
+4. **Optional:** to take them from the other Mac while it's awake too, link the two Macs once. Choose **Other Mac › Link Your Other Mac…** on both, check they show the same six-digit number and click **Link** on both. If they can't find each other, use a code instead.
+
+**If it doesn't come over by itself**, Hither opens **Help Me Connect It…** (also in its menu): a short list of things to try, in order, worded for what Hither knows about your other Mac, while it keeps trying. The last resort always works: a few seconds on the keyboard's cable pairs it to this Mac, even if the other Mac went off to work with it.
 
 **Quit it by accident?** Open Hither again from Spotlight or Applications. It keeps itself up to date.
 

@@ -43,12 +43,11 @@ public struct HitherSettings: Codable, Equatable, Sendable {
 
     /// Adds Apple input devices this Mac can see that aren't managed yet,
     /// one of each kind, unless the owner turned them off. Returns whether
-    /// anything changed. `includeUnpaired` is for a Bluetooth search, which
-    /// finds a keyboard or mouse that no Mac holds at the moment.
+    /// anything changed.
     @discardableResult
-    public mutating func adopt(_ seen: [DeviceInfo], includeUnpaired: Bool = false) -> Bool {
+    public mutating func adopt(_ seen: [DeviceInfo]) -> Bool {
         var changed = false
-        for info in seen where info.isAppleInputDevice && (info.paired || includeUnpaired) {
+        for info in seen where info.isAppleInputDevice && info.paired {
             guard !ignored.contains(info.address),
                   !devices.contains(where: { $0.address == info.address || $0.kind == info.kind }) else { continue }
             devices.append(info.asManaged)

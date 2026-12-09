@@ -3,7 +3,6 @@
 // long-running process goes stale (see HelperCommand in HitherCore).
 //
 //   hither-bt list [address…]
-//   hither-bt discover <seconds>
 //   hither-bt release <address>…
 //   hither-bt claim <address> [--mode reconnect|pairFresh] [--answer-within seconds]
 //
@@ -24,7 +23,7 @@ func emit<T: Encodable>(_ value: T, exit code: HelperExit) -> Never {
 struct Failure: Encodable { var error: String }
 
 guard let command = HelperCommand.parse(Array(CommandLine.arguments.dropFirst())) else {
-    FileHandle.standardError.write(Data("usage: hither-bt list [address…] | discover <seconds> | release <address>… | claim <address> [--mode reconnect|pairFresh] [--answer-within s]\n".utf8))
+    FileHandle.standardError.write(Data("usage: hither-bt list [address…] | release <address>… | claim <address> [--mode reconnect|pairFresh] [--answer-within s]\n".utf8))
     exit(HelperExit.usage.rawValue)
 }
 
@@ -185,47 +184,6 @@ func claim(_ address: String, mode: ClaimMode, answerWithin: TimeInterval) -> Ne
     }
 }
 
-// MARK: - Discover
-
-/// Collects what a classic Bluetooth inquiry finds: anything discoverable
-/// nearby, including a Magic Keyboard that no Mac holds (System Settings'
-/// "Nearby Devices").
-final class InquiryCollector: NSObject, IOBluetoothDeviceInquiryDelegate {
-    var found: [String: IOBluetoothDevice] = [:]
-    var complete = false
-    func deviceInquiryDeviceFound(_ sender: IOBluetoothDeviceInquiry!, device: IOBluetoothDevice!) {
-        if let device, let a = device.addressString { found[a] = device }
-    }
-    func deviceInquiryDeviceNameUpdated(_ sender: IOBluetoothDeviceInquiry!, device: IOBluetoothDevice!, devicesRemaining: UInt32) {
-        if let device, let a = device.addressString { found[a] = device }
-    }
-    func deviceInquiryComplete(_ sender: IOBluetoothDeviceInquiry!, error: IOReturn, aborted: Bool) { complete = true }
-}
-
-func discover(seconds: Int) -> Never {
-    guard IOBluetoothHostController.default()?.powerState == kBluetoothHCIPowerStateON else {
-        emit(HelperListResult(devices: [], poweredOn: false), exit: .ok)
-    }
-    let collector = InquiryCollector()
-    var devices: [String: IOBluetoothDevice] = [:]
-    // Devices this Mac has seen lately (Nearby Devices keeps them too).
-    for case let d as IOBluetoothDevice in IOBluetoothDevice.recentDevices(20) ?? [] {
-        if let a = d.addressString { devices[a] = d }
-    }
-    if let inquiry = IOBluetoothDeviceInquiry(delegate: collector) {
-        inquiry.inquiryLength = UInt8(min(30, max(1, seconds)))
-        inquiry.updateNewDeviceNames = true
-        interrupt.onInterrupt = { inquiry.stop() }
-        if inquiry.start() == kIOReturnSuccess {
-            // Names are asked for after the inquiry itself; allow for that.
-            waitUntil(timeout: TimeInterval(seconds) + 10) { collector.complete || interrupt.requested }
-            inquiry.stop()
-        }
-    }
-    for (a, d) in collector.found { devices[a] = d }
-    emit(HelperListResult(devices: devices.values.map(info).sorted { $0.address < $1.address }, poweredOn: true), exit: .ok)
-}
-
 // MARK: - Main
 
 switch command {
@@ -241,9 +199,6 @@ case .list(let extra):
     }
     let on = IOBluetoothHostController.default()?.powerState == kBluetoothHCIPowerStateON
     emit(HelperListResult(devices: devices, poweredOn: on), exit: .ok)
-
-case .discover(let seconds):
-    discover(seconds: seconds)
 
 case .release(let addresses):
     var released: [String] = [], still: [String] = []

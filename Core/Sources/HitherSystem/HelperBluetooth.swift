@@ -35,11 +35,6 @@ public final class HelperBluetooth: BluetoothControlling {
         return out.flatMap { HelperJSON.decodeLast(HelperListResult.self, from: $0) }
     }
 
-    public func discover(seconds: Int) async -> HelperListResult? {
-        let out = await run(.discover(seconds: seconds), timeout: TimeInterval(seconds) + 15)
-        return out.flatMap { HelperJSON.decodeLast(HelperListResult.self, from: $0) }
-    }
-
     public func release(_ addresses: [String]) async -> HelperReleaseResult? {
         let out = await run(.release(addresses), timeout: 10)
         return out.flatMap { HelperJSON.decodeLast(HelperReleaseResult.self, from: $0) }

@@ -19,11 +19,12 @@ struct MenuContent: View {
         }
 
         if controller.settings.devices.isEmpty {
-            if controller.isSearching {
-                Text("Looking for your keyboard and mouse…")
+            Text("No keyboard or mouse chosen yet")
+            if controller.candidates.isEmpty {
+                Text("Pair it once in System Settings › Bluetooth")
+                Button("Open Bluetooth Settings…") { controller.openBluetoothSettings() }
             } else {
-                Text("No keyboard or mouse chosen yet")
-                Text(controller.candidates.isEmpty ? "Switch it on nearby, then Devices › Look Again" : "Choose yours under Devices")
+                Text("Choose yours under Devices")
             }
         }
         ForEach(controller.settings.devices) { d in
@@ -33,6 +34,9 @@ struct MenuContent: View {
             Text(progress)
         } else if let result = controller.resultText {
             Text(result)
+        }
+        if controller.needsHelp {
+            Button("Help Me Connect It…") { controller.showTroubleshooter() }
         }
 
         Divider()
@@ -65,14 +69,12 @@ struct MenuContent: View {
                     get: { controller.settings.devices.contains { $0.address == d.address } },
                     set: { controller.setManaged(d, $0) }))
             }
-            if controller.isSearching {
-                Text("Looking nearby…")
-            } else if deviceChoices.isEmpty {
-                Text("No Apple keyboard, mouse or trackpad found")
+            if deviceChoices.isEmpty {
+                Text("None paired with this Mac yet")
+                Button("Pair One in Bluetooth Settings…") { controller.openBluetoothSettings() }
             }
             Divider()
-            Button("Look Again") { Task { await controller.rescan(searchNearby: true) } }
-                .disabled(controller.isSearching)
+            Button("Look Again") { Task { await controller.rescan() } }
         }
         Menu("Other Mac") {
             Text(controller.linkStatus)

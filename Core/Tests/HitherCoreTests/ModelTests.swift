@@ -104,18 +104,6 @@ struct SettingsTests {
         #expect(!changed2)
     }
 
-    @Test func adoptsAnUnpairedNearbyDeviceOnlyFromASearch() {
-        var s = HitherSettings()
-        let free = DeviceInfo(address: "aa-bb-cc-dd-ee-01", name: "Magic Keyboard with Numeric Keypad", paired: false,
-                              connected: false, classOfDevice: DeviceKindTests.cod(0x10))
-        let adoptedWithoutSearch = s.adopt([free])
-        #expect(!adoptedWithoutSearch)
-        #expect(s.devices.isEmpty)
-        let adoptedFromSearch = s.adopt([free], includeUnpaired: true)
-        #expect(adoptedFromSearch)
-        #expect(s.devices.map(\.address) == ["aa-bb-cc-dd-ee-01"])
-    }
-
     @Test func adoptFollowsRenames() {
         var s = HitherSettings()
         s.devices = [keyboard]
@@ -235,7 +223,7 @@ struct StatusTextTests {
 
     @Test func results() {
         #expect(StatusText.result(.arrived([keyboard], seconds: 2.345)) == "Keyboard connected in 2.3 s")
-        #expect(StatusText.result(.gaveUp([keyboard])) == "Keyboard didn't answer. Switch it off and on, then pull again")
+        #expect(StatusText.result(.gaveUp([keyboard])) == "Keyboard didn't answer")
         #expect(StatusText.result(.released([keyboard])) == "Let go of keyboard")
         #expect(StatusText.result(.released([])) == nil)
         #expect(StatusText.result(.releaseFailed([keyboard])) == "Couldn't let go of keyboard")
@@ -250,7 +238,6 @@ struct HelperProtocolTests {
         let commands: [HelperCommand] = [
             .list(extra: []), .list(extra: [keyboard.address]),
             .release([keyboard.address, mouse.address]),
-            .discover(seconds: 8),
             .claim(address: keyboard.address, mode: .reconnect, answerWithin: 4),
             .claim(address: keyboard.address, mode: .pairFresh, answerWithin: 2.5),
         ]
@@ -265,8 +252,7 @@ struct HelperProtocolTests {
     @Test(arguments: [[String](), ["frobnicate"], ["release"], ["release", "nope"], ["claim"], ["claim", "x"],
                       ["claim", "aa:bb:cc:dd:ee:01", "--mode"], ["claim", "aa:bb:cc:dd:ee:01", "--mode", "steal"],
                       ["claim", "aa:bb:cc:dd:ee:01", "--answer-within", "0"], ["claim", "aa:bb:cc:dd:ee:01", "--answer-within", "999"],
-                      ["claim", "aa:bb:cc:dd:ee:01", "--bogus", "1"], ["list", "nope"],
-                      ["discover"], ["discover", "0"], ["discover", "99"], ["discover", "x"]])
+                      ["claim", "aa:bb:cc:dd:ee:01", "--bogus", "1"], ["list", "nope"]])
     func rejectsBadInput(args: [String]) {
         #expect(HelperCommand.parse(args) == nil)
     }
@@ -327,5 +313,20 @@ struct InstallLocationTests {
         #expect(decide("/Users/w/GIT/hither/scratch/DerivedData/Build/Products/Debug/Hither.app", legacyExists: true) == .stay)
         #expect(decide(legacy, legacyExists: true, env: ["HITHER_NO_RELOCATE": "1"]) == .stay)
         #expect(decide("/usr/local/bin/hither-bt", legacyExists: true) == .stay)
+    }
+}
+
+struct TroubleshootingTests {
+    @Test func stepsFollowWhatHitherKnowsAboutTheOtherMac() {
+        let kinds = { (o: Troubleshooting.OtherMac) in Troubleshooting.steps(for: [keyboard], otherMac: o).map(\.kind) }
+        #expect(kinds(.notLinked) == [.wake, .otherMac, .powerCycle, .cable, .settings])
+        #expect(kinds(.doesNotHold(name: "Work")) == [.wake, .powerCycle, .cable, .settings])
+        let held = Troubleshooting.steps(for: [keyboard], otherMac: .holds(name: "Work"))
+        #expect(held[1].title == "Work still has it")
+        #expect(held[0].title == "Press a key")
+        let both = Troubleshooting.steps(for: [keyboard, mouse], otherMac: .unreachable(name: "Work"))
+        #expect(both[1].title == "Is Work awake nearby?")
+        #expect(both[3].title == "Plug them into this Mac with their cable")
+        #expect(Troubleshooting.steps(for: [mouse], otherMac: .notLinked)[0].title.hasPrefix("Click"))
     }
 }
