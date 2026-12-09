@@ -100,8 +100,13 @@ struct LANLoopbackTests {
         let code = LinkCode.random()
         lb.tryCode(code)
         la.tryCode(code)
-        try await Task.sleep(for: .milliseconds(500))
-        guard case .reply = await la.send(.hello, devices: [], known: nil, timeout: 3) else { Issue.record("no reply"); return }
+        // B's listener restarts on the same fixed port and may first hit
+        // "address in use"; it retries within half a second.
+        var answered = false
+        for _ in 0..<3 where !answered {
+            if case .reply = await la.send(.hello, devices: [], known: nil, timeout: 2) { answered = true }
+        }
+        guard answered else { Issue.record("no reply"); return }
         #expect(!la.isTrying && !lb.isTrying)
         #expect(linkedA == ["Work"] && linkedB == ["Air"])
         #expect(storeA.load()?.secret == LinkKey(code: code).secret)
@@ -111,6 +116,12 @@ struct LANLoopbackTests {
         lb.tryCode(LinkCode.random())
         lb.cancelTrying()
         #expect(lb.key == LinkKey(code: code) && lb.peerName == "Air")
+    }
+
+    @Test func retriesAFailedListenerQuicklyAtFirst() {
+        #expect(LANTransport.restartDelay(afterFailures: 1) == .milliseconds(500))
+        #expect(LANTransport.restartDelay(afterFailures: 5) == .milliseconds(500))
+        #expect(LANTransport.restartDelay(afterFailures: 6) == .seconds(10))
     }
 
     @Test func aMacIgnoresItsOwnRequests() async throws {

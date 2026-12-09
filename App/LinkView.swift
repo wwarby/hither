@@ -1,5 +1,6 @@
 import AppKit
 import HitherCore
+import HitherSystem
 import SwiftUI
 
 /// Linking the two Macs, once, and optionally. By default both Macs find

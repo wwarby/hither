@@ -108,9 +108,11 @@ struct SettingsTests {
         var s = HitherSettings()
         let free = DeviceInfo(address: "aa-bb-cc-dd-ee-01", name: "Magic Keyboard with Numeric Keypad", paired: false,
                               connected: false, classOfDevice: DeviceKindTests.cod(0x10))
-        #expect(!s.adopt([free]))
+        let adoptedWithoutSearch = s.adopt([free])
+        #expect(!adoptedWithoutSearch)
         #expect(s.devices.isEmpty)
-        #expect(s.adopt([free], includeUnpaired: true))
+        let adoptedFromSearch = s.adopt([free], includeUnpaired: true)
+        #expect(adoptedFromSearch)
         #expect(s.devices.map(\.address) == ["aa-bb-cc-dd-ee-01"])
     }
 
