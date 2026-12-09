@@ -21,6 +21,17 @@ struct LinkView: View {
     @State private var attempt: Attempt = .idle
     @State private var attemptTask: Task<Void, Never>?
     @FocusState private var fieldFocused: Bool
+    /// False only in snapshot tests: show the given state without starting
+    /// to look for the other Mac or resetting on appear.
+    private let live: Bool
+
+    init(controller: AppController, mode: Mode = .nearby, typed: String = "", attempt: Attempt = .idle, live: Bool = true) {
+        self.controller = controller
+        _mode = State(initialValue: mode)
+        _typed = State(initialValue: typed)
+        _attempt = State(initialValue: attempt)
+        self.live = live
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -33,9 +44,10 @@ struct LinkView: View {
         }
         .padding(24)
         .frame(width: 460)
-        .onAppear(perform: startAfresh)
+        .onAppear { if live { startAfresh() } }
         .onChange(of: controller.linkWindowOpenings) { _, _ in startAfresh() }
         .onDisappear {
+            guard live else { return }
             attemptTask?.cancel()
             controller.stopNearby()
             controller.cancelLinking()
