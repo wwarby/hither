@@ -11,7 +11,7 @@ struct TroubleshootView: View {
 
     var body: some View {
         let devices = controller.troubleDevices
-        let noun = devices.isEmpty ? "keyboard" : devices.spokenList.lowercased()
+        let noun = devices.isEmpty ? DeviceKind.keyboard.nounInSentence : devices.spokenListInSentence
         VStack(alignment: .leading, spacing: 16) {
             Text("Let's get your \(noun) here").font(.title2.weight(.semibold))
             status
@@ -59,7 +59,7 @@ struct TroubleshootView: View {
         } else if controller.phase != .idle {
             HStack(spacing: 8) {
                 ProgressView().controlSize(.small)
-                Text(controller.progressText ?? "Trying to connect…").foregroundStyle(.secondary)
+                Text(controller.progressText ?? String(localized: "Trying to connect…", comment: "Troubleshooter status while Hither works.")).foregroundStyle(.secondary)
             }
         } else {
             Label("Hither has stopped trying. Do the steps below, then click Try Again.", systemImage: "pause.circle")
@@ -69,7 +69,7 @@ struct TroubleshootView: View {
 
     private func stepRow(_ number: Int, _ step: Troubleshooting.Step) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Text("\(number)")
+            Text(verbatim: "\(number)")
                 .font(.callout.weight(.semibold).monospacedDigit())
                 .frame(width: 22, height: 22)
                 .background(Circle().fill(Color.accentColor.opacity(0.15)))

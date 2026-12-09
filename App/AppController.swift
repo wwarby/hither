@@ -216,7 +216,7 @@ final class AppController: NSObject, ObservableObject {
 
     var otherMacForTroubleshooting: Troubleshooting.OtherMac {
         guard isLinked else { return .notLinked }
-        let name = peerName ?? "Your other Mac"
+        let name = peerName ?? String(localized: "Your other Mac", comment: "Stands in for the other Mac's name at the start of a sentence.")
         guard peerVia != nil, let held = peerHeld else { return .unreachable(name: name) }
         return troubleDevices.contains { held.contains($0.address) } ? .holds(name: name) : .doesNotHold(name: name)
     }
@@ -374,11 +374,19 @@ final class AppController: NSObject, ObservableObject {
     var resultText: String? { phase == .idle ? StatusText.result(lastResult) : nil }
 
     var linkStatus: String {
-        if isTryingCode { return "Linking…" }
-        guard isLinked else { return "Not linked to another Mac" }
-        let name = peerName ?? "your other Mac"
-        if let via = peerVia { return "Linked to \(name) (over \(via.rawValue))" }
-        return "Linked to \(name) (not reachable now)"
+        if isTryingCode { return String(localized: "Linking…", comment: "Other Mac menu: status while a link is being made.") }
+        guard isLinked else { return String(localized: "Not linked to another Mac", comment: "Other Mac menu: status.") }
+        let name = peerName ?? Self.otherMacFallback
+        switch peerVia {
+        case .network?: return String(localized: "Linked to \(name) (over network)", comment: "Other Mac menu: status. Argument: the other Mac's name.")
+        case .bluetooth?: return String(localized: "Linked to \(name) (over Bluetooth)", comment: "Other Mac menu: status. Argument: the other Mac's name.")
+        case nil: return String(localized: "Linked to \(name) (not reachable now)", comment: "Other Mac menu: status. Argument: the other Mac's name.")
+        }
+    }
+
+    /// Stands in for the other Mac's name inside a sentence when it isn't known.
+    static var otherMacFallback: String {
+        String(localized: "your other Mac", comment: "Stands in for the other Mac's name inside a sentence, e.g. 'Linked to your other Mac'.")
     }
 
     // MARK: - Sleep and wake

@@ -1,0 +1,202 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ (untested)" : {
+      "comment" : "A device name, marked as not tried with Hither on real hardware."
+    },
+    "%@ and %@" : {
+      "comment" : "Joins the last two items of a list: 'Keyboard and Mouse'.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and %2$@"
+          }
+        }
+      }
+    },
+    "%@ asked for a PIN. Pair it once in System Settings" : {
+      "comment" : "Menu result. Argument: device name."
+    },
+    "%@ connected in %@ s" : {
+      "comment" : "Menu result. Arguments: devices (capitalised list), seconds taken.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ connected in %2$@ s"
+          }
+        }
+      }
+    },
+    "%@ didn't answer" : {
+      "comment" : "Menu result. Argument: devices (capitalised list)."
+    },
+    "%@ still has it" : {
+      "comment" : "Troubleshooting step title. Argument: the other Mac's name. One device."
+    },
+    "%@ still has them" : {
+      "comment" : "Troubleshooting step title. Argument: the other Mac's name. Several devices."
+    },
+    "%@, %@" : {
+      "comment" : "Joins earlier items of a list: 'Keyboard, Mouse and Trackpad'.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@: not connected" : {
+      "comment" : "Menu status line. Argument: device name."
+    },
+    "%@: on %@" : {
+      "comment" : "Menu status line. Arguments: device name, the other Mac's name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: on %2$@"
+          }
+        }
+      }
+    },
+    "%@: on this Mac" : {
+      "comment" : "Menu status line. Argument: device name."
+    },
+    "%@: on your other Mac" : {
+      "comment" : "Menu status line. Argument: device name."
+    },
+    "A few seconds on the cable pairs the %@ with this Mac, whatever any other Mac is doing: even one that's asleep with it, switched off, or in a bag at work. Then unplug it." : {
+      "comment" : "Troubleshooting step detail. Argument: the device in a sentence. One device."
+    },
+    "A few seconds on the cable pairs the %@ with this Mac, whatever any other Mac is doing: even one that's asleep with them, switched off, or in a bag at work. Then unplug them." : {
+      "comment" : "Troubleshooting step detail. Argument: devices in a sentence. Several devices."
+    },
+    "Asking %@ to let go…" : {
+      "comment" : "Menu progress. Argument: the other Mac's name."
+    },
+    "Asking your other Mac to let go…" : {
+      "comment" : "Menu progress."
+    },
+    "Bluetooth devices doze off to save power, and only answer once they're woken." : {
+      "comment" : "Troubleshooting step detail for waking a device."
+    },
+    "Bring %@ Here" : {
+      "comment" : "Menu item. Argument: a device type (Keyboard) or a device's name."
+    },
+    "Bring All Here" : {
+      "comment" : "Menu item: bring three or more devices to this Mac."
+    },
+    "Bring Both Here" : {
+      "comment" : "Menu item: bring two devices to this Mac."
+    },
+    "Click or touch the %@" : {
+      "comment" : "Troubleshooting step title: wake a mouse or trackpad. Argument: devices in a sentence."
+    },
+    "Click the %@ to wake it" : {
+      "comment" : "Menu hint while connecting. Argument: devices in a sentence."
+    },
+    "Connecting %@…" : {
+      "comment" : "Menu progress. Argument: devices in a sentence."
+    },
+    "Couldn't let go of %@" : {
+      "comment" : "Menu result. Argument: devices in a sentence."
+    },
+    "Device" : {
+      "comment" : "Device type, capitalised: menu titles and the start of a sentence."
+    },
+    "Free it on your other Mac" : {
+      "comment" : "Troubleshooting step title. One device."
+    },
+    "Free them on your other Mac" : {
+      "comment" : "Troubleshooting step title. Several devices."
+    },
+    "Hither asked it to let go, and it didn't. On %@, choose Let Go in Hither's menu." : {
+      "comment" : "Troubleshooting step detail. Argument: the other Mac's name. 'Let Go' is a menu item."
+    },
+    "Hither can't reach it, so it's probably asleep, off or away, and may still have it. If it's nearby, open it or press a key on it to wake it: Hither then asks it to let go. If it's off or away, use the cable below." : {
+      "comment" : "Troubleshooting step detail about the other Mac. One device."
+    },
+    "Hither can't reach it, so it's probably asleep, off or away, and may still have them. If it's nearby, open it or press a key on it to wake it: Hither then asks it to let go. If it's off or away, use the cable below." : {
+      "comment" : "Troubleshooting step detail about the other Mac. Several devices."
+    },
+    "Is %@ nearby?" : {
+      "comment" : "Troubleshooting step title. Argument: the other Mac's name."
+    },
+    "Keyboard" : {
+      "comment" : "Device type, capitalised: menu titles and the start of a sentence."
+    },
+    "Let go of %@" : {
+      "comment" : "Menu result. Argument: devices in a sentence."
+    },
+    "Letting go…" : {
+      "comment" : "Menu progress: this Mac is releasing its devices."
+    },
+    "Mouse" : {
+      "comment" : "Device type, capitalised: menu titles and the start of a sentence."
+    },
+    "Nothing" : {
+      "comment" : "An empty list of devices."
+    },
+    "Open Bluetooth settings. If the %@ is listed, click Connect. If it isn't, switch it off and on and look under Nearby Devices." : {
+      "comment" : "Troubleshooting last step detail. Argument: devices in a sentence. 'Connect' and 'Nearby Devices' are System Settings labels."
+    },
+    "Plug it into this Mac with its cable" : {
+      "comment" : "Troubleshooting step title. One device."
+    },
+    "Plug them into this Mac with their cable" : {
+      "comment" : "Troubleshooting step title. Several devices."
+    },
+    "Press a key" : {
+      "comment" : "Troubleshooting step title: wake the keyboard."
+    },
+    "Press a key on the keyboard to wake it" : {
+      "comment" : "Menu hint while connecting."
+    },
+    "Still nothing?" : {
+      "comment" : "Troubleshooting last step title."
+    },
+    "Still waiting. Switch the %@ off and on" : {
+      "comment" : "Menu hint while connecting. Argument: devices in a sentence."
+    },
+    "Switch the %@ off and on" : {
+      "comment" : "Troubleshooting step title. Argument: devices in a sentence, e.g. 'keyboard and mouse'."
+    },
+    "Trackpad" : {
+      "comment" : "Device type, capitalised: menu titles and the start of a sentence."
+    },
+    "Use the switch on the back edge, wait a moment, then press a key. After being let go for more than about 30 seconds, the %@ stops answering until it's restarted." : {
+      "comment" : "Troubleshooting step detail when a keyboard is involved. Argument: devices in a sentence."
+    },
+    "Use the switch on the underside, wait a moment, then click. After being let go for more than about 30 seconds, the %@ stops answering until it's restarted." : {
+      "comment" : "Troubleshooting step detail for a mouse or trackpad. Argument: devices in a sentence."
+    },
+    "While another Mac has the %@, even asleep, the %@ ignores this one. If your other Mac is nearby, wake it and choose Let Go in Hither's menu there. If it's off or away, use the cable below. (Linking your Macs makes this automatic when both are awake.)" : {
+      "comment" : "Troubleshooting step detail. Both arguments: devices in a sentence. 'Let Go' is a menu item.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "While another Mac has the %1$@, even asleep, the %2$@ ignores this one. If your other Mac is nearby, wake it and choose Let Go in Hither's menu there. If it's off or away, use the cable below. (Linking your Macs makes this automatic when both are awake.)"
+          }
+        }
+      }
+    },
+    "device" : {
+      "comment" : "Device type inside a sentence, e.g. 'Switch the device off and on'."
+    },
+    "keyboard" : {
+      "comment" : "Device type inside a sentence, e.g. 'Switch the keyboard off and on'."
+    },
+    "mouse" : {
+      "comment" : "Device type inside a sentence, e.g. 'Switch the mouse off and on'."
+    },
+    "trackpad" : {
+      "comment" : "Device type inside a sentence, e.g. 'Switch the trackpad off and on'."
+    }
+  },
+  "version" : "1.0"
+}

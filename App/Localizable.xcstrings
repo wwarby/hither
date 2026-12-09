@@ -1,0 +1,228 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Allow Bluetooth…" : {
+
+    },
+    "Back" : {
+
+    },
+    "Bluetooth is off" : {
+
+    },
+    "Bring Here" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Check for Updates…" : {
+
+    },
+    "Check that both Macs show the same number, then click Link on both." : {
+
+    },
+    "Choose yours under Devices" : {
+
+    },
+    "Clicked Link on %@" : {
+
+    },
+    "Close" : {
+
+    },
+    "Connected. You're all set." : {
+
+    },
+    "Copy the code" : {
+
+    },
+    "Couldn't finish linking with %@. Nothing was saved." : {
+
+    },
+    "Devices" : {
+
+    },
+    "Done" : {
+
+    },
+    "Help Me Connect It…" : {
+
+    },
+    "Hither" : {
+
+    },
+    "Hither %@ on GitHub…" : {
+
+    },
+    "Hither comes with no support. Issues are read on a best-endeavours basis, with no guarantee they'll be fixed." : {
+
+    },
+    "Hither has stopped trying. Do the steps below, then click Try Again." : {
+
+    },
+    "Hither needs Bluetooth permission" : {
+
+    },
+    "Launch at Login" : {
+
+    },
+    "Let Go" : {
+
+    },
+    "Let Go When This Mac Sleeps or Shuts Down" : {
+
+    },
+    "Let's get your %@ here" : {
+
+    },
+    "Letters and numbers only: the dashes go in by themselves." : {
+
+    },
+    "Link" : {
+
+    },
+    "Link Again…" : {
+
+    },
+    "Link Your Other Mac" : {
+
+    },
+    "Link Your Other Mac…" : {
+
+    },
+    "Link with a code" : {
+
+    },
+    "Link your other Mac" : {
+
+    },
+    "Linked to %@ (not reachable now)" : {
+      "comment" : "Other Mac menu: status. Argument: the other Mac's name."
+    },
+    "Linked to %@ (over Bluetooth)" : {
+      "comment" : "Other Mac menu: status. Argument: the other Mac's name."
+    },
+    "Linked to %@ (over network)" : {
+      "comment" : "Other Mac menu: status. Argument: the other Mac's name."
+    },
+    "Linked to %@ now. A new link replaces it, but only once the new one works." : {
+
+    },
+    "Linked with %@" : {
+
+    },
+    "Linking with %@…" : {
+
+    },
+    "Linking…" : {
+      "comment" : "Other Mac menu: status while a link is being made."
+    },
+    "Look Again" : {
+
+    },
+    "Looking for your other Mac nearby…" : {
+
+    },
+    "Looking for your other Mac…" : {
+
+    },
+    "No Mac answered with this code. Check it matches the one on your other Mac, that its window is still open there, and that both Macs are on the same network or have Bluetooth on. Nothing was saved." : {
+
+    },
+    "No keyboard or mouse chosen yet" : {
+
+    },
+    "None paired with this Mac yet" : {
+
+    },
+    "Not linked to another Mac" : {
+      "comment" : "Other Mac menu: status."
+    },
+    "Now click Link on %@" : {
+
+    },
+    "On the other Mac, open Hither's menu and choose Other Mac › Link Your Other Mac… › Use a Code Instead › Type a Code From Your Other Mac." : {
+
+    },
+    "On your other Mac, choose Other Mac › Link Your Other Mac… in Hither's menu, and keep both windows open." : {
+
+    },
+    "Open Bluetooth Settings" : {
+
+    },
+    "Open Bluetooth Settings…" : {
+
+    },
+    "Other Mac" : {
+
+    },
+    "Pair One in Bluetooth Settings…" : {
+
+    },
+    "Pair it once in System Settings › Bluetooth" : {
+
+    },
+    "Quit Hither" : {
+
+    },
+    "Report an Issue…" : {
+
+    },
+    "Send to %@" : {
+      "comment" : "Menu item. Argument: the other Mac's name."
+    },
+    "Send to Other Mac" : {
+      "comment" : "Menu item, when the other Mac's name isn't known."
+    },
+    "Show Log" : {
+
+    },
+    "Shows this number too" : {
+
+    },
+    "Stop" : {
+
+    },
+    "This is optional. Without it, Hither still takes your keyboard and mouse from your other Mac when that Mac is asleep or off. Linking lets this Mac take them while the other one is awake too." : {
+
+    },
+    "Try Again" : {
+
+    },
+    "Trying to connect…" : {
+      "comment" : "Troubleshooter status while Hither works."
+    },
+    "Type the code from your other Mac" : {
+
+    },
+    "Type this code on your other Mac" : {
+
+    },
+    "Unlink" : {
+
+    },
+    "Use a Code Instead" : {
+
+    },
+    "Use this if your Macs can't find each other nearby. Show a code on one Mac and type it on the other." : {
+
+    },
+    "Waiting for your other Mac… Keep this window open until it links." : {
+
+    },
+    "Work down this list. Hither keeps trying the whole time, so there's nothing to click after each step." : {
+
+    },
+    "XXXX-XXXX-XXXX-XXXX" : {
+
+    },
+    "Your other Mac" : {
+      "comment" : "Stands in for the other Mac's name at the start of a sentence."
+    },
+    "your other Mac" : {
+      "comment" : "Stands in for the other Mac's name inside a sentence, e.g. 'Linked to your other Mac'."
+    }
+  },
+  "version" : "1.0"
+}

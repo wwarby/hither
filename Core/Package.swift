@@ -10,13 +10,16 @@ import PackageDescription
 // wake, self-install).
 let package = Package(
     name: "HitherCore",
+    defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "HitherCore", targets: ["HitherCore"]),
         .library(name: "HitherSystem", targets: ["HitherSystem"]),
     ],
     targets: [
-        .target(name: "HitherCore"),
+        // Localizable.xcstrings: every piece of wording HitherCore produces
+        // (menu status, troubleshooting steps), English text as the key.
+        .target(name: "HitherCore", resources: [.process("Resources")]),
         .target(name: "HitherSystem", dependencies: ["HitherCore"]),
         .testTarget(name: "HitherCoreTests", dependencies: ["HitherCore"]),
         // Runs against the real system without touching Bluetooth pairings:
