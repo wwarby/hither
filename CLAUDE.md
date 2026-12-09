@@ -2,6 +2,10 @@
 
 A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Magic Keyboard and Magic Mouse (and, untested, a Magic Trackpad) to whichever of his two MacBooks he's at: one click when the other Mac is awake and linked, and a guide (Help Me Connect It…) when the other Mac is asleep, off or away. Free, MIT, support only on a best-endeavours basis through GitHub Issues, distributed as a notarised DMG on GitHub Releases, installed the standard way by dragging to /Applications like Gloaming and SpectraSpace (never the App Store, so private APIs are fine). Same structure and release flow as Gloaming. Keep it small: no dependencies apart from Sparkle, and no features beyond moving devices (William explicitly doesn't want clipboard sharing, "transfer before sleep" options and the like).
 
+## Shared context
+
+Synced from wwarby/claude-config @ 11605c7 (2026-12-09). William's global rules that are safe to publish are copied into `notes/shared-context.md`, and the shared skills that apply into `.claude/skills/` (disk-hygiene, visual-qa, store-release, seo-and-aso, learn-from-conversation, sync-shared-context). Items marked `<!-- shared: ... -->` are copies: change them upstream (learn-from-conversation), not here. This repo is public, so personal sections stay in the private repo only. Sync again when this is over a week old. The rules in this file override the shared ones.
+
 ## Architecture
 
 - `Core/` is a Swift package, tested with `swift test`:
@@ -54,7 +58,6 @@ Tests/Functional/functional-test.sh     # real keyboard paired here; tap Shift d
 ## Disk hygiene
 
 - All output lives under `scratch/` (git-ignored). `scripts/clean.sh` is a dry run; `--apply` deletes; `--deep` also deletes the build folders. Run `scripts/clean.sh --apply` at the end of any task that built or tested.
-- Before a release or a long test run, check `df -h /System/Volumes/Data`; under 30 GB free, stop and say so.
 
 ## Logs
 
