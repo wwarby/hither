@@ -16,9 +16,11 @@ struct TroubleshootView: View {
             Text("Let's get your \(noun) here").font(.title2.weight(.semibold))
             status
             if !arrived {
-                Text("Work down this list. Hither keeps trying the whole time, so there's nothing to click after each step.")
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                if let intro = Troubleshooting.intro(isTrying: controller.phase != .idle) {
+                    Text(intro)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 VStack(alignment: .leading, spacing: 12) {
                     let steps = Troubleshooting.steps(for: devices, otherMac: controller.otherMacForTroubleshooting,
                                                       probablyQuiet: controller.deviceProbablyQuiet)
