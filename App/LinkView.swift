@@ -14,7 +14,8 @@ struct LinkView: View {
     @Environment(\.dismiss) private var dismiss
 
     enum Mode: Equatable { case nearby, choose, show(LinkCode), enter }
-    enum Attempt: Equatable { case idle, looking, failed, linked(String) }
+    /// `linked` carries the other Mac's name, nil when it isn't known.
+    enum Attempt: Equatable { case idle, looking, failed, linked(String?) }
 
     @State private var mode: Mode = .nearby
     @State private var typed = ""
@@ -122,29 +123,42 @@ struct LinkView: View {
         }
     }
 
+    /// One Mac found nearby: its name, the number to compare and Link on
+    /// one line, and what to do next on its own line below, at full width,
+    /// so it doesn't wrap beside the number however long the name is.
     private func nearbyRow(_ mac: NearbyLink.Found) -> some View {
         let clickedHere = controller.nearbyConfirmed == mac.id
-        return HStack(spacing: 14) {
+        return HStack(alignment: .top, spacing: 14) {
             Image(systemName: "laptopcomputer")
                 .font(.system(size: 22))
                 .foregroundStyle(.tint)
-                .frame(width: 30)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(mac.name).font(.headline)
-                if clickedHere {
-                    Text("Now click Link on \(mac.name)").font(.callout).foregroundStyle(.secondary)
-                } else if mac.theyConfirmed {
-                    Text("Clicked Link on \(mac.name)").font(.callout).foregroundStyle(.secondary)
-                } else {
-                    Text("Shows this number too").font(.callout).foregroundStyle(.secondary)
+                .frame(width: 30, height: 30)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 14) {
+                    Text(mac.name)
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    Text(mac.check)
+                        .font(.system(size: 22, weight: .medium, design: .monospaced))
+                        .fixedSize()
+                    Button("Link") { controller.confirmNearby(mac.id) }
+                        .keyboardShortcut(controller.nearbyFound.count == 1 ? .defaultAction : nil)
+                        .disabled(clickedHere)
                 }
+                Group {
+                    if clickedHere {
+                        Text("Now click Link on \(mac.name)")
+                    } else if mac.theyConfirmed {
+                        Text("Clicked Link on \(mac.name)")
+                    } else {
+                        Text("Shows this number too")
+                    }
+                }
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer()
-            Text(mac.check)
-                .font(.system(size: 22, weight: .medium, design: .monospaced))
-            Button("Link") { controller.confirmNearby(mac.id) }
-                .keyboardShortcut(controller.nearbyFound.count == 1 ? .defaultAction : nil)
-                .disabled(clickedHere)
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.08)))
@@ -172,8 +186,7 @@ struct LinkView: View {
                 }
             }
             if controller.isLinked {
-                Label("Linked to \(controller.peerName ?? "your other Mac") now. A new link replaces it, but only once the new one works.",
-                      systemImage: "info.circle")
+                Label(alreadyLinkedNote, systemImage: "info.circle")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -192,7 +205,7 @@ struct LinkView: View {
     // MARK: Show
 
     private func show(_ code: LinkCode) -> some View {
-        let linkedName = controller.isLinked && !controller.isTryingCode ? controller.peerName ?? "your other Mac" : nil
+        let linkedName = controller.isLinked && !controller.isTryingCode ? Self.linkedWith(controller.peerName) : nil
         return VStack(alignment: .leading, spacing: 18) {
             Text("Type this code on your other Mac").font(.title2.weight(.semibold))
             HStack {
@@ -213,7 +226,7 @@ struct LinkView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let linkedName {
-                Label("Linked with \(linkedName)", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                Label(linkedName, systemImage: "checkmark.circle.fill").foregroundStyle(.green)
             } else {
                 HStack(spacing: 8) {
                     ProgressView().controlSize(.small)
@@ -264,7 +277,7 @@ struct LinkView: View {
                           systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
                 case .linked(let name):
-                    Label("Linked with \(name)", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                    Label(Self.linkedWith(name), systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -278,10 +291,36 @@ struct LinkView: View {
                 }
                 .disabled(isLinkedNow)
                 Spacer()
-                Button(attempt == .failed ? "Try Again" : "Link", action: submit)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(LinkCode(typed) == nil || attempt == .looking || isLinkedNow)
+                Group {
+                    if attempt == .failed {
+                        Button("Try Again", action: submit)
+                    } else {
+                        Button("Link", action: submit)
+                    }
+                }
+                .keyboardShortcut(.defaultAction)
+                .disabled(LinkCode(typed) == nil || attempt == .looking || isLinkedNow)
             }
+        }
+    }
+
+    /// "Linked with <name>", or a whole sentence of its own when the name
+    /// isn't known, so no translation has to splice a phrase in.
+    static func linkedWith(_ name: String?) -> String {
+        if let name {
+            String(localized: "Linked with \(name)", comment: "Link window, once linked. Argument: the other Mac's name.")
+        } else {
+            String(localized: "Linked with your other Mac", comment: "Link window, once linked, when the other Mac's name isn't known.")
+        }
+    }
+
+    private var alreadyLinkedNote: String {
+        if let name = controller.peerName {
+            String(localized: "Linked to \(name) now. A new link replaces it, but only once the new one works.",
+                   comment: "Link window, choosing how to link while already linked. Argument: the other Mac's name.")
+        } else {
+            String(localized: "Linked to your other Mac now. A new link replaces it, but only once the new one works.",
+                   comment: "Link window, choosing how to link while already linked, when the other Mac's name isn't known.")
         }
     }
 
@@ -294,7 +333,7 @@ struct LinkView: View {
             let linked = await controller.enterCode(code)
             guard !Task.isCancelled else { return }
             if linked {
-                attempt = .linked(controller.peerName ?? "your other Mac")
+                attempt = .linked(controller.peerName)
                 try? await Task.sleep(for: .seconds(1.5))
                 if !Task.isCancelled { dismiss() }
             } else {
@@ -322,8 +361,8 @@ struct LinkView: View {
 /// A big, plain row for one of the two ways to link.
 private struct ChoiceButton: View {
     let symbol: String
-    let title: String
-    let detail: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
     let action: () -> Void
 
     var body: some View {

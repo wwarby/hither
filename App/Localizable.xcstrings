@@ -107,10 +107,16 @@
       "comment" : "Other Mac menu: status. Argument: the other Mac's name."
     },
     "Linked to %@ now. A new link replaces it, but only once the new one works." : {
-
+      "comment" : "Link window, choosing how to link while already linked. Argument: the other Mac's name."
+    },
+    "Linked to your other Mac now. A new link replaces it, but only once the new one works." : {
+      "comment" : "Link window, choosing how to link while already linked, when the other Mac's name isn't known."
     },
     "Linked with %@" : {
-
+      "comment" : "Link window, once linked. Argument: the other Mac's name."
+    },
+    "Linked with your other Mac" : {
+      "comment" : "Link window, once linked, when the other Mac's name isn't known."
     },
     "Linking with %@…" : {
 
@@ -178,10 +184,16 @@
     "Show Log" : {
 
     },
+    "Show a Code on This Mac" : {
+
+    },
     "Shows this number too" : {
 
     },
     "Stop" : {
+
+    },
+    "Then type it on your other Mac." : {
 
     },
     "This is optional. Linking lets this Mac ask your other Mac to let go of your keyboard and mouse while it's awake, so they come over in one click. Without it, Hither guides you through moving them by hand." : {
@@ -193,6 +205,9 @@
     "Trying to connect…" : {
       "comment" : "Troubleshooter status while Hither works."
     },
+    "Type a Code From Your Other Mac" : {
+
+    },
     "Type the code from your other Mac" : {
 
     },
@@ -203,6 +218,9 @@
 
     },
     "Use a Code Instead" : {
+
+    },
+    "Use this if the other Mac is already showing one." : {
 
     },
     "Use this if your Macs can't find each other nearby. Show a code on one Mac and type it on the other." : {
