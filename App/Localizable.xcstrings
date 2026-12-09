@@ -184,7 +184,7 @@
     "Stop" : {
 
     },
-    "This is optional. Without it, Hither still takes your keyboard and mouse from your other Mac when that Mac is asleep or off. Linking lets this Mac take them while the other one is awake too." : {
+    "This is optional. Linking lets this Mac ask your other Mac to let go of your keyboard and mouse while it's awake, so they come over in one click. Without it, Hither guides you through moving them by hand." : {
 
     },
     "Try Again" : {
