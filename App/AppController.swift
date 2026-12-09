@@ -429,7 +429,9 @@ final class AppController: NSObject, ObservableObject {
         defer { isSearching = false }
         guard let nearby = await bluetooth.discover(seconds: 8) else { return }
         for d in nearby.devices where d.isAppleInputDevice { foundNearby[d.address] = d }
-        log.log("searched nearby: \(nearby.devices.filter(\.isAppleInputDevice).map(\.name))")
+        let others = nearby.devices.filter { !$0.isAppleInputDevice }
+            .map { "\($0.name) (\($0.address), class \(String($0.classOfDevice, radix: 16)))" }
+        log.log("searched nearby: \(nearby.devices.filter(\.isAppleInputDevice).map(\.name)); also heard \(others)")
         settings.adopt(nearby.devices, includeUnpaired: true)
         updateCandidates(result.devices)
         refresh()
