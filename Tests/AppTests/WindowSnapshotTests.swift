@@ -94,6 +94,12 @@ struct WindowSnapshotTests {
         try link("nearby-confirmed-here") { $0.stageForSnapshot(nearbyFound: [Self.otherMac], nearbyConfirmed: Self.otherMac.id) }
     }
 
+    /// A long name wraps under itself and the next step keeps its own full-width line.
+    @Test func linkNearbyConfirmedHereLongName() throws {
+        let long = NearbyLink.Found(id: "studio", name: "William's MacBook Pro (16-inch, Nov 2023)", check: "482 913", theyConfirmed: false)
+        try link("nearby-confirmed-here-long-name") { $0.stageForSnapshot(nearbyFound: [long], nearbyConfirmed: long.id) }
+    }
+
     @Test func linkNearbyConfirmedThere() throws {
         let theirs = NearbyLink.Found(id: "work", name: "Work MacBook", check: "482 913", theyConfirmed: true)
         try link("nearby-confirmed-there") { $0.stageForSnapshot(nearbyFound: [theirs]) }
