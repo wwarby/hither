@@ -13,13 +13,20 @@ A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Ma
 - `App/` is the menu bar app: `AppController` owns everything, `MenuContent` is the menu, `LinkView` the one-off linking window. `LSUIElement`: no Dock icon.
 - `project.yml` is the XcodeGen spec; never edit the generated project.
 
-## Bluetooth rules (from research; confirm on hardware)
+## Bluetooth rules (partly measured; the rest from research)
 
 These are assumptions from blueutil, Magic Switch and forum reports until the two-Mac checklist (`notes/manual-test-checklist.md`) confirms them; update this section with what's measured. Don't "simplify" them away without that evidence.
 
 - A Magic device keeps one pairing and ignores other Macs while its Mac is reachable, asleep included. The holder must forget it (`-remove`, private) before another Mac can pair it.
 - Never `openConnection` to an unpaired device: bluetoothd then pairs it itself and shows a "Connection Request" dialog. Pair with `IOBluetoothDevicePair`; reconnect with `openConnection` only when this Mac holds the pairing.
 - `remoteNameRequest` never calls back on macOS 26+: useless as an "are you awake?" probe.
+
+Measured on macOS 27.2.1 with a Magic Keyboard with Numeric Keypad, one Mac, through the app (the helper run from Terminal gets "Bluetooth permission denied"):
+
+- `IOBluetoothDeviceInquiry` is dead for third-party processes: `start()` returns 0, then nothing (no started, no found), in the helper and in the app. `recentDevices` is empty too. So Hither can't find an unpaired keyboard; System Settings' Nearby Devices can. A CoreBluetooth LE scan works but a Magic Keyboard doesn't advertise over LE.
+- `-remove` (release) works and is instant. `IOBluetoothDevicePair` works without any dialog.
+- Re-pairing right after a release: two quick 0x02 failures (the old link still closing), then paired about 4 s after the release, 0.3 s per attempt. Retry fast.
+- About 30 s after a release with no new pairing, the keyboard stops answering pages (0x04 after 16 s) until it's switched off and on; after that it paired in 11 s.
 - Do Bluetooth changes in a fresh process (the helper). Reads in the app are fine.
 - Let go on sleep (IOKit willSleep, holding the ack until done) and on power off (applicationShouldTerminate while NSWorkspace.willPowerOff), except clamshell sleep. Take back on full wake (display awake), never on a dark wake, never what the other Mac holds or is claiming.
 - A device that's held by a crashed/powered-off Mac needs switching off and on; the menu says so after 25 s.
