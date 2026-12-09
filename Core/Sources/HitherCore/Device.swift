@@ -31,12 +31,23 @@ public enum DeviceKind: String, Codable, Sendable, CaseIterable {
         }
     }
 
+    /// "Keyboard": on its own, as in "Bring Keyboard Here".
     public var noun: String {
         switch self {
-        case .keyboard: return "Keyboard"
-        case .mouse: return "Mouse"
-        case .trackpad: return "Trackpad"
-        case .other: return "Device"
+        case .keyboard: return String(localized: "Keyboard", bundle: .module, comment: "Device type, capitalised: menu titles and the start of a sentence.")
+        case .mouse: return String(localized: "Mouse", bundle: .module, comment: "Device type, capitalised: menu titles and the start of a sentence.")
+        case .trackpad: return String(localized: "Trackpad", bundle: .module, comment: "Device type, capitalised: menu titles and the start of a sentence.")
+        case .other: return String(localized: "Device", bundle: .module, comment: "Device type, capitalised: menu titles and the start of a sentence.")
+        }
+    }
+
+    /// "keyboard": inside a sentence, as in "Switch the keyboard off and on".
+    public var nounInSentence: String {
+        switch self {
+        case .keyboard: return String(localized: "keyboard", bundle: .module, comment: "Device type inside a sentence, e.g. 'Switch the keyboard off and on'.")
+        case .mouse: return String(localized: "mouse", bundle: .module, comment: "Device type inside a sentence, e.g. 'Switch the mouse off and on'.")
+        case .trackpad: return String(localized: "trackpad", bundle: .module, comment: "Device type inside a sentence, e.g. 'Switch the trackpad off and on'.")
+        case .other: return String(localized: "device", bundle: .module, comment: "Device type inside a sentence, e.g. 'Switch the device off and on'.")
         }
     }
 
@@ -115,16 +126,37 @@ public struct DeviceInfo: Codable, Hashable, Sendable {
     public var asManaged: ManagedDevice { ManagedDevice(address: address, name: name, kind: kind) }
 }
 
+extension ManagedDevice {
+    /// The owner's name for it, marked when the kind hasn't been tried on real hardware.
+    public var displayName: String {
+        guard !kind.isTested else { return name }
+        let name = name
+        return String(localized: "\(name) (untested)", bundle: .module, comment: "A device name, marked as not tried with Hither on real hardware.")
+    }
+}
+
 extension Array where Element == ManagedDevice {
     /// "Keyboard", "Keyboard and Mouse", "Keyboard, Mouse and Trackpad".
-    public var spokenList: String {
-        let names = sorted { $0.kind.sortOrder < $1.kind.sortOrder }.map(\.kind.noun)
-        var unique: [String] = []
-        for n in names where !unique.contains(n) { unique.append(n) }
-        switch unique.count {
-        case 0: return "Nothing"
-        case 1: return unique[0]
-        default: return unique.dropLast().joined(separator: ", ") + " and " + unique.last!
+    public var spokenList: String { Self.join(nouns(\.noun)) }
+
+    /// The same list for use inside a sentence: "keyboard and mouse".
+    public var spokenListInSentence: String { Self.join(nouns(\.nounInSentence)) }
+
+    private func nouns(_ word: (DeviceKind) -> String) -> [String] {
+        var kinds: [DeviceKind] = []
+        for k in sorted(by: { $0.kind.sortOrder < $1.kind.sortOrder }).map(\.kind) where !kinds.contains(k) { kinds.append(k) }
+        return kinds.map(word)
+    }
+
+    private static func join(_ words: [String]) -> String {
+        guard var list = words.first else {
+            return String(localized: "Nothing", bundle: .module, comment: "An empty list of devices.")
         }
+        for (i, word) in words.enumerated().dropFirst() {
+            list = i == words.count - 1
+                ? String(localized: "\(list) and \(word)", bundle: .module, comment: "Joins the last two items of a list: 'Keyboard and Mouse'.")
+                : String(localized: "\(list), \(word)", bundle: .module, comment: "Joins earlier items of a list: 'Keyboard, Mouse and Trackpad'.")
+        }
+        return list
     }
 }

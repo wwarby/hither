@@ -1,6 +1,7 @@
 import Foundation
 
-/// Menu wording, kept out of the view so it can be tested.
+/// Menu wording, kept out of the view so it can be tested. The text lives in
+/// Localizable.xcstrings (English text as the key).
 public enum StatusText {
     public enum Whereabouts: Equatable, Sendable {
         case here
@@ -15,11 +16,16 @@ public enum StatusText {
     }
 
     public static func line(for device: ManagedDevice, _ w: Whereabouts) -> String {
-        let untested = device.kind.isTested ? "" : " (untested)"
+        let name = device.displayName
         switch w {
-        case .here: return "\(device.name)\(untested): on this Mac"
-        case .otherMac(let name): return "\(device.name)\(untested): on \(name ?? "your other Mac")"
-        case .notConnected: return "\(device.name)\(untested): not connected"
+        case .here:
+            return String(localized: "\(name): on this Mac", bundle: .module, comment: "Menu status line. Argument: device name.")
+        case .otherMac(let mac?):
+            return String(localized: "\(name): on \(mac)", bundle: .module, comment: "Menu status line. Arguments: device name, the other Mac's name.")
+        case .otherMac(nil):
+            return String(localized: "\(name): on your other Mac", bundle: .module, comment: "Menu status line. Argument: device name.")
+        case .notConnected:
+            return String(localized: "\(name): not connected", bundle: .module, comment: "Menu status line. Argument: device name.")
         }
     }
 
@@ -38,24 +44,40 @@ public enum StatusText {
         let nouns = sorted.map(\.kind.noun)
         let nounsAreUnique = Set(nouns).count == nouns.count
         let singles = sorted.map { d in
-            BringChoice(title: "Bring \(nounsAreUnique ? d.kind.noun : d.name) Here", devices: [d])
+            let what = nounsAreUnique ? d.kind.noun : d.name
+            return BringChoice(title: String(localized: "Bring \(what) Here", bundle: .module,
+                                             comment: "Menu item. Argument: a device type (Keyboard) or a device's name."),
+                               devices: [d])
         }
         guard sorted.count > 1 else { return singles }
-        let all = BringChoice(title: sorted.count == 2 ? "Bring Both Here" : "Bring All Here", devices: sorted)
-        return [all] + singles
+        let title = sorted.count == 2
+            ? String(localized: "Bring Both Here", bundle: .module, comment: "Menu item: bring two devices to this Mac.")
+            : String(localized: "Bring All Here", bundle: .module, comment: "Menu item: bring three or more devices to this Mac.")
+        return [BringChoice(title: title, devices: sorted)] + singles
     }
 
     public static func progress(_ phase: SwitchCoordinator.Phase, peerName: String?) -> String? {
         switch phase {
         case .idle: return nil
-        case .askingPeer: return "Asking \(peerName ?? "your other Mac") to let go…"
-        case .releasing: return "Letting go…"
+        case .askingPeer:
+            if let peerName {
+                return String(localized: "Asking \(peerName) to let go…", bundle: .module, comment: "Menu progress. Argument: the other Mac's name.")
+            }
+            return String(localized: "Asking your other Mac to let go…", bundle: .module, comment: "Menu progress.")
+        case .releasing:
+            return String(localized: "Letting go…", bundle: .module, comment: "Menu progress: this Mac is releasing its devices.")
         case let .pulling(waiting, hint):
+            let noun = waiting.spokenListInSentence
             switch hint {
-            case .none: return "Connecting \(waiting.spokenList.lowercased())…"
-            case .pressAKey: return waiting.contains { $0.kind == .keyboard }
-                ? "Press a key on the keyboard to wake it" : "Click the \(waiting.spokenList.lowercased()) to wake it"
-            case .powerCycle: return "Still waiting. Switch the \(waiting.spokenList.lowercased()) off and on"
+            case .none:
+                return String(localized: "Connecting \(noun)…", bundle: .module, comment: "Menu progress. Argument: devices in a sentence.")
+            case .pressAKey:
+                return waiting.contains { $0.kind == .keyboard }
+                    ? String(localized: "Press a key on the keyboard to wake it", bundle: .module, comment: "Menu hint while connecting.")
+                    : String(localized: "Click the \(noun) to wake it", bundle: .module, comment: "Menu hint while connecting. Argument: devices in a sentence.")
+            case .powerCycle:
+                return String(localized: "Still waiting. Switch the \(noun) off and on", bundle: .module,
+                              comment: "Menu hint while connecting. Argument: devices in a sentence.")
             }
         }
     }
@@ -63,11 +85,25 @@ public enum StatusText {
     public static func result(_ result: SwitchCoordinator.Result?) -> String? {
         switch result {
         case nil, .cancelled?, .alreadyHere?: return nil
-        case let .arrived(devices, seconds)?: return "\(devices.spokenList) connected in \(String(format: "%.1f", seconds)) s"
-        case let .gaveUp(devices)?: return "\(devices.spokenList) didn't answer"
-        case let .released(devices)?: return devices.isEmpty ? nil : "Let go of \(devices.spokenList.lowercased())"
-        case let .releaseFailed(devices)?: return "Couldn't let go of \(devices.spokenList.lowercased())"
-        case let .needsPIN(device)?: return "\(device.name) asked for a PIN. Pair it once in System Settings"
+        case let .arrived(devices, seconds)?:
+            let list = devices.spokenList
+            let time = seconds.formatted(.number.precision(.fractionLength(1)))
+            return String(localized: "\(list) connected in \(time) s", bundle: .module,
+                          comment: "Menu result. Arguments: devices (capitalised list), seconds taken.")
+        case let .gaveUp(devices)?:
+            let list = devices.spokenList
+            return String(localized: "\(list) didn't answer", bundle: .module, comment: "Menu result. Argument: devices (capitalised list).")
+        case let .released(devices)?:
+            guard !devices.isEmpty else { return nil }
+            let noun = devices.spokenListInSentence
+            return String(localized: "Let go of \(noun)", bundle: .module, comment: "Menu result. Argument: devices in a sentence.")
+        case let .releaseFailed(devices)?:
+            let noun = devices.spokenListInSentence
+            return String(localized: "Couldn't let go of \(noun)", bundle: .module, comment: "Menu result. Argument: devices in a sentence.")
+        case let .needsPIN(device)?:
+            let name = device.name
+            return String(localized: "\(name) asked for a PIN. Pair it once in System Settings", bundle: .module,
+                          comment: "Menu result. Argument: device name.")
         }
     }
 }

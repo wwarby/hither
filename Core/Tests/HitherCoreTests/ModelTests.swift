@@ -55,6 +55,13 @@ struct DeviceKindTests {
         #expect([mouse, keyboard].spokenList == "Keyboard and Mouse")
         let pad = ManagedDevice(address: "aa-bb-cc-dd-ee-03", name: "Pad", kind: .trackpad)
         #expect([pad, mouse, keyboard].spokenList == "Keyboard, Mouse and Trackpad")
+        #expect([pad, mouse, keyboard].spokenListInSentence == "keyboard, mouse and trackpad")
+        #expect([mouse, mouse].spokenListInSentence == "mouse")
+    }
+
+    @Test func untestedKindsAreMarkedInTheirName() {
+        #expect(keyboard.displayName == "Magic Keyboard")
+        #expect(ManagedDevice(address: "aa-bb-cc-dd-ee-03", name: "Pad", kind: .trackpad).displayName == "Pad (untested)")
     }
 }
 
