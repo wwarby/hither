@@ -20,6 +20,23 @@ ARROW_TAIL = np.array((70, 205, 255), np.float32)   # sky
 ARROW_HEAD = np.array((36, 98, 255), np.float32)    # Hither blue
 
 
+def write_web_icons(big, docs):
+    """Favicons and the touch icon fill their square: the macOS grid's
+    margin and shadow would make them tiny in a browser tab. Favicons keep
+    the rounded, transparent corners; the touch icon is square and opaque
+    because iOS rounds it itself."""
+    w = big.width
+    tile = big.crop((round(w * 100 / 1024), round(w * 100 / 1024),
+                     round(w * 924 / 1024), round(w * 924 / 1024)))
+    for px in (48, 96, 192):
+        tile.resize((px, px), Image.LANCZOS).save(os.path.join(docs, f"img/favicon-{px}.png"))
+    tile.resize((48, 48), Image.LANCZOS).save(os.path.join(docs, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
+    edge = tile.getpixel((tile.width // 2, round(tile.height * 0.04)))
+    opaque = Image.new("RGBA", tile.size, edge[:3] + (255,))
+    opaque.alpha_composite(tile)
+    opaque.convert("RGB").resize((180, 180), Image.LANCZOS).save(os.path.join(docs, "apple-touch-icon.png"))
+
+
 def u(v):
     return v * K
 
@@ -144,8 +161,7 @@ def main():
     os.makedirs(os.path.join(docs, "img"), exist_ok=True)
     big.resize((512, 512), Image.LANCZOS).save(os.path.join(docs, "img/icon.png"))
     big.resize((512, 512), Image.LANCZOS).save(os.path.join(docs, "img/icon.webp"), quality=90)
-    big.resize((180, 180), Image.LANCZOS).save(os.path.join(docs, "apple-touch-icon.png"))
-    big.save(os.path.join(docs, "favicon.ico"), sizes=[(48, 48), (96, 96)])
+    write_web_icons(big, docs)
     print("wrote icons")
 
 

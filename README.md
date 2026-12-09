@@ -47,7 +47,7 @@ xcodebuild -project Hither.xcodeproj -scheme Hither -configuration Debug -derive
 Tests/Functional/functional-test.sh        # real keyboard, real Bluetooth
 ```
 
-Releases: `scripts/release.sh "What changed"` (see [CLAUDE.md](CLAUDE.md)).
+Releases: `scripts/release.sh "What changed"` (see the comments at the top of the script).
 
 ## Credits
 
