@@ -34,6 +34,7 @@ final class AppController: NSObject, ObservableObject {
     @Published private(set) var isSearching = false
     /// Apple input devices found nearby this session that aren't paired here.
     private var foundNearby: [String: DeviceInfo] = [:]
+    private var lastSearch: Date?
     @Published private(set) var localStates: [String: LocalState] = [:]
     /// What the other Mac said it holds; nil if it hasn't answered lately.
     @Published private(set) var peerHeld: Set<String>?
@@ -419,7 +420,11 @@ final class AppController: NSObject, ObservableObject {
         settings.adopt(result.devices)
         updateCandidates(result.devices)
         refresh()
-        guard searchNearby || settings.devices.isEmpty, !isSearching else { return }
+        // Unprompted searches (nothing chosen yet) at most every 2 minutes:
+        // an inquiry slows other Bluetooth traffic while it runs.
+        let due = lastSearch.map { Date().timeIntervalSince($0) > 120 } ?? true
+        guard searchNearby || (settings.devices.isEmpty && due), !isSearching else { return }
+        lastSearch = Date()
         isSearching = true
         defer { isSearching = false }
         guard let nearby = await bluetooth.discover(seconds: 8) else { return }
