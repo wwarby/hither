@@ -329,7 +329,7 @@ struct TroubleshootingTests {
         #expect(held[1].title == "Work still has it")
         #expect(held[0].title == "Press a key")
         let both = Troubleshooting.steps(for: [keyboard, mouse], otherMac: .unreachable(name: "Work"))
-        #expect(both[1].title == "Is Work awake nearby?")
+        #expect(both[1].title == "Is Work nearby?")
         #expect(both[3].title == "Plug them into this Mac with their cable")
         #expect(Troubleshooting.steps(for: [mouse], otherMac: .notLinked)[0].title.hasPrefix("Click"))
     }

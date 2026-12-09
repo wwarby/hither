@@ -57,10 +57,10 @@ public enum Troubleshooting {
                               detail: "Hither asked it to let go, and it didn't. On \(name), choose Let Go in Hither's menu."))
         case .notLinked:
             steps.append(Step(kind: .otherMac, title: "Free \(it) on your other Mac",
-                              detail: "While a Mac that has the \(noun) is awake nearby, the \(noun) ignores every other Mac. If your other Mac is awake, choose Let Go in Hither's menu there, or close its lid. (Linking your Macs makes this automatic.)"))
+                              detail: "While another Mac has the \(noun), even asleep, the \(noun) ignores this one. If your other Mac is nearby, wake it and choose Let Go in Hither's menu there. If it's off or away, use the cable below. (Linking your Macs makes this automatic when both are awake.)"))
         case .unreachable(let name):
-            steps.append(Step(kind: .otherMac, title: "Is \(name) awake nearby?",
-                              detail: "Hither can't reach it. If it's awake, choose Let Go in Hither's menu there, or close its lid. If it's asleep, off or away, skip this: it let go when it went to sleep."))
+            steps.append(Step(kind: .otherMac, title: "Is \(name) nearby?",
+                              detail: "Hither can't reach it, so it's probably asleep, off or away, and may still have \(it). If it's nearby, open it or press a key on it to wake it: Hither then asks it to let go. If it's off or away, use the cable below."))
         case .doesNotHold:
             break
         }
