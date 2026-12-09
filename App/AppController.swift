@@ -447,7 +447,7 @@ final class AppController: NSObject, ObservableObject {
     }
 
     /// What this Mac knows: paired devices and the managed ones. (macOS
-    /// doesn't let Hither search for unpaired ones: see CLAUDE.md.)
+    /// doesn't let Hither search for unpaired ones: IOBluetoothDeviceInquiry returns nothing for third-party apps.)
     func rescan() async {
         guard bluetoothAllowed else { return }
         guard let result = await bluetooth.list(extra: settings.devices.map(\.address)) else { return }

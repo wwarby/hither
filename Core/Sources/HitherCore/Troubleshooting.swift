@@ -5,7 +5,7 @@ import Foundation
 /// other Mac right now. Hither keeps trying while the owner works down it,
 /// so every step ends with the device simply turning up.
 ///
-/// The order follows what was measured (CLAUDE.md, Bluetooth rules): a
+/// The order follows what was measured (measured on hardware, see notes/manual-test-checklist.md): a
 /// device that was just let go pairs within seconds; one left alone for
 /// about 30 s stops answering until it's switched off and on; one still
 /// held by another Mac within reach can only be freed by that Mac, or by
