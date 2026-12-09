@@ -53,7 +53,7 @@ final class AppController: NSObject, ObservableObject {
     @Published private(set) var linkWindowOpenings = 0
     func openingLinkWindow() { linkWindowOpenings += 1 }
     @Published private(set) var launchAtLogin = false
-    @Published private(set) var bluetoothAllowed = CBManager.authorization == .allowedAlways
+    @Published private(set) var bluetoothAllowed: Bool
     @Published private(set) var bluetoothOn = true
 
     let log = HitherLog(category: "app")
@@ -70,8 +70,11 @@ final class AppController: NSObject, ObservableObject {
     private var poweringOff = false
     private var started = false
 
-    override init() {
+    /// `checksBluetoothPermission` is false only in snapshot tests: asking
+    /// from a process with no Bluetooth usage description (xctest) crashes it.
+    init(checksBluetoothPermission: Bool = true) {
         settings = Self.loadSettings()
+        bluetoothAllowed = checksBluetoothPermission ? CBManager.authorization == .allowedAlways : true
         let helper = Bundle.main.url(forAuxiliaryExecutable: "hither-bt")
             ?? Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/hither-bt")
         bluetooth = HelperBluetooth(helperURL: helper, log: log)
@@ -585,3 +588,36 @@ extension AppController: CBCentralManagerDelegate {
         }
     }
 }
+
+#if DEBUG
+extension AppController {
+    /// Test-only: puts the published state where a window snapshot needs it,
+    /// without Bluetooth, the helper or the other Mac. HitherAppTests uses it.
+    func stageForSnapshot(devices: [ManagedDevice] = [], hereAddresses: Set<String> = [],
+                          phase: SwitchCoordinator.Phase = .idle, lastResult: SwitchCoordinator.Result? = nil,
+                          troubleDevices: [ManagedDevice] = [],
+                          isLinked: Bool = false, peerName: String? = nil, peerVia: PeerTransportKind? = nil, peerHeld: Set<String>? = nil,
+                          isTryingCode: Bool = false,
+                          nearbyFound: [NearbyLink.Found] = [], nearbyConfirmed: String? = nil, nearbyOutcome: NearbyOutcome? = nil) {
+        // Through the wrapper's storage: settings' didSet saves and refreshes
+        // from Bluetooth, which a snapshot test mustn't touch.
+        var staged = settings
+        staged.devices = devices
+        _settings = Published(initialValue: staged)
+        localStates = Dictionary(uniqueKeysWithValues: devices.map {
+            ($0.address, LocalState(paired: hereAddresses.contains($0.address), connected: hereAddresses.contains($0.address)))
+        })
+        self.phase = phase
+        self.lastResult = lastResult
+        self.troubleDevices = troubleDevices
+        self.isLinked = isLinked
+        self.peerName = peerName
+        self.peerVia = peerVia
+        self.peerHeld = peerHeld
+        self.isTryingCode = isTryingCode
+        self.nearbyFound = nearbyFound
+        self.nearbyConfirmed = nearbyConfirmed
+        self.nearbyOutcome = nearbyOutcome
+    }
+}
+#endif
