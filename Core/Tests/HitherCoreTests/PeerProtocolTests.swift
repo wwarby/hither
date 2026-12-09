@@ -23,6 +23,16 @@ struct LinkCodeTests {
         #expect(LinkCode("OOOO-IIII-LLLL-0000")?.value == "0000111111110000")
     }
 
+    @Test(arguments: [
+        ("", ""), ("a", "A"), ("abcd", "ABCD"), ("abcde", "ABCD-E"), ("ABCD-", "ABCD"),
+        ("abcdefghjkmnpqrs", "ABCD-EFGH-JKMN-PQRS"), ("abcd efgh jkmn pqrs", "ABCD-EFGH-JKMN-PQRS"),
+        ("ABCD-EFGH-JKMN-PQRS-TVWX", "ABCD-EFGH-JKMN-PQRS"), ("oil0", "0110"), ("ab_c!u", "ABC"),
+    ])
+    func formatsAsPeopleType(typed: String, shown: String) {
+        #expect(LinkCode.formatting(typed) == shown)
+        #expect(LinkCode.formatting(shown) == shown)
+    }
+
     @Test(arguments: ["", "ABCD", "ABCD-EFGH-JKMN-PQR", "ABCD-EFGH-JKMN-PQRST", "ABCD-EFGH-JKMN-PQRU", "ABCD_EFGH_JKMN_PQRS"])
     func rejectsBadCodes(typed: String) {
         #expect(LinkCode(typed) == nil)
@@ -125,5 +135,30 @@ struct ReplayGuardTests {
         var guardian = ReplayGuard(window: 10)
         for i in 0..<50 { try guardian.check(PeerRequest(op: .status, from: "W", ts: Double(i * 10)), now: Double(i * 10)) }
         #expect(guardian.rememberedCount < 5)
+    }
+}
+
+struct NearbyPairingTests {
+    @Test func bothMacsAgreeOnTheKeyAndTheCheck() throws {
+        let a = PairingSecret(), b = PairingSecret()
+        let fromA = try #require(a.agree(with: b.publicKey))
+        let fromB = try #require(b.agree(with: a.publicKey))
+        #expect(fromA.key == fromB.key)
+        #expect(fromA.check == fromB.check)
+        #expect(fromA.check.count == 7 && fromA.check.dropFirst(3).first == " ")
+        // A third Mac in the middle ends up with a different key and check.
+        let c = PairingSecret()
+        let fromC = try #require(a.agree(with: c.publicKey))
+        #expect(fromC.key != fromA.key)
+    }
+
+    @Test func helloRoundTripsAndRejectsJunk() {
+        let hello = PairingHello(instance: "aaaa", name: "Air", publicKey: PairingSecret().publicKey, confirmed: nil)
+        #expect(PairingHello.decode(hello.encoded()) == hello)
+        #expect(PairingHello.decode(Data("nope".utf8)) == nil)
+        var short = hello
+        short.publicKey = Data([1, 2, 3])
+        #expect(PairingHello.decode(short.encoded()) == nil)
+        #expect(PairingSecret().agree(with: Data([1, 2, 3])) == nil)
     }
 }

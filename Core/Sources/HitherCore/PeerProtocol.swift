@@ -31,6 +31,27 @@ public struct LinkCode: Equatable, Sendable, CustomStringConvertible {
         value = out
     }
 
+    /// What the code field shows as someone types: capitals, look-alike
+    /// letters as the digits they stand for, anything else dropped, at most
+    /// 16 characters, and a dash after each group of four once the next
+    /// group has started (so Delete never fights a trailing dash).
+    public static func formatting(_ typed: String) -> String {
+        var chars: [Character] = []
+        for ch in typed.uppercased() where chars.count < 16 {
+            switch ch {
+            case "O": chars.append("0")
+            case "I", "L": chars.append("1")
+            default: if alphabet.contains(ch) { chars.append(ch) }
+            }
+        }
+        var out = ""
+        for (i, ch) in chars.enumerated() {
+            if i > 0 && i % 4 == 0 { out.append("-") }
+            out.append(ch)
+        }
+        return out
+    }
+
     public static func random() -> LinkCode {
         var rng = SystemRandomNumberGenerator()
         return random(using: &rng)

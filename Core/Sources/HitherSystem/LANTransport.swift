@@ -23,6 +23,8 @@ public final class LANTransport: PeerTransport {
     private var linkID: String?
     private var found: [NWEndpoint] = []
     private var restartTask: Task<Void, Never>?
+    /// Failed starts since the listener was last ready.
+    private var failedStarts = 0
     private let defaults: UserDefaults
     private let fixedPort: NWEndpoint.Port?
 
@@ -74,6 +76,7 @@ public final class LANTransport: PeerTransport {
                         self?.log.log("network listener failed: \(error); restarting")
                         self?.scheduleRestart()
                     case .ready:
+                        self?.failedStarts = 0
                         self?.log.log("network listener ready on port \(self?.listener?.port?.rawValue ?? 0)")
                     default: break
                     }
@@ -87,10 +90,19 @@ public final class LANTransport: PeerTransport {
         }
     }
 
+    /// A listener restarted on the same port often fails with "address in
+    /// use" until the cancelled one lets go, so retry quickly at first, then
+    /// settle to every 10 s.
+    nonisolated static func restartDelay(afterFailures failures: Int) -> Duration {
+        failures <= 5 ? .milliseconds(500) : .seconds(10)
+    }
+
     private func scheduleRestart() {
         guard restartTask == nil, let linkID else { return }
+        failedStarts += 1
+        let delay = Self.restartDelay(afterFailures: failedStarts)
         restartTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(10))
+            try? await Task.sleep(for: delay)
             guard let self, !Task.isCancelled else { return }
             self.restartTask = nil
             self.start(linkID: linkID, serviceUUID: UUID())

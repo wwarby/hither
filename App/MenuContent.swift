@@ -19,8 +19,13 @@ struct MenuContent: View {
         }
 
         if controller.settings.devices.isEmpty {
-            Text("No Magic Keyboard or Mouse yet")
-            Text("Pair one here, or link the Mac it's on")
+            Text("No keyboard or mouse chosen yet")
+            if controller.candidates.isEmpty {
+                Text("Pair it once in System Settings › Bluetooth")
+                Button("Open Bluetooth Settings…") { controller.openBluetoothSettings() }
+            } else {
+                Text("Choose yours under Devices")
+            }
         }
         ForEach(controller.settings.devices) { d in
             Text(StatusText.line(for: d, controller.whereabouts(d)))
@@ -29,6 +34,9 @@ struct MenuContent: View {
             Text(progress)
         } else if let result = controller.resultText {
             Text(result)
+        }
+        if controller.needsHelp {
+            Button("Help Me Connect It…") { controller.showTroubleshooter() }
         }
 
         Divider()
@@ -61,7 +69,10 @@ struct MenuContent: View {
                     get: { controller.settings.devices.contains { $0.address == d.address } },
                     set: { controller.setManaged(d, $0) }))
             }
-            if deviceChoices.isEmpty { Text("No Apple keyboard, mouse or trackpad found") }
+            if deviceChoices.isEmpty {
+                Text("None paired with this Mac yet")
+                Button("Pair One in Bluetooth Settings…") { controller.openBluetoothSettings() }
+            }
             Divider()
             Button("Look Again") { Task { await controller.rescan() } }
         }
@@ -69,6 +80,7 @@ struct MenuContent: View {
             Text(controller.linkStatus)
             Divider()
             Button(controller.isLinked ? "Link Again…" : "Link Your Other Mac…") {
+                controller.openingLinkWindow()
                 NSApp.activate(ignoringOtherApps: true)
                 openWindow(id: LinkView.windowID)
             }
@@ -76,7 +88,7 @@ struct MenuContent: View {
                 Button("Unlink") { controller.unlink() }
             }
         }
-        Toggle("Let Go When This Mac Sleeps", isOn: Binding(
+        Toggle("Let Go When This Mac Sleeps or Shuts Down", isOn: Binding(
             get: { controller.settings.letGoWhenAsleep },
             set: { controller.setLetGoWhenAsleep($0) }))
 

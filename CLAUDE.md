@@ -1,26 +1,35 @@
 # Hither
 
-A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Magic Keyboard and Magic Mouse (and, untested, a Magic Trackpad) to whichever of his two MacBooks he's at, even when the other one is asleep or off. Free, MIT, support only on a best-endeavours basis through GitHub Issues, distributed as a notarised DMG on GitHub Releases, installed the standard way by dragging to /Applications like Gloaming and SpectraSpace (never the App Store, so private APIs are fine). Same structure and release flow as Gloaming. Keep it small: no dependencies apart from Sparkle, and no features beyond moving devices (William explicitly doesn't want clipboard sharing, "transfer before sleep" options and the like).
+A hobby macOS menu bar app (Swift 6, SwiftUI, macOS 14+) that moves William's Magic Keyboard and Magic Mouse (and, untested, a Magic Trackpad) to whichever of his two MacBooks he's at: one click when the other Mac is awake and linked, and a guide (Help Me Connect It…) when the other Mac is asleep, off or away. Free, MIT, support only on a best-endeavours basis through GitHub Issues, distributed as a notarised DMG on GitHub Releases, installed the standard way by dragging to /Applications like Gloaming and SpectraSpace (never the App Store, so private APIs are fine). Same structure and release flow as Gloaming. Keep it small: no dependencies apart from Sparkle, and no features beyond moving devices (William explicitly doesn't want clipboard sharing, "transfer before sleep" options and the like).
 
 ## Architecture
 
 - `Core/` is a Swift package, tested with `swift test`:
-  - `HitherCore` is pure logic. `SwitchCoordinator` runs a pull (ask the other Mac to let go, then page each device until it answers, with hints and a slow watch), a release, a send, and answers the other Mac's requests. `PowerPolicy` decides what to let go of on sleep/shutdown and take back on wake. `PeerProtocol` has the link code, key derivation (HKDF), signed messages (HMAC-SHA256) and the replay guard. `HelperProtocol` is the `hither-bt` contract. `HitherSettings`, `DeviceInfo` classification, `StatusText` (menu wording) and `InstallLocation`.
-  - `HitherSystem` is the macOS side: `HelperBluetooth` (in-process reads, changes via the helper), `LANTransport` (Network.framework, Bonjour + remembered address, one line of JSON each way), `BLETransport` (CoreBluetooth GATT, Mac to Mac, chunked), `PeerLink` (races the transports, signs and checks), `PowerMonitor` (IOKit sleep with a held acknowledgement, wake, lid/clamshell, power off), `SelfInstaller`, `HitherLog`.
+  - `HitherCore` is pure logic. `SwitchCoordinator` runs a pull (ask the other Mac to let go, then page each device until it answers, with hints and a slow watch), a release, a send, and answers the other Mac's requests. `PowerPolicy` decides what to let go of on sleep/shutdown and take back on wake. `PeerProtocol` has the link code (and its as-you-type formatting), key derivation (HKDF), signed messages (HMAC-SHA256) and the replay guard. `NearbyPairing` is code-free linking: a Curve25519 key exchange on a public rendezvous plus a six-digit check both Macs show. `HelperProtocol` is the `hither-bt` contract. `HitherSettings`, `DeviceInfo` classification, `StatusText` (menu wording) and `InstallLocation`.
+  - `HitherSystem` is the macOS side: `HelperBluetooth` (in-process reads, changes via the helper), `LANTransport` (Network.framework, Bonjour + remembered address, one line of JSON each way), `BLETransport` (CoreBluetooth GATT, Mac to Mac, chunked), `PeerLink` (races the transports, signs and checks; a new key is only tried, and saved once the other Mac answers), `NearbyLink` (the rendezvous, on its own LAN and BLE transports; the link's transports pause while it runs), `PowerMonitor` (IOKit sleep with a held acknowledgement, wake, lid/clamshell, power off), `SelfInstaller`, `HitherLog`.
   - Tests: `HitherCoreTests` (fakes model the hardware rules) and `HitherSystemTests` (two real LAN transports over loopback, link signing end to end, the helper runner against stand-in scripts).
 - `Helper/` is `hither-bt`, embedded in `Contents/MacOS`. One Bluetooth change per run, one JSON line out. SIGINT stops a page or pairing cleanly.
+- Linking is optional; it only lets one awake Mac ask the other to let go. Don't make it a required setup step. Without it (or with the other Mac asleep/off/away) the owner is guided: switch off and on, or the cable.
+- `Troubleshooting` (HitherCore) words the Help Me Connect It… steps; `TroubleshootView` shows them while Hither keeps trying. When a device won't come over, guide the owner, never just say it failed (William's explicit ask).
 - `App/` is the menu bar app: `AppController` owns everything, `MenuContent` is the menu, `LinkView` the one-off linking window. `LSUIElement`: no Dock icon.
 - `project.yml` is the XcodeGen spec; never edit the generated project.
 
-## Bluetooth rules (from research; confirm on hardware)
+## Bluetooth rules (partly measured; the rest from research)
 
 These are assumptions from blueutil, Magic Switch and forum reports until the two-Mac checklist (`notes/manual-test-checklist.md`) confirms them; update this section with what's measured. Don't "simplify" them away without that evidence.
 
 - A Magic device keeps one pairing and ignores other Macs while its Mac is reachable, asleep included. The holder must forget it (`-remove`, private) before another Mac can pair it.
 - Never `openConnection` to an unpaired device: bluetoothd then pairs it itself and shows a "Connection Request" dialog. Pair with `IOBluetoothDevicePair`; reconnect with `openConnection` only when this Mac holds the pairing.
 - `remoteNameRequest` never calls back on macOS 26+: useless as an "are you awake?" probe.
+
+Measured on macOS 27.2.1 with a Magic Keyboard with Numeric Keypad, one Mac, through the app (the helper run from Terminal gets "Bluetooth permission denied"):
+
+- `IOBluetoothDeviceInquiry` is dead for third-party processes: `start()` returns 0, then nothing (no started, no found), in the helper and in the app. `recentDevices` is empty too. So Hither can't find an unpaired keyboard; System Settings' Nearby Devices can. A CoreBluetooth LE scan works but a Magic Keyboard doesn't advertise over LE.
+- `-remove` (release) works and is instant. `IOBluetoothDevicePair` works without any dialog.
+- Re-pairing right after a release: two quick 0x02 failures (the old link still closing), then paired about 4 s after the release, 0.3 s per attempt. Retry fast.
+- About 30 s after a release with no new pairing, the keyboard stops answering pages (0x04 after 16 s) until it's switched off and on; after that it paired in 11 s.
 - Do Bluetooth changes in a fresh process (the helper). Reads in the app are fine.
-- Let go on sleep (IOKit willSleep, holding the ack until done) and on power off (applicationShouldTerminate while NSWorkspace.willPowerOff), except clamshell sleep. Take back on full wake (display awake), never on a dark wake, never what the other Mac holds or is claiming.
+- Letting go on sleep and power off is a menu option, **off by default** (William, 2026-12-09), because a let-go keyboard goes quiet after ~30 s. When on: let go on sleep (IOKit willSleep, holding the ack until done) and on power off (applicationShouldTerminate while NSWorkspace.willPowerOff), except clamshell sleep; take back on full wake (display awake), never on a dark wake, never what the other Mac holds or is claiming.
 - A device that's held by a crashed/powered-off Mac needs switching off and on; the menu says so after 25 s.
 
 ## Build, test, release

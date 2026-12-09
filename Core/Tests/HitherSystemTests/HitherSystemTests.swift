@@ -77,6 +77,53 @@ struct LANLoopbackTests {
         #expect(asked.count == 1)
     }
 
+    @Test func aTriedCodeIsSavedOnlyOnceTheOtherMacAnswers() async throws {
+        let (ta, tb, _, _) = Self.pair(portA: 52819, portB: 52820)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let storeA = LinkStore(directory: dir.appendingPathComponent("a"))
+        let storeB = LinkStore(directory: dir.appendingPathComponent("b"))
+        let la = PeerLink(myName: "Air", instanceID: "aaaa", transports: [ta], store: storeA, log: Silent())
+        let lb = PeerLink(myName: "Work", instanceID: "bbbb", transports: [tb], store: storeB, log: Silent())
+        lb.onRequest = { req in PeerResponse(re: req.id, ok: true, from: "Work", ts: Date().timeIntervalSince1970) }
+        var linkedA: [String] = [], linkedB: [String] = []
+        la.onLinked = { linkedA.append($0) }
+        lb.onLinked = { linkedB.append($0) }
+        defer { la.stop(); lb.stop(); try? FileManager.default.removeItem(at: dir) }
+
+        // Showing a code and giving up saves nothing.
+        lb.tryCode(LinkCode.random())
+        #expect(lb.isTrying && lb.isLinked)
+        lb.cancelTrying()
+        #expect(!lb.isLinked && !lb.isTrying && storeB.load() == nil)
+
+        // Shown on one, typed on the other: both save it when they hear each other.
+        let code = LinkCode.random()
+        lb.tryCode(code)
+        la.tryCode(code)
+        // B's listener restarts on the same fixed port and may first hit
+        // "address in use"; it retries within half a second.
+        var answered = false
+        for _ in 0..<3 where !answered {
+            if case .reply = await la.send(.hello, devices: [], known: nil, timeout: 2) { answered = true }
+        }
+        guard answered else { Issue.record("no reply"); return }
+        #expect(!la.isTrying && !lb.isTrying)
+        #expect(linkedA == ["Work"] && linkedB == ["Air"])
+        #expect(storeA.load()?.secret == LinkKey(code: code).secret)
+        #expect(storeB.load()?.peerName == "Air")
+
+        // Trying another code and cancelling goes back to the saved link.
+        lb.tryCode(LinkCode.random())
+        lb.cancelTrying()
+        #expect(lb.key == LinkKey(code: code) && lb.peerName == "Air")
+    }
+
+    @Test func retriesAFailedListenerQuicklyAtFirst() {
+        #expect(LANTransport.restartDelay(afterFailures: 1) == .milliseconds(500))
+        #expect(LANTransport.restartDelay(afterFailures: 5) == .milliseconds(500))
+        #expect(LANTransport.restartDelay(afterFailures: 6) == .seconds(10))
+    }
+
     @Test func aMacIgnoresItsOwnRequests() async throws {
         let (ta, tb, _, _) = Self.pair(portA: 52817, portB: 52818)
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

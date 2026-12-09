@@ -114,10 +114,13 @@ final class FakePeer: PeerMessaging {
     var heldThere: Set<String> = []
     var claimingThere: Set<String> = []
     var releaseWorksThere = true
+    /// The first this-many sends get no answer (asleep, then woken).
+    var asleepForSends = 0
 
     func send(_ op: PeerOp, devices: [String], known: [ManagedDevice]?, timeout: TimeInterval) async -> PeerSendResult {
         sent.append((op, devices))
         guard reachable else { return .unreachable }
+        if asleepForSends > 0 { asleepForSends -= 1; return .unreachable }
         var released: [String] = []
         if op == .release, releaseWorksThere {
             for a in devices where heldThere.contains(a) {

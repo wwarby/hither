@@ -62,9 +62,12 @@ struct SettingsTests {
     @Test func defaultsAndTolerantDecoding() throws {
         let s = try JSONDecoder().decode(HitherSettings.self, from: Data("{}".utf8))
         #expect(s == HitherSettings())
-        #expect(s.letGoWhenAsleep)
-        let t = try JSONDecoder().decode(HitherSettings.self, from: Data(#"{"letGoWhenAsleep":false,"devices":"junk"}"#.utf8))
-        #expect(!t.letGoWhenAsleep)
+        #expect(!s.letGoWhenAsleep)
+        let t = try JSONDecoder().decode(HitherSettings.self, from: Data(#"{"letGoOnSleep":true,"devices":"junk"}"#.utf8))
+        #expect(t.letGoWhenAsleep)
+        // The old key (default on) is ignored: everyone starts with it off.
+        let old = try JSONDecoder().decode(HitherSettings.self, from: Data(#"{"letGoWhenAsleep":true}"#.utf8))
+        #expect(!old.letGoWhenAsleep)
         #expect(t.devices.isEmpty)
     }
 
@@ -146,6 +149,7 @@ struct PowerPolicyTests {
     var settings: HitherSettings {
         var s = HitherSettings()
         s.devices = [keyboard, mouse]
+        s.letGoWhenAsleep = true
         return s
     }
 
@@ -223,7 +227,7 @@ struct StatusTextTests {
 
     @Test func results() {
         #expect(StatusText.result(.arrived([keyboard], seconds: 2.345)) == "Keyboard connected in 2.3 s")
-        #expect(StatusText.result(.gaveUp([keyboard])) == "Keyboard didn't answer. Switch it off and on, then pull again")
+        #expect(StatusText.result(.gaveUp([keyboard])) == "Keyboard didn't answer")
         #expect(StatusText.result(.released([keyboard])) == "Let go of keyboard")
         #expect(StatusText.result(.released([])) == nil)
         #expect(StatusText.result(.releaseFailed([keyboard])) == "Couldn't let go of keyboard")
@@ -313,5 +317,29 @@ struct InstallLocationTests {
         #expect(decide("/Users/w/GIT/hither/scratch/DerivedData/Build/Products/Debug/Hither.app", legacyExists: true) == .stay)
         #expect(decide(legacy, legacyExists: true, env: ["HITHER_NO_RELOCATE": "1"]) == .stay)
         #expect(decide("/usr/local/bin/hither-bt", legacyExists: true) == .stay)
+    }
+}
+
+struct TroubleshootingTests {
+    @Test func stepsFollowWhatHitherKnowsAboutTheOtherMac() {
+        let kinds = { (o: Troubleshooting.OtherMac) in Troubleshooting.steps(for: [keyboard], otherMac: o).map(\.kind) }
+        #expect(kinds(.notLinked) == [.wake, .otherMac, .powerCycle, .cable, .settings])
+        #expect(kinds(.doesNotHold(name: "Work")) == [.wake, .powerCycle, .cable, .settings])
+        let held = Troubleshooting.steps(for: [keyboard], otherMac: .holds(name: "Work"))
+        #expect(held[1].title == "Work still has it")
+        #expect(held[0].title == "Press a key")
+        let both = Troubleshooting.steps(for: [keyboard, mouse], otherMac: .unreachable(name: "Work"))
+        #expect(both[1].title == "Is Work nearby?")
+        #expect(both[3].title == "Plug them into this Mac with their cable")
+        #expect(Troubleshooting.steps(for: [mouse], otherMac: .notLinked)[0].title.hasPrefix("Click"))
+    }
+
+    @Test func aDeviceLeftAloneIsSwitchedOffAndOnFirst() {
+        let kinds = { (o: Troubleshooting.OtherMac) in
+            Troubleshooting.steps(for: [keyboard], otherMac: o, probablyQuiet: true).map(\.kind)
+        }
+        #expect(kinds(.doesNotHold(name: "Work")) == [.powerCycle, .cable, .settings])
+        #expect(kinds(.unreachable(name: "Work")) == [.powerCycle, .otherMac, .cable, .settings])
+        #expect(Troubleshooting.steps(for: [keyboard], otherMac: .notLinked, probablyQuiet: true)[0].title == "Switch the keyboard off and on")
     }
 }

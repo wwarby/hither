@@ -64,7 +64,7 @@ public enum StatusText {
         switch result {
         case nil, .cancelled?, .alreadyHere?: return nil
         case let .arrived(devices, seconds)?: return "\(devices.spokenList) connected in \(String(format: "%.1f", seconds)) s"
-        case let .gaveUp(devices)?: return "\(devices.spokenList) didn't answer. Switch it off and on, then pull again"
+        case let .gaveUp(devices)?: return "\(devices.spokenList) didn't answer"
         case let .released(devices)?: return devices.isEmpty ? nil : "Let go of \(devices.spokenList.lowercased())"
         case let .releaseFailed(devices)?: return "Couldn't let go of \(devices.spokenList.lowercased())"
         case let .needsPIN(device)?: return "\(device.name) asked for a PIN. Pair it once in System Settings"

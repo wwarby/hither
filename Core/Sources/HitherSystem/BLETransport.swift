@@ -36,12 +36,15 @@ public final class BLETransport: NSObject, PeerTransport {
     /// peripheral itself stays here, on the main actor).
     private var waitingForPartner: [CheckedContinuation<Bool, Never>] = []
     private var lastPartnerID: UUID? {
-        get { UserDefaults.standard.string(forKey: "ble.partner").flatMap(UUID.init(uuidString:)) }
-        set { UserDefaults.standard.set(newValue?.uuidString, forKey: "ble.partner") }
+        get { UserDefaults.standard.string(forKey: partnerKey).flatMap(UUID.init(uuidString:)) }
+        set { UserDefaults.standard.set(newValue?.uuidString, forKey: partnerKey) }
     }
+    private let partnerKey: String
 
-    public init(log: EventLog) {
+    /// `partnerKey` is where the partner's Bluetooth identity is remembered.
+    public init(log: EventLog, partnerKey: String = "ble.partner") {
         self.log = log
+        self.partnerKey = partnerKey
         super.init()
     }
 

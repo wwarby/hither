@@ -62,6 +62,15 @@ struct SwitchCoordinatorTests {
         #expect(bt.state(of: keyboard.address).isHere)
     }
 
+    @Test func anOtherMacWokenDuringAPullIsAskedAgain() async {
+        heldThere(keyboard)
+        peer.asleepForSends = 1  // asleep with the keyboard at first
+        let result = await pullAndWait([keyboard])
+        guard case .arrived? = result else { Issue.record("\(String(describing: result))"); return }
+        #expect(peer.sent.map(\.0) == [.release, .release])
+        #expect(bt.state(of: keyboard.address).isHere)
+    }
+
     @Test func ownRecordAndNoPeerTriesANativeReconnectFirst() async {
         peer.reachable = false
         bt.devices[keyboard.address] = .init(owner: .here, recordHere: true, connected: false)
