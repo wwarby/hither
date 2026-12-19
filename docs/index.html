@@ -49,13 +49,14 @@
   }
   </script>
   <link rel="stylesheet" href="site.css?v=4">
+  <script defer src="https://i.wwarby.com/s.js" data-site="hither-site"></script>
 </head>
 <body>
   <a class="skip" href="#why">Skip to content</a>
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="/"><img src="img/icon.webp" alt="" width="30" height="30"><span>Hither</span></a>
-      <nav aria-label="Main"><a href="#why">How it works</a><a href="#install">Install</a><a class="pill pill-small" href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg">Download</a></nav>
+      <nav aria-label="Main"><a href="#why">How it works</a><a href="#install">Install</a><a class="pill pill-small" href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg" data-event="download_click" data-prop-placement="nav">Download</a></nav>
     </div>
   </header>
 
@@ -65,7 +66,7 @@
       <h1>Your keyboard comes&nbsp;to&nbsp;you.</h1>
       <p class="lede">Hither brings your Magic Keyboard and Magic Mouse to the Mac you're using, with one click from the menu bar. And when it can't do it alone, it tells you exactly how.</p>
       <div class="cta">
-        <a class="pill" href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg">Download for Mac</a>
+        <a class="pill" href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg" data-event="download_click" data-prop-placement="hero">Download for Mac</a>
         <a class="link" href="https://github.com/wwarby/hither">View on GitHub <span aria-hidden="true">›</span></a>
       </div>
       <p class="note">Free and open source · macOS 14 or later · Signed and notarised by Apple</p>
@@ -133,7 +134,7 @@
     <section class="install wrap" id="install">
       <h2>Set it up in a minute.</h2>
       <ol class="steps">
-        <li><h3>Drag to Applications</h3><p>Get <a href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg">Hither.dmg</a> on <strong>both</strong> Macs, open it and drag Hither to Applications. Then open Hither from Applications: a keyboard appears in the menu bar, and it starts at login from then on.</p></li>
+        <li><h3>Drag to Applications</h3><p>Get <a href="https://github.com/wwarby/hither/releases/latest/download/Hither.dmg" data-event="download_click" data-prop-placement="install">Hither.dmg</a> on <strong>both</strong> Macs, open it and drag Hither to Applications. Then open Hither from Applications: a keyboard appears in the menu bar, and it starts at login from then on.</p></li>
         <li><h3>Allow access</h3><p>Click Allow for <strong>Bluetooth</strong> and <strong>Local Network</strong>. If you've never paired your keyboard with this Mac, pair it once in <strong>System Settings › Bluetooth</strong>.</p></li>
         <li><h3>Bring them here</h3><p>On whichever Mac you're at, choose <strong>Bring Both Here</strong>, or just the keyboard or the mouse. When the other Mac is asleep or off, that's all there is to it.</p></li>
         <li><h3>Link them, if you like</h3><p>Optional. To take them from the other Mac while it's awake too, choose <strong>Other Mac › Link Your Other Mac…</strong> on both, check the numbers match and click <strong>Link</strong>.</p></li>
@@ -151,13 +152,18 @@
         <h3 id="uninstall">Uninstall</h3>
         <p>Choose <strong>Quit Hither</strong> from its menu; your keyboard and mouse stay where they are. Then drag Hither from Applications to the Bin. Optionally delete <code>~/Library/Application Support/Hither</code>, <code>~/Library/Preferences/com.wwarby.hither.plist</code> and <code>~/Library/Logs/Hither</code>.</p>
       </div>
+      <div class="card card-wide">
+        <h3 id="privacy">Privacy</h3>
+        <p>This site counts visits anonymously, to see which pages help and how people find Hither: the page, the referring site, rough location (country and city), browser and screen size, and clicks on the download and outside links. It sets no cookies and stores nothing on your device (unless you opt out, which this browser then remembers), never records your IP address or anything you type, and shares nothing with anyone. Global Privacy Control is honoured. <a href="#privacy" data-analytics-opt-out>Don't count my visits</a> or <a href="#privacy" data-analytics-opt-in>count them again</a>.</p>
+        <p>The Hither app itself collects nothing.</p>
+      </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap foot">
       <p>Made by <a href="https://wwarby.com">William Warby</a>. Not affiliated with Apple.</p>
-      <nav aria-label="Footer"><a href="https://github.com/wwarby/hither">GitHub</a><a href="https://github.com/wwarby/hither/issues">Report an issue</a><a href="https://github.com/wwarby/hither/blob/main/LICENSE">MIT licence</a></nav>
+      <nav aria-label="Footer"><a href="https://github.com/wwarby/hither">GitHub</a><a href="https://github.com/wwarby/hither/issues">Report an issue</a><a href="https://github.com/wwarby/hither/blob/main/LICENSE">MIT licence</a><a href="#privacy">Privacy</a></nav>
     </div>
   </footer>
 </body>
