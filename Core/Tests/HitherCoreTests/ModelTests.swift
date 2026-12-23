@@ -123,6 +123,48 @@ struct SettingsTests {
         #expect(s.devices.first?.name == "Desk Keyboard")
     }
 
+    /// Every spelling of "no name" macOS or an earlier Hither can give.
+    static let nameless = ["", " ", "aa-bb-cc-dd-ee-01", "AA-BB-CC-DD-EE-01", "AA:BB:CC:DD:EE:01"]
+
+    @Test(arguments: nameless)
+    func adoptKeepsTheSavedNameWhenBluetoothHasNone(name: String) {
+        var s = HitherSettings()
+        s.devices = [keyboard]
+        let changed = s.adopt([DeviceInfo(address: keyboard.address, name: name, paired: true, connected: true, vendorID: 0x4C)])
+        #expect(!changed)
+        #expect(s.devices == [keyboard])
+    }
+
+    @Test(arguments: nameless)
+    func adoptReplacesASavedAddressOnceTheNameIsKnown(saved: String) {
+        var s = HitherSettings()
+        s.devices = [ManagedDevice(address: keyboard.address, name: saved, kind: .keyboard)]
+        let changed = s.adopt([DeviceInfo(address: keyboard.address, name: keyboard.name, paired: true, connected: true, vendorID: 0x4C)])
+        #expect(changed)
+        #expect(s.devices == [keyboard])
+    }
+
+    @Test(arguments: nameless)
+    func aDeviceWithoutANameIsShownByItsKind(name: String) {
+        let d = ManagedDevice(address: keyboard.address, name: name, kind: .keyboard)
+        #expect(d.displayName == "Keyboard")
+        #expect(StatusText.line(for: d, .here) == "Keyboard: on this Mac")
+        #expect(ManagedDevice(address: d.address, name: name, kind: .trackpad).displayName == "Trackpad (untested)")
+    }
+
+    @Test func mergeTakesThePeersNameOnlyWhenThisMacHasNone() {
+        var s = HitherSettings()
+        s.devices = [ManagedDevice(address: keyboard.address, name: "AA:BB:CC:DD:EE:01", kind: .keyboard)]
+        let healed = s.merge(fromPeer: [keyboard])
+        #expect(healed)
+        #expect(s.devices == [keyboard])
+        let again = s.merge(fromPeer: [ManagedDevice(address: keyboard.address, name: "Theirs", kind: .keyboard)])
+        #expect(!again)
+        let nameless = s.merge(fromPeer: [ManagedDevice(address: keyboard.address, name: "AA:BB:CC:DD:EE:01", kind: .keyboard)])
+        #expect(!nameless)
+        #expect(s.devices == [keyboard])
+    }
+
     @Test func mergeTakesThePeersDevicesItDoesNotKnow() {
         var s = HitherSettings()
         let changed4 = s.merge(fromPeer: [keyboard, mouse])
