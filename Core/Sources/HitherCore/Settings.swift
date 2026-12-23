@@ -55,23 +55,29 @@ public struct HitherSettings: Codable, Equatable, Sendable {
             changed = true
         }
         // Names follow what the owner calls them in Bluetooth settings.
-        for info in seen {
-            if let i = devices.firstIndex(where: { $0.address == info.address }), !info.name.isEmpty, devices[i].name != info.name {
-                devices[i].name = info.name
-                changed = true
-            }
-        }
+        for info in seen where rename(info.address, to: info.name) { changed = true }
         return changed
+    }
+
+    /// Never swaps a name for an address: macOS can have no name for a
+    /// device, and the one already saved is better.
+    private mutating func rename(_ address: String, to name: String) -> Bool {
+        guard !BluetoothAddress.isStandingInForName(name),
+              let i = devices.firstIndex(where: { $0.address == address }), devices[i].name != name else { return false }
+        devices[i].name = name
+        return true
     }
 
     /// Takes devices the other Mac manages that this one doesn't know yet,
     /// so a Mac that has never been paired with the keyboard can still pull it.
+    /// Also takes the other Mac's name for a device this one has no name for.
     @discardableResult
     public mutating func merge(fromPeer peerDevices: [ManagedDevice]) -> Bool {
         var changed = false
         for d in peerDevices {
-            guard let a = BluetoothAddress.normalize(d.address), !ignored.contains(a),
-                  !devices.contains(where: { $0.address == a || $0.kind == d.kind }) else { continue }
+            guard let a = BluetoothAddress.normalize(d.address), !ignored.contains(a) else { continue }
+            if let mine = devices.first(where: { $0.address == a }), !mine.hasRealName, rename(a, to: d.name) { changed = true }
+            guard !devices.contains(where: { $0.address == a || $0.kind == d.kind }) else { continue }
             devices.append(ManagedDevice(address: a, name: d.name, kind: d.kind))
             changed = true
         }

@@ -16,6 +16,13 @@ public enum BluetoothAddress {
         }
         return out
     }
+
+    /// Whether a device's "name" is only an address, in any spelling. One was
+    /// found saved as `AA:BB:CC:DD:EE:FF`, which isn't how `addressString`
+    /// prints it, so checking for a missing name isn't enough.
+    public static func isStandingInForName(_ name: String) -> Bool {
+        name.allSatisfy(\.isWhitespace) || normalize(name) != nil
+    }
 }
 
 public enum DeviceKind: String, Codable, Sendable, CaseIterable {
@@ -127,10 +134,17 @@ public struct DeviceInfo: Codable, Hashable, Sendable {
 }
 
 extension ManagedDevice {
-    /// The owner's name for it, marked when the kind hasn't been tried on real hardware.
+    /// False while all Hither has is the device's address.
+    public var hasRealName: Bool { !BluetoothAddress.isStandingInForName(name) }
+
+    /// The owner's name for it, or "Keyboard" while its name isn't known:
+    /// an address means nothing to the owner.
+    public var spokenName: String { hasRealName ? name : kind.noun }
+
+    /// `spokenName`, marked when the kind hasn't been tried on real hardware.
     public var displayName: String {
-        guard !kind.isTested else { return name }
-        let name = name
+        guard !kind.isTested else { return spokenName }
+        let name = spokenName
         return String(localized: "\(name) (untested)", bundle: .module, comment: "A device name, marked as not tried with Hither on real hardware.")
     }
 }
