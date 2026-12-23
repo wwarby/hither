@@ -38,6 +38,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        if WindowGallery.renderIfAsked() { exit(0) }
+        #endif
         // The old self-installed copy (updated in place by Sparkle) moves
         // itself to Applications, starts that copy and quits.
         if SelfInstaller.moveLegacyCopyIfNeeded(log: controller.log) {

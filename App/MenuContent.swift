@@ -98,6 +98,14 @@ struct MenuContent: View {
         Toggle("Launch at Login", isOn: Binding(
             get: { controller.launchAtLogin },
             set: { controller.setLaunchAtLogin($0) }))
+        Picker("Language", selection: Binding(
+            get: { AppLanguage.chosen },
+            set: { controller.setLanguage($0) })) {
+            Text("Same as This Mac", comment: "Language menu, first choice: use the language macOS is set to.").tag(String?.none)
+            Divider()
+            ForEach(AppLanguage.choices) { Text(verbatim: $0.name).tag(String?.some($0.code)) }
+        }
+        .disabled(controller.phase != .idle)
         Button("Check for Updates…") { updater.checkForUpdates() }
         Button("Show Log") { controller.showLog() }
         Button("Hither \(AppController.version) on GitHub…") { NSWorkspace.shared.open(AppController.repoURL) }

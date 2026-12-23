@@ -18,10 +18,370 @@
       "comment" : "Privacy - Bluetooth Always Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither skuif jou Magic Keyboard en Magic Mouse tussen jou Macs, en praat oor Bluetooth met jou ander Mac wanneer die netwerk hom nie kan bereik nie."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither የእርስዎን Magic Keyboard እና Magic Mouse በMac ኮምፒውተሮችዎ መካከል ያዘዋውራል፤ በአውታረ መረብ መድረስ ሳይቻል ሲቀር ደግሞ ከሌላው Mac ጋር በBluetooth ይነጋገራል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينقل Hither لوحة مفاتيح Magic Keyboard وماوس Magic Mouse بين أجهزة Mac لديك، ويتواصل مع الـ Mac الآخر عبر Bluetooth عندما يتعذر الوصول إليه عبر الشبكة."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither мести вашите Magic Keyboard и Magic Mouse между двата ви Mac компютъра и говори с другия Mac по Bluetooth, когато мрежата не стига до него."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither আপনার Magic Keyboard আর Magic Mouse এক Mac থেকে অন্য Mac-এ নিয়ে আসে, আর নেটওয়ার্কে নাগাল না পেলে আপনার অন্য Mac-এর সঙ্গে Bluetooth-এ যোগাযোগ করে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither passa el teu Magic Keyboard i el teu Magic Mouse d’un Mac a l’altre, i es comunica amb l’altre Mac per Bluetooth quan no ho pot fer per la xarxa."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither přesouvá klávesnici Magic Keyboard a myš Magic Mouse mezi vašimi Macy. Když druhý Mac není dostupný po síti, komunikuje s ním přes Bluetooth."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither flytter dit Magic Keyboard og din Magic Mouse mellem dine Mac-computere og taler med din anden Mac via Bluetooth, når den ikke kan nås via netværket."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither holt dein Magic Keyboard und deine Magic Mouse von einem Mac zum anderen und spricht über Bluetooth mit deinem anderen Mac, wenn er über das Netzwerk nicht erreichbar ist."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Hither μεταφέρει το Magic Keyboard και το Magic Mouse ανάμεσα στα Mac σας και επικοινωνεί με το άλλο σας Mac μέσω Bluetooth όταν δεν το φτάνει το δίκτυο."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hither moves your Magic Keyboard and Mouse between your Macs, and talks to your other Mac over Bluetooth when the network can't reach it."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither moves your Magic Keyboard and Mouse between your Macs, and talks to your other Mac over Bluetooth when the network can't reach it."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither moves your Magic Keyboard and Mouse between your Macs, and talks to your other Mac over Bluetooth when the network can't reach it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither moves your Magic Keyboard and Mouse between your Macs, and talks to your other Mac over Bluetooth when the network can't reach it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither pasa tu Magic Keyboard y tu Magic Mouse de un Mac a otro, y se comunica con tu otro Mac por Bluetooth cuando no puede hacerlo por la red."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither pasa tu Magic Keyboard y tu Magic Mouse de una Mac a otra, y se comunica con tu otra Mac por Bluetooth cuando no puede hacerlo por la red."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither viib su Magic Keyboardi ja Magic Mouse’i ühest Macist teise ning suhtleb teise Maciga Bluetoothi kaudu, kui võrk selleni ei ulatu."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither صفحه‌کلید Magic Keyboard و ماوس Magic Mouse را بین Macهای شما جابه‌جا می‌کند و وقتی شبکه به Mac دیگرتان نمی‌رسد، از راه Bluetooth با آن حرف می‌زند."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither siirtää Magic Keyboardin ja Magic Mousen Maciesi välillä ja viestii toisen Macisi kanssa Bluetoothilla, kun verkkoyhteys ei toimi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither fait passer vos Magic Keyboard et Magic Mouse d’un Mac à l’autre, et communique avec votre autre Mac par Bluetooth quand le réseau ne permet pas de le joindre."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither fait passer vos Magic Keyboard et Magic Mouse d’un Mac à l’autre, et communique avec votre autre Mac par Bluetooth quand le réseau ne permet pas de le joindre."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither તમારું Magic Keyboard અને Magic Mouse તમારા એક Mac પરથી બીજા પર લાવે છે, અને નેટવર્કથી સંપર્ક ન થાય ત્યારે તમારા બીજા Mac સાથે Bluetooth દ્વારા વાત કરે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither מעביר את ה-Magic Keyboard וה-Magic Mouse בין מחשבי ה-Mac שלכם, ומתקשר עם ה-Mac השני דרך Bluetooth כשאי אפשר להגיע אליו דרך הרשת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither आपके Magic Keyboard और Magic Mouse को आपके एक Mac से दूसरे पर लाता है, और नेटवर्क से संपर्क न हो पाने पर आपके दूसरे Mac से Bluetooth के ज़रिए बात करता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither prebacuje tipkovnicu Magic Keyboard i miš Magic Mouse između vaših Macova, a s drugim Macom komunicira putem Bluetootha kad ga ne može dosegnuti putem mreže."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Hither átviszi a Magic Keyboardot és a Magic Mouse-t az egyik Macről a másikra, és Bluetoothon beszél a másik Mackel, ha az a hálózaton nem érhető el."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither memindahkan Magic Keyboard dan Magic Mouse antar-Mac Anda, dan berkomunikasi dengan Mac Anda yang lain melalui Bluetooth saat tidak terjangkau lewat jaringan."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither flytur Magic Keyboard og Magic Mouse á milli Mac-tölvanna þinna og talar við hina tölvuna um Bluetooth þegar ekki næst í hana á netinu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither sposta Magic Keyboard e Magic Mouse da un tuo Mac all’altro, e comunica con l’altro Mac via Bluetooth quando non riesce a raggiungerlo in rete."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HitherはMagic KeyboardとMagic MouseをMacからMacへ移動します。ネットワークでもう1台のMacと通信できないときは、Bluetoothを使って通信します。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither сіздің Magic Keyboard пен Magic Mouse құрылғыларыңызды Mac компьютерлеріңіздің арасында ауыстырады және желі жетпегенде екінші Mac-пен Bluetooth арқылы сөйлеседі."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither ನಿಮ್ಮ Magic Keyboard ಮತ್ತು Magic Mouse ಅನ್ನು ನಿಮ್ಮ Mac ಗಳ ನಡುವೆ ಬದಲಾಯಿಸುತ್ತದೆ. ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ ನಿಮ್ಮ ಇನ್ನೊಂದು Mac ಸಿಗದಿದ್ದಾಗ, ಅದರ ಜೊತೆ Bluetooth ಮೂಲಕ ಮಾತನಾಡುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither는 Magic Keyboard와 Magic Mouse를 Mac 사이에서 옮겨 주며, 네트워크로 다른 Mac에 닿을 수 없을 때 Bluetooth로 통신합니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither perkelia jūsų Magic Keyboard ir Magic Mouse iš vieno Mac į kitą, o kai kitas Mac nepasiekiamas per tinklą, bendrauja su juo per Bluetooth."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither pārslēdz jūsu Magic Keyboard un Magic Mouse starp jūsu Mac datoriem un sazinās ar otru Mac caur Bluetooth, kad tas nav sasniedzams tīklā."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither ги преместува вашите Magic Keyboard и Magic Mouse меѓу двата Mac-а, а со другиот Mac зборува преку Bluetooth кога не е достапен преку мрежата."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither നിങ്ങളുടെ Magic Keyboard, Magic Mouse എന്നിവ നിങ്ങളുടെ Mac-കൾക്കിടയിൽ മാറ്റിത്തരുന്നു. നെറ്റ്‌വർക്ക് വഴി മറ്റേ Mac-നെ കിട്ടാത്തപ്പോൾ Bluetooth വഴി അതുമായി ആശയവിനിമയം നടത്തുന്നു."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither तुमचा Magic Keyboard आणि Magic Mouse तुमच्या एका Mac वरून दुसऱ्यावर आणतो, आणि नेटवर्कवरून संपर्क होत नसेल तेव्हा तुमच्या दुसऱ्या Mac शी Bluetooth वरून बोलतो."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither memindahkan Magic Keyboard dan Magic Mouse antara Mac anda, dan berhubung dengan Mac anda yang lain melalui Bluetooth apabila ia tidak dapat dicapai melalui rangkaian."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither haalt je Magic Keyboard en Magic Mouse van de ene Mac naar de andere en praat via Bluetooth met je andere Mac als die niet via het netwerk bereikbaar is."
+          }
+        },
+        "no" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither flytter Magic Keyboard og Magic Mouse mellom Macene dine, og snakker med den andre Macen via Bluetooth når den ikke kan nås via nettverket."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither ਤੁਹਾਡੇ Magic Keyboard ਅਤੇ Magic Mouse ਨੂੰ ਤੁਹਾਡੇ ਇੱਕ Mac ਤੋਂ ਦੂਜੇ ’ਤੇ ਲਿਆਉਂਦਾ ਹੈ, ਅਤੇ ਜਦੋਂ ਨੈੱਟਵਰਕ ਰਾਹੀਂ ਸੰਪਰਕ ਨਾ ਹੋਵੇ ਤਾਂ ਤੁਹਾਡੇ ਦੂਜੇ Mac ਨਾਲ Bluetooth ਰਾਹੀਂ ਗੱਲ ਕਰਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither przenosi klawiaturę Magic Keyboard i mysz Magic Mouse między Twoimi Makami, a gdy sieć zawodzi, łączy się z drugim Makiem przez Bluetooth."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Hither leva seu Magic Keyboard e seu Magic Mouse de um Mac para o outro e fala com seu outro Mac por Bluetooth quando a rede não o alcança."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Hither passa o seu Magic Keyboard e o seu Magic Mouse de um Mac para o outro e comunica com o seu outro Mac por Bluetooth quando a rede não chega até ele."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither mută Magic Keyboard și Magic Mouse de pe un Mac pe altul și comunică prin Bluetooth cu celălalt Mac atunci când rețeaua nu ajunge la el."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither переносит Magic Keyboard и Magic Mouse с одного вашего Mac на другой и общается с другим Mac по Bluetooth, когда он недоступен по сети."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither presúva klávesnicu Magic Keyboard a myš Magic Mouse medzi vašimi Macmi. Keď druhý Mac nie je dostupný cez sieť, komunikuje s ním cez Bluetooth."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither preklaplja tipkovnico Magic Keyboard in miško Magic Mouse med vašima Macoma, z drugim Macom pa se prek Bluetootha pogovarja, kadar ga prek omrežja ne doseže."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither пребацује тастатуру Magic Keyboard и миш Magic Mouse између ваших Mac рачунара, а са другим Mac-ом комуницира преко Bluetooth-а кад мрежа не може да га досегне."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither flyttar ditt Magic Keyboard och din Magic Mouse mellan dina Mac-datorer och pratar med din andra Mac via Bluetooth när den inte kan nås via nätverket."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither உங்கள் Magic Keyboard மற்றும் Magic Mouse-ஐ உங்கள் Mac-களுக்கு இடையே மாற்றுகிறது. நெட்வொர்க் வழியாகத் தொடர்புகொள்ள முடியாதபோது, உங்கள் மற்ற Mac உடன் Bluetooth வழியாகப் பேசுகிறது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither మీ Magic Keyboard, Magic Mouseలను మీ Macల మధ్య మారుస్తుంది. నెట్‌వర్క్ ద్వారా మీ మరో Mac అందనప్పుడు, దానితో Bluetooth ద్వారా మాట్లాడుతుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither ย้าย Magic Keyboard และ Magic Mouse ไปมาระหว่าง Mac ของคุณ และคุยกับ Mac อีกเครื่องผ่าน Bluetooth เมื่อติดต่อผ่านเครือข่ายไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither, Magic Keyboard’unuzu ve Magic Mouse’unuzu Mac’leriniz arasında taşır; ağ üzerinden ulaşamadığında diğer Mac’inizle Bluetooth üzerinden konuşur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither переносить Magic Keyboard і Magic Mouse з одного вашого Mac на інший і спілкується з іншим Mac через Bluetooth, коли він недоступний у мережі."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither آپ کے Magic Keyboard اور Magic Mouse کو آپ کے Mac کمپیوٹرز کے درمیان منتقل کرتا ہے، اور جب نیٹ ورک سے رابطہ نہ ہو سکے تو آپ کے دوسرے Mac سے Bluetooth پر بات کرتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither chuyển Magic Keyboard và Magic Mouse qua lại giữa các máy Mac của bạn, và liên lạc với máy Mac kia qua Bluetooth khi không thể dùng mạng."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither 會在你的 Mac 之間移動 Magic Keyboard 和 Magic Mouse，並在網絡不通時透過藍牙與你的另一部 Mac 溝通。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither 会在你的几台 Mac 之间移动 Magic Keyboard 和 Magic Mouse，并在网络不通时通过蓝牙与你的另一台 Mac 通信。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither 會在你的 Mac 之間移動 Magic Keyboard 和 Magic Mouse，並在網路不通時透過藍牙與你的另一台 Mac 溝通。"
           }
         }
       }
@@ -30,10 +390,370 @@
       "comment" : "Copyright (human-readable)",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT-lisensie."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby። የMIT ፈቃድ።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. رخصة MIT."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Лиценз MIT."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT লাইসেন্স।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Llicència MIT."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licence MIT."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT-licens."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT-Lizenz."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Άδεια MIT."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "© 2026 William Warby. MIT licence."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT licence."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT licence."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT licence."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licencia MIT."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licencia MIT."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT litsents."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. مجوز MIT."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT-lisenssi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licence MIT."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licence MIT."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT લાઇસન્સ."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. רישיון MIT."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT लाइसेंस।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licenca MIT."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT-licenc."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Lisensi MIT."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT-leyfi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licenza MIT."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MITライセンス。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT лицензиясы."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT ಪರವಾನಗಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT 라이선스."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT licencija."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT licence."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Лиценца MIT."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT ലൈസൻസ്."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT परवाना."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Lesen MIT."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT-licentie."
+          }
+        },
+        "no" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT-lisens."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT ਲਾਇਸੈਂਸ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licencja MIT."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licença MIT."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licença MIT."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licență MIT."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Лицензия MIT."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licencia MIT."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Licenca MIT."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Лиценца MIT."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT-licens."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT உரிமம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT లైసెన్స్."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby สัญญาอนุญาต MIT"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. MIT lisansı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Ліцензія MIT."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby۔ MIT لائسنس۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby. Giấy phép MIT."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby。MIT 特許條款。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby。MIT 许可证。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 William Warby。MIT 授權條款。"
           }
         }
       }
@@ -42,10 +762,370 @@
       "comment" : "Privacy - Local Network Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "af" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither vra jou ander Mac oor die plaaslike netwerk om die sleutelbord te laat los."
+          }
+        },
+        "am" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither ሌላው Mac ቁልፍ ሰሌዳውን እንዲለቅ በአካባቢያዊ አውታረ መረብ በኩል ይጠይቃል።"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يطلب Hither من الـ Mac الآخر التخلي عن لوحة المفاتيح عبر الشبكة المحلية."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither моли другия ви Mac по локалната мрежа да пусне клавиатурата."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither লোকাল নেটওয়ার্কের মাধ্যমে আপনার অন্য Mac-কে কিবোর্ড ছেড়ে দিতে বলে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither demana a l’altre Mac, per la xarxa local, que alliberi el teclat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither přes místní síť žádá druhý Mac, aby uvolnil klávesnici."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither beder din anden Mac om at give slip på tastaturet via det lokale netværk."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither bittet deinen anderen Mac über das lokale Netzwerk, die Tastatur loszulassen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Hither ζητά από το άλλο σας Mac, μέσω του τοπικού δικτύου, να αποδεσμεύσει το πληκτρολόγιο."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hither asks your other Mac to let go of the keyboard over the local network."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither asks your other Mac to let go of the keyboard over the local network."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither asks your other Mac to let go of the keyboard over the local network."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither asks your other Mac to let go of the keyboard over the local network."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither le pide a tu otro Mac, por la red local, que libere el teclado."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither le pide a tu otra Mac, por la red local, que libere el teclado."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither palub kohaliku võrgu kaudu sinu teisel Macil klaviatuuri vabastada."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither از طریق شبکهٔ محلی از Mac دیگرتان می‌خواهد صفحه‌کلید را رها کند."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither pyytää toista Maciasi vapauttamaan näppäimistön lähiverkon kautta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither demande à votre autre Mac de libérer le clavier via le réseau local."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither demande à votre autre Mac de libérer le clavier par le réseau local."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither લોકલ નેટવર્ક દ્વારા તમારા બીજા Mac ને કીબોર્ડ છોડી દેવાનું કહે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither מבקש מה-Mac השני לשחרר את המקלדת דרך הרשת המקומית."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither स्थानीय नेटवर्क के ज़रिए आपके दूसरे Mac से कीबोर्ड रिलीज़ करने को कहता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither putem lokalne mreže traži od vašeg drugog Maca da oslobodi tipkovnicu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Hither a helyi hálózaton kéri meg a másik Macet, hogy engedje el a billentyűzetet."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither meminta Mac Anda yang lain melepaskan papan ketik melalui jaringan lokal."
+          }
+        },
+        "is" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither biður hina Mac-tölvuna þína um að losa lyklaborðið í gegnum staðarnetið."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither chiede all’altro Mac di rilasciare la tastiera tramite la rete locale."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hitherはローカルネットワークを通じて、キーボードを手放すようもう1台のMacに頼みます。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither екінші Mac-тан пернетақтаны босатуды жергілікті желі арқылы сұрайды."
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಕೀಬೋರ್ಡ್ ಬಿಟ್ಟುಕೊಡುವಂತೆ Hither ನಿಮ್ಮ ಇನ್ನೊಂದು Mac ಅನ್ನು ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ ಕೇಳುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither는 로컬 네트워크를 통해 다른 Mac에 키보드를 놓아주도록 요청합니다."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither per vietinį tinklą prašo kito jūsų Mac atlaisvinti klaviatūrą."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither lokālajā tīklā lūdz jūsu otram Mac atbrīvot tastatūru."
+          }
+        },
+        "mk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither преку локалната мрежа бара од вашиот друг Mac да ја отпушти тастатурата."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "കീബോർഡ് വിട്ടുകൊടുക്കാൻ Hither ലോക്കൽ നെറ്റ്‌വർക്ക് വഴി നിങ്ങളുടെ മറ്റേ Mac-നോട് ആവശ്യപ്പെടുന്നു."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither स्थानिक नेटवर्कवरून तुमच्या दुसऱ्या Mac ला कीबोर्ड सोडून द्यायला सांगतो."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither meminta Mac anda yang lain melepaskan papan kekunci melalui rangkaian setempat."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither vraagt je andere Mac via het lokale netwerk om het toetsenbord los te laten."
+          }
+        },
+        "no" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither ber den andre Macen din om å slippe tastaturet via det lokale nettverket."
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither ਸਥਾਨਕ ਨੈੱਟਵਰਕ ਰਾਹੀਂ ਤੁਹਾਡੇ ਦੂਜੇ Mac ਨੂੰ ਕੀਬੋਰਡ ਛੱਡ ਦੇਣ ਲਈ ਕਹਿੰਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither prosi drugiego Maca przez sieć lokalną o zwolnienie klawiatury."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Hither usa a rede local para pedir ao seu outro Mac que libere o teclado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Hither usa a rede local para pedir ao seu outro Mac que liberte o teclado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither îi cere celuilalt Mac, prin rețeaua locală, să elibereze tastatura."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither по локальной сети просит другой Mac отпустить клавиатуру."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither cez lokálnu sieť žiada druhý Mac, aby uvoľnil klávesnicu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither prek lokalnega omrežja prosi vaš drugi Mac, naj sprosti tipkovnico."
+          }
+        },
+        "sr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither преко локалне мреже тражи од вашег другог Mac-а да ослободи тастатуру."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither ber din andra Mac att släppa tangentbordet via det lokala nätverket."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கீபோர்டை விடுவிக்கும்படி, உள்ளூர் நெட்வொர்க் வழியாக உங்கள் மற்ற Mac-இடம் Hither கேட்கிறது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "కీబోర్డ్‌ను వదిలేయమని Hither మీ మరో Macను లోకల్ నెట్‌వర్క్ ద్వారా అడుగుతుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither ขอให้ Mac อีกเครื่องของคุณปล่อยแป้นพิมพ์ผ่านเครือข่ายเฉพาะที่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither, diğer Mac’inizden klavyeyi bırakmasını yerel ağ üzerinden ister."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither через локальну мережу просить інший Mac відпустити клавіатуру."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither لوکل نیٹ ورک کے ذریعے آپ کے دوسرے Mac سے کی بورڈ چھوڑنے کو کہتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither yêu cầu máy Mac kia của bạn nhả bàn phím qua mạng cục bộ."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither 會透過區域網絡請你的另一部 Mac 釋放鍵盤。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither 会通过本地网络让你的另一台 Mac 释放键盘。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hither 會透過區域網路請你的另一台 Mac 釋放鍵盤。"
           }
         }
       }

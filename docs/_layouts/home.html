@@ -1,0 +1,205 @@
+{%- comment -%}
+  The whole site is this one page, once per language. Text comes from
+  _data/i18n/<page.lang>.json; {placeholders} in it are filled in below.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign menu = site.data.menu[page.lang] -%}
+{%- assign lang = site.data.languages | where: "code", page.lang | first -%}
+{%- capture home -%}/{% if lang.slug != '' %}{{ lang.slug }}/{% endif %}{%- endcapture -%}
+{%- assign ph_device = '{device}' -%}{%- assign ph_mac = '{mac}' -%}
+{%- capture page_html -%}
+<!doctype html>
+<html lang="{{ lang.hreflang }}" dir="{{ lang.dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t.title }}</title>
+  <meta name="description" content="{{ t.description | escape }}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{{ site.url }}{{ home }}">
+  {%- for l in site.data.languages %}
+  <link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ site.url }}/{% if l.slug != '' %}{{ l.slug }}/{% endif %}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+  {%- include lang-detect.html %}
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/img/favicon-48.png?v=2" sizes="48x48">
+  <link rel="icon" type="image/png" href="/img/favicon-96.png?v=2" sizes="96x96">
+  <link rel="icon" type="image/png" href="/img/favicon-192.png?v=2" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hither">
+  <meta property="og:locale" content="{{ lang.og }}">
+  <meta property="og:title" content="{{ t.title | escape }}">
+  <meta property="og:description" content="{{ t.og_description | escape }}">
+  <meta property="og:image" content="https://hither.wwarby.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.og_image_alt | escape }}">
+  <meta property="og:url" content="{{ site.url }}{{ home }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://hither.wwarby.com/#app",
+        "name": "Hither",
+        "description": {{ t.app_description | jsonify }},
+        "url": "https://hither.wwarby.com/",
+        "image": "https://hither.wwarby.com/img/icon.png",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": {{ t.operating_system | jsonify }},
+        "downloadUrl": "https://github.com/wwarby/hither/releases/latest/download/Hither.dmg",
+        "isAccessibleForFree": true,
+        "offers": [{ "@type": "Offer", "price": "0.00", "priceCurrency": "GBP" }],
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://wwarby.com/#me" },
+        "sameAs": ["https://github.com/wwarby/hither"]
+      },
+      { "@type": "Person", "@id": "https://wwarby.com/#me", "name": "William Warby", "url": "https://wwarby.com" },
+      { "@type": "WebSite", "@id": "https://hither.wwarby.com/#website", "name": "Hither", "url": "https://hither.wwarby.com/", "inLanguage": {{ site.data.languages | map: "hreflang" | jsonify }}, "publisher": { "@id": "https://wwarby.com/#me" } }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/site.css?v=5">
+  <script defer src="https://i.wwarby.com/s.js" data-site="hither-site"></script>
+  <script defer src="/lang.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#why">{{ t.skip }}</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="{{ home }}"><img src="/img/icon.webp" alt="" width="30" height="30"><span>Hither</span></a>
+      {% include lang-menu.html %}
+      <nav aria-label="{{ t.nav_label | escape }}"><a href="#why">{{ t.nav_how }}</a><a href="#install">{{ t.nav_install }}</a><a class="pill pill-small" href="{{ site.download }}" data-event="download_click" data-prop-placement="nav">{{ t.nav_download }}</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <img class="hero-icon" src="/img/icon.webp" alt="" width="148" height="148">
+      <h1>{{ t.hero_title }}</h1>
+      <p class="lede">{{ t.hero_lede }}</p>
+      <div class="cta">
+        <a class="pill" href="{{ site.download }}" data-event="download_click" data-prop-placement="hero">{{ t.hero_download }}</a>
+        <a class="link" href="https://github.com/wwarby/hither">{{ t.hero_github }} <span aria-hidden="true">›</span></a>
+      </div>
+      <p class="note">{{ t.hero_note }}</p>
+    </section>
+
+    <section class="stage wrap" aria-label="{{ t.menu_section | escape }}">
+      <div class="wallpaper">
+        <div class="menubar" aria-hidden="true">
+          <span class="apple"></span><b>Finder</b><span>{{ t.menu_file }}</span><span>{{ t.menu_edit }}</span><span>{{ t.menu_view }}</span>
+          <span class="spacer"></span>
+          <span class="mb-icon on"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M8 14h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="mb-icon"><svg viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.5 8.5 0 0 1 12 0M9.2 16.3a4 4 0 0 1 5.6 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="19.4" r="1.4" fill="currentColor"/></svg></span>
+          <span>{{ t.menu_clock }}</span>
+        </div>
+        <div class="menu" role="img" aria-label="{{ t.menu_description | escape }}">
+          <p class="dim">{{ menu.on_mac | replace: ph_device, "Magic Keyboard" | replace: ph_mac, t.menu_work_mac }}</p>
+          <p class="dim">{{ menu.on_mac | replace: ph_device, "Magic Mouse" | replace: ph_mac, t.menu_work_mac }}</p>
+          <hr>
+          <p class="hi">{{ menu.bring_both }}</p>
+          <p>{{ menu.bring_keyboard }}</p>
+          <p>{{ menu.bring_mouse }}</p>
+          <p class="off">{{ menu.send_to | replace: ph_mac, t.menu_work_mac }}</p>
+          <hr>
+          <p class="sub">{{ menu.devices }}</p>
+          <p class="sub">{{ menu.other_mac }}</p>
+          <p>{{ menu.let_go_asleep }}</p>
+          <hr>
+          <p class="tick">{{ menu.launch_at_login }}</p>
+          <p>{{ menu.check_updates }}</p>
+          <p>{{ menu.report_issue }}</p>
+          <p class="key">{{ menu.quit }}<kbd dir="ltr">⌘Q</kbd></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="why wrap" id="why">
+      <p class="kicker">{{ t.why_kicker }}</p>
+      <h2>{{ t.why_title }}</h2>
+      <p class="body">{{ t.why_body }}</p>
+    </section>
+
+    <section class="features wrap" aria-label="{{ t.features_label | escape }}">
+      <article>
+        <span class="glyph"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <h3>{{ t.feature_away_title }}</h3>
+        <p>{{ t.feature_away_body }}</p>
+      </article>
+      <article>
+        <span class="glyph"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="13" height="10" rx="2"/><rect x="17" y="6" width="5" height="12" rx="2.5"/></svg></span>
+        <h3>{{ t.feature_devices_title }}</h3>
+        <p>{{ t.feature_devices_body }}</p>
+      </article>
+      <article>
+        <span class="glyph"><svg viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></span>
+        <h3>{{ t.feature_network_title }}</h3>
+        <p>{{ t.feature_network_body }}</p>
+      </article>
+      <article>
+        <span class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.5"/><path d="M14 11h6v9h-6z"/></svg></span>
+        <h3>{{ t.feature_small_title }}</h3>
+        <p>{{ t.feature_small_body }}</p>
+      </article>
+    </section>
+
+    <section class="install wrap" id="install">
+      <h2>{{ t.install_title }}</h2>
+      <ol class="steps">
+        <li><h3>{{ t.step_drag_title }}</h3><p>{{ t.step_drag_body }}</p></li>
+        <li><h3>{{ t.step_allow_title }}</h3><p>{{ t.step_allow_body }}</p></li>
+        <li><h3>{{ t.step_bring_title }}</h3><p>{{ t.step_bring_body }}</p></li>
+        <li><h3>{{ t.step_link_title }}</h3><p>{{ t.step_link_body }}</p></li>
+      </ol>
+      <p class="aside">{{ t.install_aside }}</p>
+    </section>
+
+    <section class="small-print wrap">
+      <div class="card">
+        <h3>{{ t.risk_title }}</h3>
+        <p>{{ t.risk_body }}</p>
+        <p>{{ t.risk_help }}</p>
+      </div>
+      <div class="card">
+        <h3 id="uninstall">{{ t.uninstall_title }}</h3>
+        <p>{{ t.uninstall_body }}</p>
+      </div>
+      <div class="card card-wide">
+        <h3 id="privacy">{{ t.privacy_title }}</h3>
+        <p>{{ t.privacy_body }}</p>
+        <p>{{ t.privacy_app }}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>{{ t.footer_made_by }}</p>
+      <nav aria-label="{{ t.footer_label | escape }}"><a href="https://github.com/wwarby/hither">GitHub</a><a href="https://github.com/wwarby/hither/issues">{{ t.footer_issue }}</a><a href="https://github.com/wwarby/hither/blob/main/LICENSE">{{ t.footer_licence }}</a><a href="#privacy">{{ t.privacy_title }}</a></nav>
+    </div>
+  </footer>
+</body>
+</html>{%- endcapture -%}
+{%- comment -%} Fill in the placeholders used in the text. {%- endcomment -%}
+{%- capture v -%}<a href="{{ site.download }}" data-event="download_click" data-prop-placement="install">Hither.dmg</a>{%- endcapture -%}{%- assign p = '{dmg}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}<a href="{{ site.repo }}/issues">{%- endcapture -%}{%- assign p = '{issues}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}</a>{%- endcapture -%}{%- assign p = '{/issues}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}<a href="#privacy" data-analytics-opt-out>{%- endcapture -%}{%- assign p = '{opt_out}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}</a>{%- endcapture -%}{%- assign p = '{/opt_out}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}<a href="#privacy" data-analytics-opt-in>{%- endcapture -%}{%- assign p = '{opt_in}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}</a>{%- endcapture -%}{%- assign p = '{/opt_in}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}<a href="https://wwarby.com">William Warby</a>{%- endcapture -%}{%- assign p = '{author}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}<code dir="ltr">~/Library/Application Support/Hither</code>{%- endcapture -%}{%- assign p = '{path_support}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}<code dir="ltr">~/Library/Preferences/com.wwarby.hither.plist</code>{%- endcapture -%}{%- assign p = '{path_preferences}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}<code dir="ltr">~/Library/Logs/Hither</code>{%- endcapture -%}{%- assign p = '{path_logs}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}{{ menu.bring_both }}{%- endcapture -%}{%- assign p = '{menu_bring_both}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}{{ menu.other_mac }}{%- endcapture -%}{%- assign p = '{menu_other_mac}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}{{ menu.link_other_mac }}{%- endcapture -%}{%- assign p = '{menu_link_other_mac}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}{{ menu.link }}{%- endcapture -%}{%- assign p = '{menu_link}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{%- capture v -%}{{ menu.quit }}{%- endcapture -%}{%- assign p = '{menu_quit}' -%}{%- assign page_html = page_html | replace: p, v -%}
+{{ page_html }}

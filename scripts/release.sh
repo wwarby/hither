@@ -68,6 +68,9 @@ mkdir -p $OUT
 # UTC timestamp: only ever goes up, unlike a commit count that squash-merging can shrink.
 BUILD=$(date -u +%Y%m%d%H%M)
 
+step "Translations"
+scripts/translations.py check
+
 step "Unit tests"
 (cd Core && swift test --scratch-path $PWD/../scratch/core-build)
 

@@ -47,6 +47,8 @@ xcodebuild -project Hither.xcodeproj -scheme Hither -configuration Debug -derive
 Tests/Functional/functional-test.sh        # real keyboard, real Bluetooth
 ```
 
+Hither and its website speak 61 languages, following your Mac's (or browser's) own; the Language menu in each picks another. After changing any wording, `scripts/translations.py` lists what needs translating and checks nothing is missing.
+
 Releases: `scripts/release.sh "What changed"` (see the comments at the top of the script).
 
 ## Credits

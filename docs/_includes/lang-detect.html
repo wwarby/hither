@@ -1,0 +1,39 @@
+{%- comment -%}
+  First visit to the English page: go to the visitor's own language if the site
+  has it. A choice from the language menu is remembered and always wins. Crawlers
+  are left alone, so each language is indexed at its own address.
+{%- endcomment -%}
+  <script>
+  (function () {
+    try {
+      var langs = {{ site.data.languages | map: "code" | jsonify }}, slugs = {{ site.data.languages | map: "slug" | jsonify }}, here = {{ page.lang | jsonify }};
+      if (/bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|lighthouse/i.test(navigator.userAgent)) return;
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) { /* storage blocked: detect only */ }
+      if (langs.indexOf(saved) < 0) saved = null;
+      function pick(tag) {
+        tag = String(tag || '').toLowerCase().replace(/_/g, '-');
+        var base = tag.split('-')[0], want = base;
+        if (base === 'en') want = 'en';
+        else if (base === 'zh') want = /-(hk|mo)\b/.test(tag) ? 'zh-HK' : /-(hant|tw)\b/.test(tag) ? 'zh-Hant' : 'zh-Hans';
+        else if (base === 'pt') want = tag === 'pt' || /-br\b/.test(tag) ? 'pt-BR' : 'pt-PT';
+        else if (base === 'es') want = tag === 'es' || /-es\b/.test(tag) ? 'es' : 'es-419';
+        else if (tag === 'fr-ca') want = 'fr-CA';
+        else if (base === 'nb' || base === 'nn') want = 'no';
+        else if (base === 'iw') want = 'he';
+        else if (base === 'in') want = 'id';
+        return langs.indexOf(want) >= 0 ? want : null;
+      }
+      var target = saved;
+      if (!target) {
+        if (here !== 'en') return;
+        var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+        for (var i = 0; i < prefs.length && !target; i++) target = pick(prefs[i]);
+      }
+      if (target && target !== here) {
+        var slug = slugs[langs.indexOf(target)];
+        location.replace((slug ? '/' + slug : '') + '/' + location.search + location.hash);
+      }
+    } catch (e) { /* stay on this page */ }
+  })();
+  </script>

@@ -4,9 +4,10 @@ options:
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
-  # English only for now; every user-facing string goes through
-  # App/Localizable.xcstrings, App/InfoPlist.xcstrings (Info.plist text) and
-  # Core's Localizable.xcstrings. scripts/sync-strings.sh refreshes them.
+  # Every user-facing string goes through App/Localizable.xcstrings,
+  # App/InfoPlist.xcstrings (Info.plist text) and Core's Localizable.xcstrings,
+  # in 61 languages. scripts/sync-strings.sh refreshes them from the code and
+  # scripts/translations.py fills in and checks the translations.
   developmentLanguage: en
 
 packages:
