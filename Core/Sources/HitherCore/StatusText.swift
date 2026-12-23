@@ -44,7 +44,7 @@ public enum StatusText {
         let nouns = sorted.map(\.kind.noun)
         let nounsAreUnique = Set(nouns).count == nouns.count
         let singles = sorted.map { d in
-            let what = nounsAreUnique ? d.kind.noun : d.name
+            let what = nounsAreUnique ? d.kind.noun : d.spokenName
             return BringChoice(title: String(localized: "Bring \(what) Here", bundle: .module,
                                              comment: "Menu item. Argument: a device type (Keyboard) or a device's name."),
                                devices: [d])
@@ -103,7 +103,7 @@ public enum StatusText {
             let noun = devices.spokenListInSentence
             return String(localized: "Couldn't let go of \(noun)", bundle: .module, comment: "Menu result. Argument: devices in a sentence.")
         case let .needsPIN(device)?:
-            let name = device.name
+            let name = device.spokenName
             return String(localized: "\(name) asked for a PIN. Pair it once in System Settings", bundle: .module,
                           comment: "Menu result. Argument: device name.")
         }
