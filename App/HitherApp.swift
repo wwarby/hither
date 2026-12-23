@@ -7,6 +7,14 @@ import SwiftUI
 struct HitherApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
+    init() {
+        AppLanguage.followTextDirection()
+        #if DEBUG
+        // Before the menu exists: it reads the devices' Bluetooth state.
+        if WindowGallery.renderIfAsked() { exit(0) }
+        #endif
+    }
+
     var body: some Scene {
         MenuBarExtra {
             MenuContent(controller: delegate.controller, updater: delegate.updater.updater)
@@ -38,9 +46,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        #if DEBUG
-        if WindowGallery.renderIfAsked() { exit(0) }
-        #endif
         // The old self-installed copy (updated in place by Sparkle) moves
         // itself to Applications, starts that copy and quits.
         if SelfInstaller.moveLegacyCopyIfNeeded(log: controller.log) {

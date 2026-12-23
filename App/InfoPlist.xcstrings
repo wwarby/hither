@@ -123,7 +123,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither صفحه‌کلید Magic Keyboard و ماوس Magic Mouse را بین Macهای شما جابه‌جا می‌کند و وقتی شبکه به Mac دیگرتان نمی‌رسد، از راه Bluetooth با آن حرف می‌زند."
+            "value" : "‏Hither صفحه‌کلید Magic Keyboard و ماوس Magic Mouse را بین Macهای شما جابه‌جا می‌کند و وقتی شبکه به Mac دیگرتان نمی‌رسد، از راه Bluetooth با آن حرف می‌زند."
           }
         },
         "fi" : {
@@ -153,7 +153,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither מעביר את ה-Magic Keyboard וה-Magic Mouse בין מחשבי ה-Mac שלכם, ומתקשר עם ה-Mac השני דרך Bluetooth כשאי אפשר להגיע אליו דרך הרשת."
+            "value" : "‏Hither מעביר את ה-Magic Keyboard וה-Magic Mouse בין מחשבי ה-Mac שלכם, ומתקשר עם ה-Mac השני דרך Bluetooth כשאי אפשר להגיע אליו דרך הרשת."
           }
         },
         "hi" : {
@@ -357,7 +357,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither آپ کے Magic Keyboard اور Magic Mouse کو آپ کے Mac کمپیوٹرز کے درمیان منتقل کرتا ہے، اور جب نیٹ ورک سے رابطہ نہ ہو سکے تو آپ کے دوسرے Mac سے Bluetooth پر بات کرتا ہے۔"
+            "value" : "‏Hither آپ کے Magic Keyboard اور Magic Mouse کو آپ کے Mac کمپیوٹرز کے درمیان منتقل کرتا ہے، اور جب نیٹ ورک سے رابطہ نہ ہو سکے تو آپ کے دوسرے Mac سے Bluetooth پر بات کرتا ہے۔"
           }
         },
         "vi" : {
@@ -405,7 +405,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 William Warby. رخصة MIT."
+            "value" : "‏© 2026 William Warby. رخصة MIT."
           }
         },
         "bg" : {
@@ -495,7 +495,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 William Warby. مجوز MIT."
+            "value" : "‏© 2026 William Warby. مجوز MIT."
           }
         },
         "fi" : {
@@ -525,7 +525,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 William Warby. רישיון MIT."
+            "value" : "‏© 2026 William Warby. רישיון MIT."
           }
         },
         "hi" : {
@@ -729,7 +729,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "© 2026 William Warby۔ MIT لائسنس۔"
+            "value" : "‏© 2026 William Warby۔ MIT لائسنس۔"
           }
         },
         "vi" : {
@@ -867,7 +867,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither از طریق شبکهٔ محلی از Mac دیگرتان می‌خواهد صفحه‌کلید را رها کند."
+            "value" : "‏Hither از طریق شبکهٔ محلی از Mac دیگرتان می‌خواهد صفحه‌کلید را رها کند."
           }
         },
         "fi" : {
@@ -897,7 +897,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither מבקש מה-Mac השני לשחרר את המקלדת דרך הרשת המקומית."
+            "value" : "‏Hither מבקש מה-Mac השני לשחרר את המקלדת דרך הרשת המקומית."
           }
         },
         "hi" : {
@@ -1101,7 +1101,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither لوکل نیٹ ورک کے ذریعے آپ کے دوسرے Mac سے کی بورڈ چھوڑنے کو کہتا ہے۔"
+            "value" : "‏Hither لوکل نیٹ ورک کے ذریعے آپ کے دوسرے Mac سے کی بورڈ چھوڑنے کو کہتا ہے۔"
           }
         },
         "vi" : {

@@ -51,4 +51,19 @@ enum AppLanguage {
             UserDefaults.standard.removeObject(forKey: key)
         }
     }
+
+    /// macOS lays an app out in the direction of the Mac's own language, not
+    /// the app's: without this, Arabic chosen for Hither alone on an English
+    /// Mac reads left to right (and English on an Arabic Mac right to left).
+    /// Set for this run only, before any window or menu exists.
+    static func followTextDirection() {
+        let defaults = UserDefaults.standard
+        var domain = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
+        domain["AppleTextDirection"] = isRightToLeft(Bundle.main.preferredLocalizations.first ?? "en")
+        defaults.setVolatileDomain(domain, forName: UserDefaults.argumentDomain)
+    }
+
+    static func isRightToLeft(_ code: String) -> Bool {
+        Locale.Language(identifier: code).characterDirection == .rightToLeft
+    }
 }

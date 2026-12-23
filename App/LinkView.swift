@@ -140,7 +140,9 @@ struct LinkView: View {
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
-                    Text(mac.check)
+                    // Marked as left to right: Arabic or Hebrew would swap the two
+                    // groups of digits, and the Macs' numbers wouldn't match.
+                    Text(verbatim: "\u{2066}\(mac.check)\u{2069}")
                         .font(.system(size: 22, weight: .medium, design: .monospaced))
                         .fixedSize()
                     Button("Link") { controller.confirmNearby(mac.id) }

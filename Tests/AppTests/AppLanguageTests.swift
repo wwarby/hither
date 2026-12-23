@@ -20,4 +20,9 @@ struct AppLanguageTests {
         #expect(AppLanguage.match(["nb-NO"], in: codes) == "no")
         #expect(AppLanguage.match(["zh-Hant-HK"], in: codes) == "zh-HK")
     }
+
+    @Test func knowsWhichLanguagesReadRightToLeft() {
+        #expect(["ar", "he", "fa", "ur"].allSatisfy(AppLanguage.isRightToLeft))
+        #expect(!["en", "de", "ja", "hi", "zh-Hans"].contains(where: AppLanguage.isRightToLeft))
+    }
 }

@@ -10,12 +10,14 @@ the app also has en-AU, en-CA and en-GB, copied from English.
                                          (delete a changed string's translations first; a changed app
                                          string has a new key, so it is always exported)
   scripts/translations.py import <dir>   merge <dir>/<code>.json ({"id": "text"}, ids from the last export),
-                                         then write the site's menu labels and language folders, and check
+                                         then mark right-to-left text, write the site's menu labels and
+                                         language folders, and check
   scripts/translations.py check          fail if anything is missing or inconsistent (release.sh runs it)
 """
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,12 +58,28 @@ QUOTED_LABELS = [
     ("› Use a Code Instead › Type a Code", ["Use a Code Instead", "Type a Code From Your Other Mac"]),
 ]
 SPECIFIER = re.compile(r"%(?:\d+\$)?@")
+# macOS sets a text's direction from its first letter, so right-to-left text that
+# starts with "Hither" or a device's name needs an invisible mark in front.
+RIGHT_TO_LEFT_MARK = "\u200f"
 MARKUP = re.compile(r"\{/?\w+\}|</?\w+>")
 
 
 def languages():
     rows = re.findall(r'^- \{ code: "?([\w-]+)"?,.*?slug: "?([\w-]*)"?,', (DOCS / "_data/languages.yml").read_text(), re.M)
     return dict(rows)
+
+
+def right_to_left():
+    return set(re.findall(r'^- \{ code: "?([\w-]+)"?,.*?dir: rtl\b', (DOCS / "_data/languages.yml").read_text(), re.M))
+
+
+def directed(code, text, rtl):
+    """The text as the app needs it: see RIGHT_TO_LEFT_MARK."""
+    if code not in rtl:
+        return text
+    text = text.lstrip(RIGHT_TO_LEFT_MARK)
+    first = next((unicodedata.bidirectional(c) for c in SPECIFIER.sub("A", text) if c.isalpha()), "R")
+    return text if first in ("R", "AL") else RIGHT_TO_LEFT_MARK + text
 
 
 def load(path):
@@ -109,12 +127,12 @@ def export():
 
 
 def merge(folder):
-    source, codes = load(SOURCE), languages()
+    source, codes, rtl = load(SOURCE), languages(), right_to_left()
     catalogs = {p: load(path) for p, path in CATALOGS.items()}
 
     def put(prefix, key, code, text):
         entry = catalogs[prefix]["strings"][key]
-        entry.setdefault("localizations", {})[code] = {"stringUnit": {"state": "translated", "value": text}}
+        entry.setdefault("localizations", {})[code] = {"stringUnit": {"state": "translated", "value": directed(code, text, rtl)}}
 
     for file in sorted(Path(folder).glob("*.json")):
         code = file.stem
@@ -133,6 +151,9 @@ def merge(folder):
         for key, (_, english) in translatable(catalog).items():
             for code in ENGLISH_VARIANTS:
                 put(prefix, key, code, english)
+            for code in rtl:
+                if text := value(catalog["strings"][key], code):
+                    put(prefix, key, code, text)
         save_catalog(CATALOGS[prefix], catalog)
     save(MENU, site_menu(catalogs, codes))
     for code, slug in codes.items():
@@ -146,7 +167,7 @@ def site_menu(catalogs, codes):
     for code in codes:
         def text(prefix, key):
             entry = catalogs[prefix]["strings"][key]
-            return value(entry, code) or value(entry, "en") or key
+            return (value(entry, code) or value(entry, "en") or key).lstrip(RIGHT_TO_LEFT_MARK)
         labels = {name: text(p, key) for name, (p, key) in MENU_LABELS.items()}
         for kind in ("Keyboard", "Mouse"):
             labels[f"bring_{kind.lower()}"] = text("c", "Bring %@ Here").replace("%@", text("c", kind))
@@ -157,7 +178,7 @@ def site_menu(catalogs, codes):
 
 
 def check():
-    problems, codes = [], languages()
+    problems, codes, rtl = [], languages(), right_to_left()
     catalogs = {p: load(path) for p, path in CATALOGS.items()}
     labels = {k: e for k, (e, _) in translatable(catalogs["a"]).items()}
     for prefix, catalog in catalogs.items():
@@ -168,6 +189,8 @@ def check():
                 if not text or not text.strip():
                     problems.append(f"{where}: missing")
                     continue
+                if text != directed(code, text, rtl):
+                    problems.append(f"{where}: needs a right-to-left mark in front: {text}")
                 want, got = set(SPECIFIER.findall(english)), set(SPECIFIER.findall(text))
                 # A sentence that names the devices twice may name them once.
                 if got != want and not ("While another Mac has the" in key and got == {"%1$@"}):
@@ -176,7 +199,7 @@ def check():
                     problems.append(f"{where}: “…” at the end differs: {text}")
                 for part, names in QUOTED_LABELS:
                     for name in names if part in key else []:
-                        label = (value(labels[name], code) or name).rstrip("…").strip()
+                        label = (value(labels[name], code) or name).strip(f"…{RIGHT_TO_LEFT_MARK} ")
                         if label not in text:
                             problems.append(f"{where}: doesn't name “{label}” as the app does: {text}")
     english_site = load(SITE / "en.json")

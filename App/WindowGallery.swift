@@ -14,6 +14,7 @@ enum WindowGallery {
     /// Returns true when the app was started only to draw its windows.
     static func renderIfAsked(arguments: [String] = ProcessInfo.processInfo.arguments) -> Bool {
         guard let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return false }
+        _ = NSApplication.shared
         let folder = URL(fileURLWithPath: arguments[i + 1])
         let keyboard = ManagedDevice(address: "aa-bb-cc-dd-ee-01", name: "Magic Keyboard", kind: .keyboard)
         let mouse = ManagedDevice(address: "aa-bb-cc-dd-ee-02", name: "Magic Mouse", kind: .mouse)

@@ -336,7 +336,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth کی اجازت دیں…"
+            "value" : "‏Bluetooth کی اجازت دیں…"
           }
         },
         "vi" : {
@@ -746,7 +746,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth متوقف"
+            "value" : "‏Bluetooth متوقف"
           }
         },
         "bg" : {
@@ -830,7 +830,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth خاموش است"
+            "value" : "‏Bluetooth خاموش است"
           }
         },
         "fi" : {
@@ -860,7 +860,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth כבוי"
+            "value" : "‏Bluetooth כבוי"
           }
         },
         "hi" : {
@@ -1064,7 +1064,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth بند ہے"
+            "value" : "‏Bluetooth بند ہے"
           }
         },
         "vi" : {
@@ -3044,7 +3044,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: ״קישור״ נלחץ"
+            "value" : "‏%@: ״קישור״ נלחץ"
           }
         },
         "hi" : {
@@ -3248,7 +3248,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ پر ”لنک کریں“ پر کلک ہو گیا"
+            "value" : "‏%@ پر ”لنک کریں“ پر کلک ہو گیا"
           }
         },
         "vi" : {
@@ -4704,7 +4704,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ کے ساتھ لنک مکمل نہیں ہو سکا۔ کچھ محفوظ نہیں کیا گیا۔"
+            "value" : "‏%@ کے ساتھ لنک مکمل نہیں ہو سکا۔ کچھ محفوظ نہیں کیا گیا۔"
           }
         },
         "vi" : {
@@ -5845,7 +5845,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither %@ على GitHub…"
+            "value" : "‏Hither %@ على GitHub…"
           }
         },
         "bg" : {
@@ -5929,7 +5929,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither %@ در GitHub…"
+            "value" : "‏Hither %@ در GitHub…"
           }
         },
         "fi" : {
@@ -5959,7 +5959,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither %@ ב-GitHub…"
+            "value" : "‏Hither %@ ב-GitHub…"
           }
         },
         "hi" : {
@@ -6163,7 +6163,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "GitHub پر Hither %@…"
+            "value" : "‏GitHub پر Hither %@…"
           }
         },
         "vi" : {
@@ -6293,7 +6293,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither پشتیبانی رسمی ندارد. گزارش‌ها را هر وقت بتوانم می‌خوانم، اما قولی برای رفع مشکل نمی‌دهم."
+            "value" : "‏Hither پشتیبانی رسمی ندارد. گزارش‌ها را هر وقت بتوانم می‌خوانم، اما قولی برای رفع مشکل نمی‌دهم."
           }
         },
         "fi" : {
@@ -6323,7 +6323,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither מגיע ללא תמיכה. אני קורא את הדיווחים כשאני יכול, בלי להתחייב שהבעיות יתוקנו."
+            "value" : "‏Hither מגיע ללא תמיכה. אני קורא את הדיווחים כשאני יכול, בלי להתחייב שהבעיות יתוקנו."
           }
         },
         "hi" : {
@@ -6527,7 +6527,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither کے ساتھ باقاعدہ سپورٹ نہیں ملتی۔ رپورٹس جب ممکن ہو پڑھی جاتی ہیں، لیکن مسئلہ حل ہونے کی کوئی ضمانت نہیں۔"
+            "value" : "‏Hither کے ساتھ باقاعدہ سپورٹ نہیں ملتی۔ رپورٹس جب ممکن ہو پڑھی جاتی ہیں، لیکن مسئلہ حل ہونے کی کوئی ضمانت نہیں۔"
           }
         },
         "vi" : {
@@ -6657,7 +6657,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither دیگر تلاش نمی‌کند. مراحل زیر را انجام دهید و بعد روی «تلاش دوباره» کلیک کنید."
+            "value" : "‏Hither دیگر تلاش نمی‌کند. مراحل زیر را انجام دهید و بعد روی «تلاش دوباره» کلیک کنید."
           }
         },
         "fi" : {
@@ -6687,7 +6687,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither הפסיק לנסות. בצעו את השלבים שלמטה ולחצו על ״ניסיון חוזר״."
+            "value" : "‏Hither הפסיק לנסות. בצעו את השלבים שלמטה ולחצו על ״ניסיון חוזר״."
           }
         },
         "hi" : {
@@ -6891,7 +6891,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither نے کوشش روک دی ہے۔ نیچے دیے گئے اقدامات کریں، پھر ”دوبارہ کوشش کریں“ پر کلک کریں۔"
+            "value" : "‏Hither نے کوشش روک دی ہے۔ نیچے دیے گئے اقدامات کریں، پھر ”دوبارہ کوشش کریں“ پر کلک کریں۔"
           }
         },
         "vi" : {
@@ -7021,7 +7021,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither به اجازهٔ Bluetooth نیاز دارد"
+            "value" : "‏Hither به اجازهٔ Bluetooth نیاز دارد"
           }
         },
         "fi" : {
@@ -7051,7 +7051,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither זקוק להרשאת Bluetooth"
+            "value" : "‏Hither זקוק להרשאת Bluetooth"
           }
         },
         "hi" : {
@@ -7255,7 +7255,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither کو Bluetooth کی اجازت درکار ہے"
+            "value" : "‏Hither کو Bluetooth کی اجازت درکار ہے"
           }
         },
         "vi" : {
@@ -11989,7 +11989,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ سے لنک ہے (ابھی رابطہ نہیں ہو رہا)"
+            "value" : "‏%@ سے لنک ہے (ابھی رابطہ نہیں ہو رہا)"
           }
         },
         "vi" : {
@@ -12354,7 +12354,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ سے لنک ہے (Bluetooth کے ذریعے)"
+            "value" : "‏%@ سے لنک ہے (Bluetooth کے ذریعے)"
           }
         },
         "vi" : {
@@ -12719,7 +12719,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ سے لنک ہے (نیٹ ورک کے ذریعے)"
+            "value" : "‏%@ سے لنک ہے (نیٹ ورک کے ذریعے)"
           }
         },
         "vi" : {
@@ -13814,7 +13814,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ سے لنک ہو گیا"
+            "value" : "‏%@ سے لنک ہو گیا"
           }
         },
         "vi" : {
@@ -14543,7 +14543,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ سے لنک ہو رہا ہے…"
+            "value" : "‏%@ سے لنک ہو رہا ہے…"
           }
         },
         "vi" : {
@@ -18913,7 +18913,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth سیٹنگز کھولیں"
+            "value" : "‏Bluetooth سیٹنگز کھولیں"
           }
         },
         "vi" : {
@@ -19277,7 +19277,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth سیٹنگز کھولیں…"
+            "value" : "‏Bluetooth سیٹنگز کھولیں…"
           }
         },
         "vi" : {
@@ -19407,7 +19407,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac دیگر"
+            "value" : "‏Mac دیگر"
           }
         },
         "fi" : {
@@ -20005,7 +20005,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth سیٹنگز میں پیئر کریں…"
+            "value" : "‏Bluetooth سیٹنگز میں پیئر کریں…"
           }
         },
         "vi" : {
@@ -20733,7 +20733,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hither بند کریں"
+            "value" : "‏Hither بند کریں"
           }
         },
         "vi" : {
@@ -21827,7 +21827,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ پر بھیجیں"
+            "value" : "‏%@ پر بھیجیں"
           }
         },
         "vi" : {
@@ -28151,7 +28151,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac دیگرتان"
+            "value" : "‏Mac دیگرتان"
           }
         },
         "fi" : {
@@ -28516,7 +28516,7 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac دیگرتان"
+            "value" : "‏Mac دیگرتان"
           }
         },
         "fi" : {
