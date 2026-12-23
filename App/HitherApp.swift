@@ -7,6 +7,14 @@ import SwiftUI
 struct HitherApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
+    init() {
+        AppLanguage.followTextDirection()
+        #if DEBUG
+        // Before the menu exists: it reads the devices' Bluetooth state.
+        if WindowGallery.renderIfAsked() { exit(0) }
+        #endif
+    }
+
     var body: some Scene {
         MenuBarExtra {
             MenuContent(controller: delegate.controller, updater: delegate.updater.updater)

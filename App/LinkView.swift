@@ -61,7 +61,7 @@ struct LinkView: View {
 
     private var nearby: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("Link your other Mac").font(.title2.weight(.semibold))
+            Text("Link your other Mac").font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
             Text("This is optional. Linking lets this Mac ask your other Mac to let go of your keyboard and mouse while it's awake, so they come over in one click. Without it, Hither guides you instead.")
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(.secondary)
@@ -102,6 +102,7 @@ struct LinkView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Label("Couldn't finish linking with \(name). Nothing was saved.", systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
                 Button("Try Again") { controller.startNearby() }
             }
         case nil:
@@ -139,7 +140,9 @@ struct LinkView: View {
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
-                    Text(mac.check)
+                    // Marked as left to right: Arabic or Hebrew would swap the two
+                    // groups of digits, and the Macs' numbers wouldn't match.
+                    Text(verbatim: "\u{2066}\(mac.check)\u{2069}")
                         .font(.system(size: 22, weight: .medium, design: .monospaced))
                         .fixedSize()
                     Button("Link") { controller.confirmNearby(mac.id) }
@@ -168,7 +171,7 @@ struct LinkView: View {
 
     private var choose: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("Link with a code").font(.title2.weight(.semibold))
+            Text("Link with a code").font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
             Text("Use this if your Macs can't find each other nearby. Show a code on one Mac and type it on the other.")
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(.secondary)
@@ -207,7 +210,7 @@ struct LinkView: View {
     private func show(_ code: LinkCode) -> some View {
         let linkedName = controller.isLinked && !controller.isTryingCode ? Self.linkedWith(controller.peerName) : nil
         return VStack(alignment: .leading, spacing: 18) {
-            Text("Type this code on your other Mac").font(.title2.weight(.semibold))
+            Text("Type this code on your other Mac").font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Text(code.description)
                     .font(.system(size: 30, weight: .medium, design: .monospaced))
@@ -231,6 +234,7 @@ struct LinkView: View {
                 HStack(spacing: 8) {
                     ProgressView().controlSize(.small)
                     Text("Waiting for your other Mac… Keep this window open until it links.").foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             HStack {
@@ -250,7 +254,7 @@ struct LinkView: View {
 
     private var enter: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("Type the code from your other Mac").font(.title2.weight(.semibold))
+            Text("Type the code from your other Mac").font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
             TextField("XXXX-XXXX-XXXX-XXXX", text: $typed)
                 .font(.system(size: 22, design: .monospaced))
                 .textFieldStyle(.roundedBorder)
@@ -373,8 +377,8 @@ private struct ChoiceButton: View {
                     .foregroundStyle(.tint)
                     .frame(width: 30)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.headline)
-                    Text(detail).font(.callout).foregroundStyle(.secondary)
+                    Text(title).font(.headline).fixedSize(horizontal: false, vertical: true)
+                    Text(detail).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(.tertiary)

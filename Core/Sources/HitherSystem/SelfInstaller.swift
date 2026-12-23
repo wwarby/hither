@@ -47,6 +47,13 @@ public enum SelfInstaller {
                 return false
             }
         }
+        startAgain(at: target, log: log)
+        return true
+    }
+
+    /// Starts the copy at `target`, which waits for this process to quit
+    /// before doing anything. `started` runs only if it did start.
+    public static func startAgain(at target: URL, log: EventLog, started: (@MainActor @Sendable () -> Void)? = nil) {
         let config = NSWorkspace.OpenConfiguration()
         config.activates = false
         config.createsNewApplicationInstance = true
@@ -54,9 +61,12 @@ public enum SelfInstaller {
         // Pass on test overrides (HITHER_HOME, HITHER_APPLICATIONS).
         config.environment = ProcessInfo.processInfo.environment.filter { $0.key.hasPrefix("HITHER_") }
         NSWorkspace.shared.openApplication(at: target, configuration: config) { _, error in
-            if let error { log.log("couldn't start \(target.path): \(error)") }
+            if let error {
+                log.log("couldn't start \(target.path): \(error)")
+            } else if let started {
+                Task { @MainActor in started() }
+            }
         }
-        return true
     }
 
     /// Run once any copy that started this one has quit. Quits a legacy copy

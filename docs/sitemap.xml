@@ -1,7 +1,16 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for l in site.data.languages %}
   <url>
-    <loc>https://hither.wwarby.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>{{ site.url }}/{% if l.slug != '' %}{{ l.slug }}/{% endif %}</loc>
+    <lastmod>{{ site.time | date: '%Y-%m-%d' }}</lastmod>
+    {%- for a in site.data.languages %}
+    <xhtml:link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ site.url }}/{% if a.slug != '' %}{{ a.slug }}/{% endif %}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/"/>
   </url>
+{%- endfor %}
 </urlset>

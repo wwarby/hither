@@ -11,7 +11,7 @@ import ServiceManagement
 /// published state and calls its actions.
 @MainActor
 final class AppController: NSObject, ObservableObject {
-    static let bundleID = Bundle.main.bundleIdentifier ?? "com.wwarby.hither"
+    nonisolated static let bundleID = Bundle.main.bundleIdentifier ?? "com.wwarby.hither"
     static let repoURL = URL(string: "https://github.com/wwarby/hither")!
     static let issuesURL = repoURL.appending(path: "issues")
     private static let settingsKey = "settings.v1"
@@ -335,6 +335,16 @@ final class AppController: NSObject, ObservableObject {
             log.log("launch at login \(on): \(error)")
         }
         refresh()
+    }
+
+    /// Text is looked up in the language the app started in, so a new one
+    /// takes effect by starting Hither again, which takes about a second.
+    /// nil follows the Mac's own language.
+    func setLanguage(_ code: String?) {
+        guard code != AppLanguage.chosen else { return }
+        AppLanguage.store(code)
+        log.log("language: \(code ?? "same as this Mac"); restarting")
+        SelfInstaller.startAgain(at: Bundle.main.bundleURL, log: log) { NSApp.terminate(nil) }
     }
 
     func openBluetoothSettings() {

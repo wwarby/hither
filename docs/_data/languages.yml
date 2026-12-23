@@ -1,0 +1,62 @@
+# Every language the site is published in, in the order of the language menu.
+# code = file name in _data/i18n, hreflang = what search engines see, slug = URL
+# folder (English lives at the root), dir = text direction, og = Open Graph locale.
+# Each needs _data/i18n/<code>.json and <slug>/index.html: see scripts/translations.py.
+- { code: en,      hreflang: en,      slug: "",       name: English,            dir: ltr, og: en_GB }
+- { code: af,      hreflang: af,      slug: af,       name: Afrikaans,          dir: ltr, og: af_ZA }
+- { code: am,      hreflang: am,      slug: am,       name: አማርኛ,               dir: ltr, og: am_ET }
+- { code: ar,      hreflang: ar,      slug: ar,       name: العربية,            dir: rtl, og: ar_AR }
+- { code: bg,      hreflang: bg,      slug: bg,       name: Български,          dir: ltr, og: bg_BG }
+- { code: bn,      hreflang: bn,      slug: bn,       name: বাংলা,               dir: ltr, og: bn_BD }
+- { code: ca,      hreflang: ca,      slug: ca,       name: Català,             dir: ltr, og: ca_ES }
+- { code: cs,      hreflang: cs,      slug: cs,       name: Čeština,            dir: ltr, og: cs_CZ }
+- { code: da,      hreflang: da,      slug: da,       name: Dansk,              dir: ltr, og: da_DK }
+- { code: de,      hreflang: de,      slug: de,       name: Deutsch,            dir: ltr, og: de_DE }
+- { code: el,      hreflang: el,      slug: el,       name: Ελληνικά,           dir: ltr, og: el_GR }
+- { code: es,      hreflang: es-ES,   slug: es,       name: Español (España),   dir: ltr, og: es_ES }
+- { code: es-419,  hreflang: es-419,  slug: es-419,   name: Español (Latinoamérica), dir: ltr, og: es_LA }
+- { code: et,      hreflang: et,      slug: et,       name: Eesti,              dir: ltr, og: et_EE }
+- { code: fa,      hreflang: fa,      slug: fa,       name: فارسی,              dir: rtl, og: fa_IR }
+- { code: fi,      hreflang: fi,      slug: fi,       name: Suomi,              dir: ltr, og: fi_FI }
+- { code: fr,      hreflang: fr-FR,   slug: fr,       name: Français (France),  dir: ltr, og: fr_FR }
+- { code: fr-CA,   hreflang: fr-CA,   slug: fr-ca,    name: Français (Canada),  dir: ltr, og: fr_CA }
+- { code: gu,      hreflang: gu,      slug: gu,       name: ગુજરાતી,             dir: ltr, og: gu_IN }
+- { code: he,      hreflang: he,      slug: he,       name: עברית,              dir: rtl, og: he_IL }
+- { code: hi,      hreflang: hi,      slug: hi,       name: हिन्दी,               dir: ltr, og: hi_IN }
+- { code: hr,      hreflang: hr,      slug: hr,       name: Hrvatski,           dir: ltr, og: hr_HR }
+- { code: hu,      hreflang: hu,      slug: hu,       name: Magyar,             dir: ltr, og: hu_HU }
+- { code: id,      hreflang: id,      slug: id,       name: Bahasa Indonesia,   dir: ltr, og: id_ID }
+- { code: is,      hreflang: is,      slug: is,       name: Íslenska,           dir: ltr, og: is_IS }
+- { code: it,      hreflang: it,      slug: it,       name: Italiano,           dir: ltr, og: it_IT }
+- { code: ja,      hreflang: ja,      slug: ja,       name: 日本語,              dir: ltr, og: ja_JP }
+- { code: kk,      hreflang: kk,      slug: kk,       name: Қазақ тілі,         dir: ltr, og: kk_KZ }
+- { code: kn,      hreflang: kn,      slug: kn,       name: ಕನ್ನಡ,               dir: ltr, og: kn_IN }
+- { code: ko,      hreflang: ko,      slug: ko,       name: 한국어,              dir: ltr, og: ko_KR }
+- { code: lt,      hreflang: lt,      slug: lt,       name: Lietuvių,           dir: ltr, og: lt_LT }
+- { code: lv,      hreflang: lv,      slug: lv,       name: Latviešu,           dir: ltr, og: lv_LV }
+- { code: mk,      hreflang: mk,      slug: mk,       name: Македонски,         dir: ltr, og: mk_MK }
+- { code: ml,      hreflang: ml,      slug: ml,       name: മലയാളം,             dir: ltr, og: ml_IN }
+- { code: mr,      hreflang: mr,      slug: mr,       name: मराठी,               dir: ltr, og: mr_IN }
+- { code: ms,      hreflang: ms,      slug: ms,       name: Bahasa Melayu,      dir: ltr, og: ms_MY }
+- { code: nl,      hreflang: nl,      slug: nl,       name: Nederlands,         dir: ltr, og: nl_NL }
+- { code: "no",    hreflang: nb,      slug: "no",     name: Norsk,              dir: ltr, og: nb_NO }
+- { code: pa,      hreflang: pa,      slug: pa,       name: ਪੰਜਾਬੀ,              dir: ltr, og: pa_IN }
+- { code: pl,      hreflang: pl,      slug: pl,       name: Polski,             dir: ltr, og: pl_PL }
+- { code: pt-BR,   hreflang: pt-BR,   slug: pt-br,    name: Português (Brasil), dir: ltr, og: pt_BR }
+- { code: pt-PT,   hreflang: pt-PT,   slug: pt-pt,    name: Português (Portugal), dir: ltr, og: pt_PT }
+- { code: ro,      hreflang: ro,      slug: ro,       name: Română,             dir: ltr, og: ro_RO }
+- { code: ru,      hreflang: ru,      slug: ru,       name: Русский,            dir: ltr, og: ru_RU }
+- { code: sk,      hreflang: sk,      slug: sk,       name: Slovenčina,         dir: ltr, og: sk_SK }
+- { code: sl,      hreflang: sl,      slug: sl,       name: Slovenščina,        dir: ltr, og: sl_SI }
+- { code: sr,      hreflang: sr,      slug: sr,       name: Српски,             dir: ltr, og: sr_RS }
+- { code: sv,      hreflang: sv,      slug: sv,       name: Svenska,            dir: ltr, og: sv_SE }
+- { code: ta,      hreflang: ta,      slug: ta,       name: தமிழ்,              dir: ltr, og: ta_IN }
+- { code: te,      hreflang: te,      slug: te,       name: తెలుగు,             dir: ltr, og: te_IN }
+- { code: th,      hreflang: th,      slug: th,       name: ไทย,                dir: ltr, og: th_TH }
+- { code: tr,      hreflang: tr,      slug: tr,       name: Türkçe,             dir: ltr, og: tr_TR }
+- { code: uk,      hreflang: uk,      slug: uk,       name: Українська,         dir: ltr, og: uk_UA }
+- { code: ur,      hreflang: ur,      slug: ur,       name: اردو,               dir: rtl, og: ur_PK }
+- { code: vi,      hreflang: vi,      slug: vi,       name: Tiếng Việt,         dir: ltr, og: vi_VN }
+- { code: zh-Hans, hreflang: zh-Hans, slug: zh-hans,  name: 简体中文,            dir: ltr, og: zh_CN }
+- { code: zh-Hant, hreflang: zh-Hant, slug: zh-hant,  name: 繁體中文（台灣）,     dir: ltr, og: zh_TW }
+- { code: zh-HK,   hreflang: zh-HK,   slug: zh-hk,    name: 繁體中文（香港）,     dir: ltr, og: zh_HK }

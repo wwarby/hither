@@ -10,7 +10,8 @@
 #   scripts/sync-strings.sh --no-build
 #
 # Then commit the catalogs. Core's StringCatalogTests fail if a string in
-# HitherCore is missing from its catalog.
+# HitherCore is missing from its catalog. New wording then needs translating:
+# see scripts/translations.py.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

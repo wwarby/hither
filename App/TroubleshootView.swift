@@ -13,7 +13,7 @@ struct TroubleshootView: View {
         let devices = controller.troubleDevices
         let noun = devices.isEmpty ? DeviceKind.keyboard.nounInSentence : devices.spokenListInSentence
         VStack(alignment: .leading, spacing: 16) {
-            Text("Let's get your \(noun) here").font(.title2.weight(.semibold))
+            Text("Let's get your \(noun) here").font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
             status
             if !arrived {
                 if let intro = Troubleshooting.intro(isTrying: controller.phase != .idle) {
@@ -29,18 +29,17 @@ struct TroubleshootView: View {
                     }
                 }
             }
-            HStack {
-                if !arrived {
-                    Button("Show Log") { controller.showLog() }
-                    Button("Report an Issue…") { NSWorkspace.shared.open(AppController.issuesURL) }
+            // One row, or two when a language's button names are too long for it.
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    helpButtons
+                    Spacer()
+                    closingButtons
                 }
-                Spacer()
-                if !arrived && controller.phase == .idle {
-                    Button("Try Again") { controller.pull(controller.troubleDevices) }
-                        .keyboardShortcut(.defaultAction)
+                VStack(spacing: 10) {
+                    HStack { helpButtons; Spacer() }
+                    HStack { Spacer(); closingButtons }
                 }
-                Button(arrived ? "Done" : "Close", action: close)
-                    .keyboardShortcut(arrived ? .defaultAction : .cancelAction)
             }
         }
         .padding(24)
@@ -49,6 +48,22 @@ struct TroubleshootView: View {
             guard now else { return }
             Task { try? await Task.sleep(for: .seconds(2.5)); if arrived { close() } }
         }
+    }
+
+    @ViewBuilder private var helpButtons: some View {
+        if !arrived {
+            Button("Show Log") { controller.showLog() }
+            Button("Report an Issue…") { NSWorkspace.shared.open(AppController.issuesURL) }
+        }
+    }
+
+    @ViewBuilder private var closingButtons: some View {
+        if !arrived && controller.phase == .idle {
+            Button("Try Again") { controller.pull(controller.troubleDevices) }
+                .keyboardShortcut(.defaultAction)
+        }
+        Button(arrived ? "Done" : "Close", action: close)
+            .keyboardShortcut(arrived ? .defaultAction : .cancelAction)
     }
 
     private var arrived: Bool {
@@ -62,10 +77,12 @@ struct TroubleshootView: View {
             HStack(spacing: 8) {
                 ProgressView().controlSize(.small)
                 Text(controller.progressText ?? String(localized: "Trying to connect…", comment: "Troubleshooter status while Hither works.")).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         } else {
             Label("Hither has stopped trying. Do the steps below, then click Try Again.", systemImage: "pause.circle")
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -76,7 +93,7 @@ struct TroubleshootView: View {
                 .frame(width: 22, height: 22)
                 .background(Circle().fill(Color.accentColor.opacity(0.15)))
             VStack(alignment: .leading, spacing: 4) {
-                Text(step.title).font(.headline)
+                Text(step.title).font(.headline).fixedSize(horizontal: false, vertical: true)
                 Text(step.detail).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 if step.kind == .settings {
                     Button("Open Bluetooth Settings") { controller.openBluetoothSettings() }
