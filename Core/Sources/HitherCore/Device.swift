@@ -17,8 +17,9 @@ public enum BluetoothAddress {
         return out
     }
 
-    /// Whether a device's "name" is only an address: macOS (and Hither up to
-    /// 2026.12.7) gives the address when it has no name for a device.
+    /// Whether a device's "name" is only an address, in any spelling. One was
+    /// found saved as `AA:BB:CC:DD:EE:FF`, which isn't how `addressString`
+    /// prints it, so checking for a missing name isn't enough.
     public static func isStandingInForName(_ name: String) -> Bool {
         name.allSatisfy(\.isWhitespace) || normalize(name) != nil
     }
