@@ -39,7 +39,7 @@
   "step_drag_title": "ઍપ્લિકેશનમાં ડ્રૅગ કરો",
   "step_drag_body": "<strong>બંને</strong> Mac પર {dmg} ડાઉનલોડ કરો, તેને ખોલો અને Hither ને ઍપ્લિકેશન ફોલ્ડરમાં ડ્રૅગ કરો. પછી ત્યાંથી જ Hither ખોલો: મેનૂ બારમાં એક કીબોર્ડ દેખાશે, અને ત્યાર પછી દર વખતે લૉગિન કરતાં તે આપોઆપ ખૂલશે.",
   "step_allow_title": "ઍક્સેસની પરવાનગી આપો",
-  "step_allow_body": "<strong>Bluetooth</strong> અને <strong>લોકલ નેટવર્ક</strong> માટે “પરવાનગી આપો” પર ક્લિક કરો. તમે તમારું કીબોર્ડ આ Mac સાથે ક્યારેય પેર ન કર્યું હોય, તો તેને એક વાર <strong>સિસ્ટમ સેટિંગ › Bluetooth</strong> માં પેર કરો.",
+  "step_allow_body": "<strong>Bluetooth</strong> અને <strong>લોકલ નેટવર્ક (Local Network)</strong> માટે “પરવાનગી આપો (Allow)” પર ક્લિક કરો. તમે તમારું કીબોર્ડ આ Mac સાથે ક્યારેય પેર ન કર્યું હોય, તો તેને એક વાર <strong>સિસ્ટમ સેટિંગ (System Settings) › Bluetooth</strong> માં પેર કરો.",
   "step_bring_title": "તેમને અહીં લાવો",
   "step_bring_body": "તમે જે પણ Mac પર હો ત્યાં <strong>{menu_bring_both}</strong> પસંદ કરો, અથવા ફક્ત કીબોર્ડ કે ફક્ત માઉસ. બીજું Mac સ્લીપમાં કે બંધ હોય, તો બસ આટલું જ કરવાનું છે.",
   "step_link_title": "ઇચ્છો તો Mac લિંક કરો",

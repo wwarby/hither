@@ -13536,13 +13536,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maak Bluetooth-instellings oop en klik op “Koppel” langs elke toestel (%@). As een nie gelys is nie, skakel dit af en weer aan en kyk onder “Toestelle naby”."
+            "value" : "Maak Bluetooth-instellings oop en klik op “Koppel (Connect)” langs elke toestel (%@). As een nie gelys is nie, skakel dit af en weer aan en kyk onder “Toestelle naby (Nearby Devices)”."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "የBluetooth ቅንብሮችን ይክፈቱና ከእያንዳንዱ መሣሪያ (%@) አጠገብ «አገናኝ» የሚለውን ጠቅ ያድርጉ። በዝርዝሩ ውስጥ የሌለ ካለ አጥፍተው ያብሩትና «በአቅራቢያ ያሉ መሣሪያዎች» ሥር ይፈልጉት።"
+            "value" : "የBluetooth ቅንብሮችን ይክፈቱና ከእያንዳንዱ መሣሪያ (%@) አጠገብ «አገናኝ (Connect)» የሚለውን ጠቅ ያድርጉ። በዝርዝሩ ውስጥ የሌለ ካለ አጥፍተው ያብሩትና «በአቅራቢያ ያሉ መሣሪያዎች (Nearby Devices)» ሥር ይፈልጉት።"
           }
         },
         "ar" : {
@@ -13554,13 +13554,13 @@
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете настройките за Bluetooth и щракнете върху „Свързване“ за всяко от устройствата (%@). Ако някое липсва в списъка, изключете го, включете го пак и потърсете в „Устройства наблизо“."
+            "value" : "Отворете настройките за Bluetooth и щракнете върху „Свързване (Connect)“ за всяко от устройствата (%@). Ако някое липсва в списъка, изключете го, включете го пак и потърсете в „Устройства наблизо (Nearby Devices)“."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth সেটিংস খুলুন। সেখানে %@, প্রতিটির পাশে “কানেক্ট করুন”-এ ক্লিক করুন। কোনোটি তালিকায় না থাকলে সেটি বন্ধ করে আবার চালু করুন, তারপর “কাছাকাছি ডিভাইস”-এ দেখুন।"
+            "value" : "Bluetooth সেটিংস খুলুন। সেখানে %@, প্রতিটির পাশে “কানেক্ট করুন (Connect)”-এ ক্লিক করুন। কোনোটি তালিকায় না থাকলে সেটি বন্ধ করে আবার চালু করুন, তারপর “কাছাকাছি ডিভাইস (Nearby Devices)”-এ দেখুন।"
           }
         },
         "ca" : {
@@ -13626,13 +13626,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ava Bluetoothi sätted ja ühenda %@: klõpsa iga seadme kõrval „Ühenda“. Kui mõnda pole loendis, lülita see välja ja uuesti sisse ning vaata jaotisest „Lähedalolevad seadmed“."
+            "value" : "Ava Bluetoothi sätted ja ühenda %@: klõpsa iga seadme kõrval „Ühenda (Connect)“. Kui mõnda pole loendis, lülita see välja ja uuesti sisse ning vaata jaotisest „Lähedalolevad seadmed (Nearby Devices)“."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تنظیمات Bluetooth را باز کنید و کنار هر دستگاه (%@) روی «اتصال» کلیک کنید. اگر یکی در فهرست نیست، خاموش و روشنش کنید و زیر «دستگاه‌های نزدیک» دنبالش بگردید."
+            "value" : "تنظیمات Bluetooth را باز کنید و کنار هر دستگاه (%@) روی «اتصال (Connect)» کلیک کنید. اگر یکی در فهرست نیست، خاموش و روشنش کنید و زیر «دستگاه‌های نزدیک (Nearby Devices)» دنبالش بگردید."
           }
         },
         "fi" : {
@@ -13656,7 +13656,7 @@
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth સેટિંગ ખોલો. ત્યાં %@, દરેકની બાજુમાં “કનેક્ટ કરો” પર ક્લિક કરો. કોઈ યાદીમાં ન હોય તો તેને બંધ કરીને ફરી ચાલુ કરો અને “નજીકનાં ડિવાઇસ” માં જુઓ."
+            "value" : "Bluetooth સેટિંગ ખોલો. ત્યાં %@, દરેકની બાજુમાં “કનેક્ટ કરો (Connect)” પર ક્લિક કરો. કોઈ યાદીમાં ન હોય તો તેને બંધ કરીને ફરી ચાલુ કરો અને “નજીકનાં ડિવાઇસ (Nearby Devices)” માં જુઓ."
           }
         },
         "he" : {
@@ -13692,7 +13692,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opnaðu Bluetooth-stillingar til að tengja %@: smelltu á „Tengja“ við hvert tæki. Ef eitthvert þeirra er ekki á listanum skaltu slökkva og kveikja á því og leita undir „Nálæg tæki“."
+            "value" : "Opnaðu Bluetooth-stillingar til að tengja %@: smelltu á „Tengja (Connect)“ við hvert tæki. Ef eitthvert þeirra er ekki á listanum skaltu slökkva og kveikja á því og leita undir „Nálæg tæki (Nearby Devices)“."
           }
         },
         "it" : {
@@ -13710,13 +13710,13 @@
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth параметрлерін ашып, әр құрылғының (%@) жанындағы «Қосу» түймесін басыңыз. Тізімде жоғы болса, оны өшіріп қосыңыз да, «Маңайдағы құрылғылар» бөлімінен қараңыз."
+            "value" : "Bluetooth параметрлерін ашып, әр құрылғының (%@) жанындағы «Қосу (Connect)» түймесін басыңыз. Тізімде жоғы болса, оны өшіріп қосыңыз да, «Маңайдағы құрылғылар (Nearby Devices)» бөлімінен қараңыз."
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆದು, ಇವುಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದರ ಪಕ್ಕದಲ್ಲಿರುವ “ಕನೆಕ್ಟ್ ಮಾಡಿ” ಕ್ಲಿಕ್ ಮಾಡಿ: %@. ಯಾವುದಾದರೂ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ, ಅದನ್ನು ಆಫ್ ಮಾಡಿ ಆನ್ ಮಾಡಿ, “ಹತ್ತಿರದ ಸಾಧನಗಳು” ಅಡಿಯಲ್ಲಿ ನೋಡಿ."
+            "value" : "Bluetooth ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆದು, ಇವುಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದರ ಪಕ್ಕದಲ್ಲಿರುವ “ಕನೆಕ್ಟ್ ಮಾಡಿ (Connect)” ಕ್ಲಿಕ್ ಮಾಡಿ: %@. ಯಾವುದಾದರೂ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ, ಅದನ್ನು ಆಫ್ ಮಾಡಿ ಆನ್ ಮಾಡಿ, “ಹತ್ತಿರದ ಸಾಧನಗಳು (Nearby Devices)” ಅಡಿಯಲ್ಲಿ ನೋಡಿ."
           }
         },
         "ko" : {
@@ -13728,31 +13728,31 @@
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atidarykite Bluetooth nustatymus ir prijunkite %@: prie kiekvieno įrenginio spustelėkite „Prijungti“. Jei kurio nors sąraše nėra, išjunkite jį, vėl įjunkite ir ieškokite dalyje „Netoliese esantys įrenginiai“."
+            "value" : "Atidarykite Bluetooth nustatymus ir prijunkite %@: prie kiekvieno įrenginio spustelėkite „Prijungti (Connect)“. Jei kurio nors sąraše nėra, išjunkite jį, vėl įjunkite ir ieškokite dalyje „Netoliese esantys įrenginiai (Nearby Devices)“."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atveriet Bluetooth iestatījumus un savienojiet %@: pie katras ierīces noklikšķiniet uz “Savienot”. Ja kādas nav sarakstā, izslēdziet un atkal ieslēdziet to un meklējiet sadaļā “Tuvumā esošās ierīces”."
+            "value" : "Atveriet Bluetooth iestatījumus un savienojiet %@: pie katras ierīces noklikšķiniet uz “Savienot (Connect)”. Ja kādas nav sarakstā, izslēdziet un atkal ieslēdziet to un meklējiet sadaļā “Tuvumā esošās ierīces (Nearby Devices)”."
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете ги поставките за Bluetooth и кликнете „Поврзи“ до секој од уредите (%@). Ако некој го нема на списокот, исклучете го и вклучете го, па побарајте во „Уреди во близина“."
+            "value" : "Отворете ги поставките за Bluetooth и кликнете „Поврзи (Connect)“ до секој од уредите (%@). Ако некој го нема на списокот, исклучете го и вклучете го, па побарајте во „Уреди во близина (Nearby Devices)“."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth ക്രമീകരണം തുറന്ന്, ഇവ ഓരോന്നിന്റെയും അടുത്തുള്ള “കണക്റ്റ് ചെയ്യുക” ക്ലിക്ക് ചെയ്യുക: %@. ഏതെങ്കിലും ലിസ്റ്റിൽ ഇല്ലെങ്കിൽ, അത് ഓഫ് ചെയ്ത് ഓൺ ചെയ്ത ശേഷം “സമീപത്തുള്ള ഉപകരണങ്ങൾ” എന്നതിൽ നോക്കുക."
+            "value" : "Bluetooth ക്രമീകരണം തുറന്ന്, ഇവ ഓരോന്നിന്റെയും അടുത്തുള്ള “കണക്റ്റ് ചെയ്യുക (Connect)” ക്ലിക്ക് ചെയ്യുക: %@. ഏതെങ്കിലും ലിസ്റ്റിൽ ഇല്ലെങ്കിൽ, അത് ഓഫ് ചെയ്ത് ഓൺ ചെയ്ത ശേഷം “സമീപത്തുള്ള ഉപകരണങ്ങൾ (Nearby Devices)” എന്നതിൽ നോക്കുക."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth सेटिंग्ज उघडा. तिथे %@ यांपैकी प्रत्येकाच्या बाजूला असलेल्या “कनेक्ट करा” वर क्लिक करा. एखादे यादीत नसेल तर ते बंद करून पुन्हा चालू करा आणि “जवळपासची डिव्हाइस” मध्ये पहा."
+            "value" : "Bluetooth सेटिंग्ज उघडा. तिथे %@ यांपैकी प्रत्येकाच्या बाजूला असलेल्या “कनेक्ट करा (Connect)” वर क्लिक करा. एखादे यादीत नसेल तर ते बंद करून पुन्हा चालू करा आणि “जवळपासची डिव्हाइस (Nearby Devices)” मध्ये पहा."
           }
         },
         "ms" : {
@@ -13776,7 +13776,7 @@
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ। ਉੱਥੇ %@ ਵਿੱਚੋਂ ਹਰੇਕ ਦੇ ਅੱਗੇ “ਕਨੈਕਟ ਕਰੋ” ’ਤੇ ਕਲਿੱਕ ਕਰੋ। ਜੇ ਕੋਈ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਤਾਂ ਉਸ ਨੂੰ ਬੰਦ ਕਰਕੇ ਮੁੜ ਚਾਲੂ ਕਰੋ ਅਤੇ “ਨੇੜਲੇ ਡਿਵਾਈਸ” ਵਿੱਚ ਦੇਖੋ।"
+            "value" : "Bluetooth ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ। ਉੱਥੇ %@ ਵਿੱਚੋਂ ਹਰੇਕ ਦੇ ਅੱਗੇ “ਕਨੈਕਟ ਕਰੋ (Connect)” ’ਤੇ ਕਲਿੱਕ ਕਰੋ। ਜੇ ਕੋਈ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਤਾਂ ਉਸ ਨੂੰ ਬੰਦ ਕਰਕੇ ਮੁੜ ਚਾਲੂ ਕਰੋ ਅਤੇ “ਨੇੜਲੇ ਡਿਵਾਈਸ (Nearby Devices)” ਵਿੱਚ ਦੇਖੋ।"
           }
         },
         "pl" : {
@@ -13824,7 +13824,7 @@
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворите Bluetooth подешавања и кликните на „Повежи“ поред сваког уређаја (%@). Ако неког нема на списку, искључите га и укључите, па погледајте под „Уређаји у близини“."
+            "value" : "Отворите Bluetooth подешавања и кликните на „Повежи (Connect)“ поред сваког уређаја (%@). Ако неког нема на списку, искључите га и укључите, па погледајте под „Уређаји у близини (Nearby Devices)“."
           }
         },
         "sv" : {
@@ -13836,13 +13836,13 @@
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth அமைப்புகளைத் திறந்து, இவை ஒவ்வொன்றின் அருகிலும் உள்ள “இணை” என்பதைக் கிளிக் செய்யவும்: %@. ஏதேனும் பட்டியலில் இல்லாவிட்டால், அதை ஆஃப் செய்து ஆன் செய்துவிட்டு, “அருகிலுள்ள சாதனங்கள்” என்பதில் பார்க்கவும்."
+            "value" : "Bluetooth அமைப்புகளைத் திறந்து, இவை ஒவ்வொன்றின் அருகிலும் உள்ள “இணை (Connect)” என்பதைக் கிளிக் செய்யவும்: %@. ஏதேனும் பட்டியலில் இல்லாவிட்டால், அதை ஆஃப் செய்து ஆன் செய்துவிட்டு, “அருகிலுள்ள சாதனங்கள் (Nearby Devices)” என்பதில் பார்க்கவும்."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth సెట్టింగ్‌లు తెరిచి, వీటిలో ప్రతిదాని పక్కన ఉన్న “కనెక్ట్ చేయండి” క్లిక్ చేయండి: %@. ఏదైనా జాబితాలో లేకపోతే, దాన్ని ఆఫ్ చేసి ఆన్ చేసి, “సమీపంలోని పరికరాలు” కింద చూడండి."
+            "value" : "Bluetooth సెట్టింగ్‌లు తెరిచి, వీటిలో ప్రతిదాని పక్కన ఉన్న “కనెక్ట్ చేయండి (Connect)” క్లిక్ చేయండి: %@. ఏదైనా జాబితాలో లేకపోతే, దాన్ని ఆఫ్ చేసి ఆన్ చేసి, “సమీపంలోని పరికరాలు (Nearby Devices)” కింద చూడండి."
           }
         },
         "th" : {
@@ -13866,7 +13866,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Bluetooth سیٹنگز کھولیں اور ہر ڈیوائس (%@) کے سامنے ”کنیکٹ کریں“ پر کلک کریں۔ اگر کوئی فہرست میں نہ ہو تو اسے بند کر کے دوبارہ آن کریں اور ”قریبی ڈیوائسز“ میں دیکھیں۔"
+            "value" : "‏Bluetooth سیٹنگز کھولیں اور ہر ڈیوائس (%@) کے سامنے ”کنیکٹ کریں (Connect)“ پر کلک کریں۔ اگر کوئی فہرست میں نہ ہو تو اسے بند کر کے دوبارہ آن کریں اور ”قریبی ڈیوائسز (Nearby Devices)“ میں دیکھیں۔"
           }
         },
         "vi" : {
@@ -13901,13 +13901,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maak Bluetooth-instellings oop. As %@ gelys is, klik op “Koppel”. Indien nie, skakel dit af en weer aan en kyk onder “Toestelle naby”."
+            "value" : "Maak Bluetooth-instellings oop. As %@ gelys is, klik op “Koppel (Connect)”. Indien nie, skakel dit af en weer aan en kyk onder “Toestelle naby (Nearby Devices)”."
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "የBluetooth ቅንብሮችን ይክፈቱ። %@ በዝርዝሩ ውስጥ ካለ «አገናኝ» የሚለውን ጠቅ ያድርጉ። ከሌለ አጥፍተው ያብሩትና «በአቅራቢያ ያሉ መሣሪያዎች» ሥር ይፈልጉት።"
+            "value" : "የBluetooth ቅንብሮችን ይክፈቱ። %@ በዝርዝሩ ውስጥ ካለ «አገናኝ (Connect)» የሚለውን ጠቅ ያድርጉ። ከሌለ አጥፍተው ያብሩትና «በአቅራቢያ ያሉ መሣሪያዎች (Nearby Devices)» ሥር ይፈልጉት።"
           }
         },
         "ar" : {
@@ -13919,13 +13919,13 @@
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете настройките за Bluetooth. Ако виждате %@ в списъка, щракнете върху „Свързване“. Ако не, изключете устройството, включете го пак и потърсете в „Устройства наблизо“."
+            "value" : "Отворете настройките за Bluetooth. Ако виждате %@ в списъка, щракнете върху „Свързване (Connect)“. Ако не, изключете устройството, включете го пак и потърсете в „Устройства наблизо (Nearby Devices)“."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth সেটিংস খুলুন। তালিকায় %@ থাকলে “কানেক্ট করুন”-এ ক্লিক করুন। না থাকলে সেটি বন্ধ করে আবার চালু করুন, তারপর “কাছাকাছি ডিভাইস”-এ দেখুন।"
+            "value" : "Bluetooth সেটিংস খুলুন। তালিকায় %@ থাকলে “কানেক্ট করুন (Connect)”-এ ক্লিক করুন। না থাকলে সেটি বন্ধ করে আবার চালু করুন, তারপর “কাছাকাছি ডিভাইস (Nearby Devices)”-এ দেখুন।"
           }
         },
         "ca" : {
@@ -13991,13 +13991,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ava Bluetoothi sätted. Kui %@ on loendis, klõpsa „Ühenda“. Kui ei ole, lülita seade välja ja uuesti sisse ning vaata jaotisest „Lähedalolevad seadmed“."
+            "value" : "Ava Bluetoothi sätted. Kui %@ on loendis, klõpsa „Ühenda (Connect)“. Kui ei ole, lülita seade välja ja uuesti sisse ning vaata jaotisest „Lähedalolevad seadmed (Nearby Devices)“."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تنظیمات Bluetooth را باز کنید. اگر %@ در فهرست است، روی «اتصال» کلیک کنید. اگر نیست، خاموش و روشنش کنید و زیر «دستگاه‌های نزدیک» دنبالش بگردید."
+            "value" : "تنظیمات Bluetooth را باز کنید. اگر %@ در فهرست است، روی «اتصال (Connect)» کلیک کنید. اگر نیست، خاموش و روشنش کنید و زیر «دستگاه‌های نزدیک (Nearby Devices)» دنبالش بگردید."
           }
         },
         "fi" : {
@@ -14021,7 +14021,7 @@
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth સેટિંગ ખોલો. યાદીમાં %@ દેખાય તો “કનેક્ટ કરો” પર ક્લિક કરો. ન દેખાય તો તેને બંધ કરીને ફરી ચાલુ કરો અને “નજીકનાં ડિવાઇસ” માં જુઓ."
+            "value" : "Bluetooth સેટિંગ ખોલો. યાદીમાં %@ દેખાય તો “કનેક્ટ કરો (Connect)” પર ક્લિક કરો. ન દેખાય તો તેને બંધ કરીને ફરી ચાલુ કરો અને “નજીકનાં ડિવાઇસ (Nearby Devices)” માં જુઓ."
           }
         },
         "he" : {
@@ -14057,7 +14057,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opnaðu Bluetooth-stillingar. Ef þú sérð %@ á listanum skaltu smella á „Tengja“. Annars skaltu slökkva og kveikja á tækinu og leita undir „Nálæg tæki“."
+            "value" : "Opnaðu Bluetooth-stillingar. Ef þú sérð %@ á listanum skaltu smella á „Tengja (Connect)“. Annars skaltu slökkva og kveikja á tækinu og leita undir „Nálæg tæki (Nearby Devices)“."
           }
         },
         "it" : {
@@ -14075,13 +14075,13 @@
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth параметрлерін ашыңыз. Тізімде %@ болса, «Қосу» түймесін басыңыз. Болмаса, оны өшіріп қосыңыз да, «Маңайдағы құрылғылар» бөлімінен қараңыз."
+            "value" : "Bluetooth параметрлерін ашыңыз. Тізімде %@ болса, «Қосу (Connect)» түймесін басыңыз. Болмаса, оны өшіріп қосыңыз да, «Маңайдағы құрылғылар (Nearby Devices)» бөлімінен қараңыз."
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ. ಪಟ್ಟಿಯಲ್ಲಿ %@ ಇದ್ದರೆ, “ಕನೆಕ್ಟ್ ಮಾಡಿ” ಕ್ಲಿಕ್ ಮಾಡಿ. ಇಲ್ಲದಿದ್ದರೆ, ಅದನ್ನು ಆಫ್ ಮಾಡಿ ಆನ್ ಮಾಡಿ, “ಹತ್ತಿರದ ಸಾಧನಗಳು” ಅಡಿಯಲ್ಲಿ ನೋಡಿ."
+            "value" : "Bluetooth ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ. ಪಟ್ಟಿಯಲ್ಲಿ %@ ಇದ್ದರೆ, “ಕನೆಕ್ಟ್ ಮಾಡಿ (Connect)” ಕ್ಲಿಕ್ ಮಾಡಿ. ಇಲ್ಲದಿದ್ದರೆ, ಅದನ್ನು ಆಫ್ ಮಾಡಿ ಆನ್ ಮಾಡಿ, “ಹತ್ತಿರದ ಸಾಧನಗಳು (Nearby Devices)” ಅಡಿಯಲ್ಲಿ ನೋಡಿ."
           }
         },
         "ko" : {
@@ -14093,31 +14093,31 @@
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atidarykite Bluetooth nustatymus. Jei sąraše matote %@, spustelėkite „Prijungti“. Jei ne, išjunkite įrenginį, vėl įjunkite ir ieškokite dalyje „Netoliese esantys įrenginiai“."
+            "value" : "Atidarykite Bluetooth nustatymus. Jei sąraše matote %@, spustelėkite „Prijungti (Connect)“. Jei ne, išjunkite įrenginį, vėl įjunkite ir ieškokite dalyje „Netoliese esantys įrenginiai (Nearby Devices)“."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atveriet Bluetooth iestatījumus. Ja sarakstā redzat %@, noklikšķiniet uz “Savienot”. Ja ne, izslēdziet un atkal ieslēdziet ierīci un meklējiet sadaļā “Tuvumā esošās ierīces”."
+            "value" : "Atveriet Bluetooth iestatījumus. Ja sarakstā redzat %@, noklikšķiniet uz “Savienot (Connect)”. Ja ne, izslēdziet un atkal ieslēdziet ierīci un meklējiet sadaļā “Tuvumā esošās ierīces (Nearby Devices)”."
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворете ги поставките за Bluetooth. Ако уредот (%@) е на списокот, кликнете „Поврзи“. Ако го нема, исклучете го и вклучете го, па побарајте во „Уреди во близина“."
+            "value" : "Отворете ги поставките за Bluetooth. Ако уредот (%@) е на списокот, кликнете „Поврзи (Connect)“. Ако го нема, исклучете го и вклучете го, па побарајте во „Уреди во близина (Nearby Devices)“."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth ക്രമീകരണം തുറക്കുക. ലിസ്റ്റിൽ %@ ഉണ്ടെങ്കിൽ, “കണക്റ്റ് ചെയ്യുക” ക്ലിക്ക് ചെയ്യുക. ഇല്ലെങ്കിൽ, അത് ഓഫ് ചെയ്ത് ഓൺ ചെയ്ത ശേഷം “സമീപത്തുള്ള ഉപകരണങ്ങൾ” എന്നതിൽ നോക്കുക."
+            "value" : "Bluetooth ക്രമീകരണം തുറക്കുക. ലിസ്റ്റിൽ %@ ഉണ്ടെങ്കിൽ, “കണക്റ്റ് ചെയ്യുക (Connect)” ക്ലിക്ക് ചെയ്യുക. ഇല്ലെങ്കിൽ, അത് ഓഫ് ചെയ്ത് ഓൺ ചെയ്ത ശേഷം “സമീപത്തുള്ള ഉപകരണങ്ങൾ (Nearby Devices)” എന്നതിൽ നോക്കുക."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth सेटिंग्ज उघडा. यादीत %@ दिसत असेल तर “कनेक्ट करा” वर क्लिक करा. दिसत नसेल तर बंद करून पुन्हा चालू करा आणि “जवळपासची डिव्हाइस” मध्ये पहा."
+            "value" : "Bluetooth सेटिंग्ज उघडा. यादीत %@ दिसत असेल तर “कनेक्ट करा (Connect)” वर क्लिक करा. दिसत नसेल तर बंद करून पुन्हा चालू करा आणि “जवळपासची डिव्हाइस (Nearby Devices)” मध्ये पहा."
           }
         },
         "ms" : {
@@ -14141,7 +14141,7 @@
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ। ਜੇ ਸੂਚੀ ਵਿੱਚ %@ ਦਿਸੇ, ਤਾਂ “ਕਨੈਕਟ ਕਰੋ” ’ਤੇ ਕਲਿੱਕ ਕਰੋ। ਜੇ ਨਾ ਦਿਸੇ, ਤਾਂ ਉਸ ਨੂੰ ਬੰਦ ਕਰਕੇ ਮੁੜ ਚਾਲੂ ਕਰੋ ਅਤੇ “ਨੇੜਲੇ ਡਿਵਾਈਸ” ਵਿੱਚ ਦੇਖੋ।"
+            "value" : "Bluetooth ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ। ਜੇ ਸੂਚੀ ਵਿੱਚ %@ ਦਿਸੇ, ਤਾਂ “ਕਨੈਕਟ ਕਰੋ (Connect)” ’ਤੇ ਕਲਿੱਕ ਕਰੋ। ਜੇ ਨਾ ਦਿਸੇ, ਤਾਂ ਉਸ ਨੂੰ ਬੰਦ ਕਰਕੇ ਮੁੜ ਚਾਲੂ ਕਰੋ ਅਤੇ “ਨੇੜਲੇ ਡਿਵਾਈਸ (Nearby Devices)” ਵਿੱਚ ਦੇਖੋ।"
           }
         },
         "pl" : {
@@ -14189,7 +14189,7 @@
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отворите Bluetooth подешавања. Ако је %@ на списку, кликните на „Повежи“. Ако није, искључите и укључите уређај, па погледајте под „Уређаји у близини“."
+            "value" : "Отворите Bluetooth подешавања. Ако је %@ на списку, кликните на „Повежи (Connect)“. Ако није, искључите и укључите уређај, па погледајте под „Уређаји у близини (Nearby Devices)“."
           }
         },
         "sv" : {
@@ -14201,13 +14201,13 @@
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth அமைப்புகளைத் திறக்கவும். பட்டியலில் %@ இருந்தால், “இணை” என்பதைக் கிளிக் செய்யவும். இல்லாவிட்டால், அதை ஆஃப் செய்து ஆன் செய்துவிட்டு, “அருகிலுள்ள சாதனங்கள்” என்பதில் பார்க்கவும்."
+            "value" : "Bluetooth அமைப்புகளைத் திறக்கவும். பட்டியலில் %@ இருந்தால், “இணை (Connect)” என்பதைக் கிளிக் செய்யவும். இல்லாவிட்டால், அதை ஆஃப் செய்து ஆன் செய்துவிட்டு, “அருகிலுள்ள சாதனங்கள் (Nearby Devices)” என்பதில் பார்க்கவும்."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bluetooth సెట్టింగ్‌లు తెరవండి. జాబితాలో %@ ఉంటే, “కనెక్ట్ చేయండి” క్లిక్ చేయండి. లేకపోతే, దాన్ని ఆఫ్ చేసి ఆన్ చేసి, “సమీపంలోని పరికరాలు” కింద చూడండి."
+            "value" : "Bluetooth సెట్టింగ్‌లు తెరవండి. జాబితాలో %@ ఉంటే, “కనెక్ట్ చేయండి (Connect)” క్లిక్ చేయండి. లేకపోతే, దాన్ని ఆఫ్ చేసి ఆన్ చేసి, “సమీపంలోని పరికరాలు (Nearby Devices)” కింద చూడండి."
           }
         },
         "th" : {
@@ -14231,7 +14231,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Bluetooth سیٹنگز کھولیں۔ اگر فہرست میں %@ کا نام ہو تو ”کنیکٹ کریں“ پر کلک کریں۔ اگر نہ ہو تو ڈیوائس کو بند کر کے دوبارہ آن کریں اور ”قریبی ڈیوائسز“ میں دیکھیں۔"
+            "value" : "‏Bluetooth سیٹنگز کھولیں۔ اگر فہرست میں %@ کا نام ہو تو ”کنیکٹ کریں (Connect)“ پر کلک کریں۔ اگر نہ ہو تو ڈیوائس کو بند کر کے دوبارہ آن کریں اور ”قریبی ڈیوائسز (Nearby Devices)“ میں دیکھیں۔"
           }
         },
         "vi" : {

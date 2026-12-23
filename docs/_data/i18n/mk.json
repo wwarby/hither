@@ -39,7 +39,7 @@
   "step_drag_title": "Повлечете во „Апликации“",
   "step_drag_body": "Преземете {dmg} на <strong>двата</strong> Mac-а, отворете ја датотеката и повлечете го Hither во „Апликации“. Потоа отворете го Hither од таму: во лентата со менија се појавува тастатура и отсега ќе се отвора при најавување.",
   "step_allow_title": "Дозволете пристап",
-  "step_allow_body": "Кликнете „Дозволи“ за <strong>Bluetooth</strong> и <strong>локалната мрежа</strong>. Ако никогаш не сте ја спариле тастатурата со овој Mac, спарете ја еднаш во <strong>„Системски поставки“ › Bluetooth</strong>.",
+  "step_allow_body": "Кликнете „Дозволи (Allow)“ за <strong>Bluetooth</strong> и <strong>локалната мрежа (Local Network)</strong>. Ако никогаш не сте ја спариле тастатурата со овој Mac, спарете ја еднаш во <strong>„Системски поставки (System Settings)“ › Bluetooth</strong>.",
   "step_bring_title": "Преместете ги тука",
   "step_bring_body": "На кој Mac и да сте, изберете <strong>{menu_bring_both}</strong>, или само тастатурата или глувчето. Кога другиот Mac спие или е исклучен, тоа е сè.",
   "step_link_title": "Здружете ги, ако сакате",

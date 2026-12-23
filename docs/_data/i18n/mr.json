@@ -39,7 +39,7 @@
   "step_drag_title": "ॲप्लिकेशन्समध्ये ड्रॅग करा",
   "step_drag_body": "<strong>दोन्ही</strong> Mac वर {dmg} डाउनलोड करा, ते उघडा आणि Hither ॲप्लिकेशन्स फोल्डरमध्ये ड्रॅग करा. मग तिथूनच Hither उघडा: मेनू बारमध्ये एक कीबोर्ड दिसेल, आणि यापुढे लॉगइन केल्यावर तो आपोआप सुरू होईल.",
   "step_allow_title": "ॲक्सेसची परवानगी द्या",
-  "step_allow_body": "<strong>Bluetooth</strong> आणि <strong>स्थानिक नेटवर्क</strong> साठी “परवानगी द्या” वर क्लिक करा. तुम्ही तुमचा कीबोर्ड या Mac सोबत कधीच पेअर केला नसेल, तर तो एकदा <strong>सिस्टिम सेटिंग्ज › Bluetooth</strong> मध्ये पेअर करा.",
+  "step_allow_body": "<strong>Bluetooth</strong> आणि <strong>स्थानिक नेटवर्क (Local Network)</strong> साठी “परवानगी द्या (Allow)” वर क्लिक करा. तुम्ही तुमचा कीबोर्ड या Mac सोबत कधीच पेअर केला नसेल, तर तो एकदा <strong>सिस्टिम सेटिंग्ज (System Settings) › Bluetooth</strong> मध्ये पेअर करा.",
   "step_bring_title": "त्यांना इथे आणा",
   "step_bring_body": "तुम्ही ज्या Mac वर असाल तिथे <strong>{menu_bring_both}</strong> निवडा, किंवा फक्त कीबोर्ड किंवा फक्त माउस. दुसरा Mac स्लीपमध्ये किंवा बंद असेल, तर एवढेच पुरेसे आहे.",
   "step_link_title": "हवे असल्यास Mac लिंक करा",

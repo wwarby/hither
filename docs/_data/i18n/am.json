@@ -39,7 +39,7 @@
   "step_drag_title": "ወደ መተግበሪያዎች ይጎትቱ",
   "step_drag_body": "{dmg} በ<strong>ሁለቱም</strong> Mac ላይ ያውርዱ፣ ከፍተው Hitherን ወደ መተግበሪያዎች አቃፊ ይጎትቱ። ከዚያ Hitherን ከመተግበሪያዎች ይክፈቱ፦ በምናሌ አሞሌው ላይ የቁልፍ ሰሌዳ አዶ ይታያል፤ ከዚያ በኋላ ሲገቡ በራሱ ይከፈታል።",
   "step_allow_title": "መዳረሻ ይፍቀዱ",
-  "step_allow_body": "ለ<strong>Bluetooth</strong> እና ለ<strong>አካባቢያዊ አውታረ መረብ</strong> «ፍቀድ» የሚለውን ጠቅ ያድርጉ። ቁልፍ ሰሌዳዎን ከዚህ Mac ጋር አጣምረው የማያውቁ ከሆነ፣ <strong>የስርዓት ቅንብሮች › Bluetooth</strong> ውስጥ አንድ ጊዜ ያጣምሩት።",
+  "step_allow_body": "ለ<strong>Bluetooth</strong> እና ለ<strong>አካባቢያዊ አውታረ መረብ (Local Network)</strong> «ፍቀድ (Allow)» የሚለውን ጠቅ ያድርጉ። ቁልፍ ሰሌዳዎን ከዚህ Mac ጋር አጣምረው የማያውቁ ከሆነ፣ <strong>የስርዓት ቅንብሮች (System Settings) › Bluetooth</strong> ውስጥ አንድ ጊዜ ያጣምሩት።",
   "step_bring_title": "ወደዚህ ያምጧቸው",
   "step_bring_body": "በሚጠቀሙበት Mac ላይ <strong>{menu_bring_both}</strong> የሚለውን፣ ወይም ቁልፍ ሰሌዳውን ወይም ማውሱን ብቻ ይምረጡ። ሌላው Mac ተኝቶ ወይም ጠፍቶ ከሆነ፣ የሚያስፈልገው ይኸው ብቻ ነው።",
   "step_link_title": "ከፈለጉ ያስተሳስሯቸው",

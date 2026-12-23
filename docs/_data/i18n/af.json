@@ -39,7 +39,7 @@
   "step_drag_title": "Sleep na Toepassings",
   "step_drag_body": "Laai {dmg} op <strong>albei</strong> Macs af, maak dit oop en sleep Hither na Toepassings. Maak Hither dan uit Toepassings oop: ’n sleutelbord verskyn in die kieslysbalk, en van dan af begin dit wanneer jy aanmeld.",
   "step_allow_title": "Gee toegang",
-  "step_allow_body": "Klik op “Laat toe” vir <strong>Bluetooth</strong> en <strong>Plaaslike netwerk</strong>. As jy nog nooit jou sleutelbord met hierdie Mac saamgebind het nie, doen dit een keer in <strong>Stelselinstellings › Bluetooth</strong>.",
+  "step_allow_body": "Klik op “Laat toe (Allow)” vir <strong>Bluetooth</strong> en <strong>Plaaslike netwerk (Local Network)</strong>. As jy nog nooit jou sleutelbord met hierdie Mac saamgebind het nie, doen dit een keer in <strong>Stelselinstellings (System Settings) › Bluetooth</strong>.",
   "step_bring_title": "Bring hulle hierheen",
   "step_bring_body": "Kies <strong>{menu_bring_both}</strong> op die Mac waar jy sit, of net die sleutelbord of die muis. Wanneer die ander Mac slaap of af is, is dit al wat jy hoef te doen.",
   "step_link_title": "Verbind hulle, as jy wil",

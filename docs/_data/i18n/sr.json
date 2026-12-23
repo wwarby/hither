@@ -39,7 +39,7 @@
   "step_drag_title": "Превуците у Апликације",
   "step_drag_body": "Преузмите {dmg} на <strong>оба</strong> Mac-а, отворите га и превуците Hither у фасциклу Апликације. Затим га отворите одатле: у траци менија појавиће се тастатура, а Hither ће се од тада отварати при пријављивању.",
   "step_allow_title": "Дозволите приступ",
-  "step_allow_body": "Кликните на „Дозволи“ за <strong>Bluetooth</strong> и <strong>Локалну мрежу</strong>. Ако тастатура још није била упарена са овим Mac-ом, упарите је једном у <strong>Системским подешавањима › Bluetooth</strong>.",
+  "step_allow_body": "Кликните на „Дозволи (Allow)“ за <strong>Bluetooth</strong> и <strong>Локалну мрежу (Local Network)</strong>. Ако тастатура још није била упарена са овим Mac-ом, упарите је једном у <strong>Системским подешавањима (System Settings) › Bluetooth</strong>.",
   "step_bring_title": "Пребаците их код себе",
   "step_bring_body": "На Mac-у за којим сте изаберите <strong>{menu_bring_both}</strong> или само тастатуру или миш. Кад други Mac спава или је искључен, то је све.",
   "step_link_title": "Спојте Mac рачунаре ако желите",

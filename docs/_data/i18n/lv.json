@@ -39,7 +39,7 @@
   "step_drag_title": "Ievelciet mapē Lietotnes",
   "step_drag_body": "Lejupielādējiet {dmg} <strong>abos</strong> Mac datoros, atveriet to un ievelciet Hither mapē Lietotnes. Tad atveriet Hither no šīs mapes: izvēļņu joslā parādās tastatūra, un turpmāk Hither atveras, kad piesakāties.",
   "step_allow_title": "Atļaujiet piekļuvi",
-  "step_allow_body": "Noklikšķiniet uz “Atļaut” gan <strong>Bluetooth</strong>, gan <strong>lokālajam tīklam</strong>. Ja tastatūra ar šo Mac vēl nekad nav savienota pārī, izdariet to vienreiz: <strong>Sistēmas iestatījumi › Bluetooth</strong>.",
+  "step_allow_body": "Noklikšķiniet uz “Atļaut (Allow)” gan <strong>Bluetooth</strong>, gan <strong>lokālajam tīklam (Local Network)</strong>. Ja tastatūra ar šo Mac vēl nekad nav savienota pārī, izdariet to vienreiz: <strong>Sistēmas iestatījumi (System Settings) › Bluetooth</strong>.",
   "step_bring_title": "Atvediet tās šurp",
   "step_bring_body": "Tajā Mac, pie kura sēžat, izvēlieties <strong>{menu_bring_both}</strong> vai tikai tastatūru vai peli. Ja otrs Mac guļ vai ir izslēgts, tas arī viss.",
   "step_link_title": "Ja vēlaties, sasaistiet datorus",
