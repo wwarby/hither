@@ -39,7 +39,7 @@
   "step_drag_title": "拖到「應用程式」",
   "step_drag_body": "在<strong>兩部</strong> Mac 上都下載 {dmg}，開啟後把 Hither 拖到「應用程式」檔案夾。接着從「應用程式」開啟 Hither：選單列上會出現一個鍵盤圖像，之後每次登入都會自動開啟。",
   "step_allow_title": "允許取用",
-  "step_allow_body": "出現<strong>藍牙</strong>和<strong>區域網絡</strong>的要求時，按一下「允許」。如果鍵盤從未與這部 Mac 配對，請在<strong>「系統設定 › 藍牙」</strong>中配對一次。",
+  "step_allow_body": "出現<strong>藍牙</strong>和<strong>本地網絡</strong>的要求時，按一下「允許」。如果鍵盤從未與這部 Mac 配對，請在<strong>「系統設定 › 藍牙」</strong>中配對一次。",
   "step_bring_title": "移到這裡",
   "step_bring_body": "在你正在用的那部 Mac 上，選擇<strong>「{menu_bring_both}」</strong>，也可以只移鍵盤或滑鼠。如果另一部 Mac 在睡眠或已關機，這樣就完成了。",
   "step_link_title": "想要的話，綁定起來",

@@ -39,7 +39,7 @@
   "step_drag_title": "Povucite u Aplikacije",
   "step_drag_body": "Preuzmite {dmg} na <strong>oba</strong> Maca, otvorite ga i povucite Hither u mapu Aplikacije. Zatim ga otvorite odande: u traci s izbornicima pojavit će se tipkovnica, a Hither će se otad otvarati pri prijavi.",
   "step_allow_title": "Dopustite pristup",
-  "step_allow_body": "Kliknite „Dopusti” za <strong>Bluetooth</strong> i <strong>Lokalnu mrežu</strong>. Ako tipkovnica još nije bila uparena s ovim Macom, uparite je jednom u <strong>Postavkama sustava › Bluetooth</strong>.",
+  "step_allow_body": "Kliknite „Dozvoli” za <strong>Bluetooth</strong> i <strong>Lokalnu mrežu</strong>. Ako tipkovnica još nije bila uparena s ovim Macom, uparite je jednom u <strong>Postavkama sustava › Bluetooth</strong>.",
   "step_bring_title": "Prebacite ih k sebi",
   "step_bring_body": "Na Macu za kojim ste odaberite <strong>{menu_bring_both}</strong> ili samo tipkovnicu ili miš. Kad je drugi Mac u mirovanju ili isključen, to je sve.",
   "step_link_title": "Povežite Macove ako želite",

@@ -39,7 +39,7 @@
   "step_drag_title": "Trageți în Aplicații",
   "step_drag_body": "Descărcați {dmg} pe <strong>ambele</strong> Mac-uri, deschideți-l și trageți Hither în Aplicații. Apoi deschideți Hither din Aplicații: în bara de meniu apare o tastatură, iar de atunci încolo aplicația se deschide la login.",
   "step_allow_title": "Permiteți accesul",
-  "step_allow_body": "Faceți clic pe „Permite” pentru <strong>Bluetooth</strong> și <strong>Rețea locală</strong>. Dacă nu ați asociat niciodată tastatura cu acest Mac, asociați-o o dată în <strong>Configurări sistem › Bluetooth</strong>.",
+  "step_allow_body": "Faceți clic pe „Permiteți” pentru <strong>Bluetooth</strong> și <strong>Rețea locală</strong>. Dacă nu ați asociat niciodată tastatura cu acest Mac, asociați-o o dată în <strong>Configurări sistem › Bluetooth</strong>.",
   "step_bring_title": "Aduceți-le aici",
   "step_bring_body": "Pe Mac-ul la care lucrați, alegeți <strong>{menu_bring_both}</strong> sau doar tastatura ori mausul. Când celălalt Mac e adormit sau oprit, asta e tot.",
   "step_link_title": "Legați-le, dacă doriți",

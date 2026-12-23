@@ -1025,7 +1025,7 @@
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ zahteva PIN. Enkrat seznanite v Sistemskih nastavitvah"
+            "value" : "%@ zahteva PIN. Enkrat seznanite v Nastavitvah sistema"
           }
         },
         "sr" : {
@@ -13548,7 +13548,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح إعدادات Bluetooth وانقر على «اتصال» بجانب كل جهاز (%@). إذا لم يظهر أحدها في القائمة، فأوقف تشغيله ثم أعد تشغيله وابحث عنه ضمن «الأجهزة القريبة»."
+            "value" : "افتح إعدادات Bluetooth وانقر على «توصيل» بجانب كل جهاز (%@). إذا لم يظهر أحدها في القائمة، فأوقف تشغيله ثم أعد تشغيله وابحث عنه ضمن «الأجهزة القريبة»."
           }
         },
         "bg" : {
@@ -13572,7 +13572,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřete nastavení Bluetooth a u každého zařízení (%@) klikněte na „Připojit“. Pokud některé v seznamu není, vypněte ho a zapněte a podívejte se do části „Zařízení v okolí“."
+            "value" : "Otevřete nastavení Bluetooth a u každého zařízení (%@) klikněte na „Připojit“. Pokud některé v seznamu není, vypněte ho a zapněte a podívejte se do části „Zařízení v blízkosti“."
           }
         },
         "da" : {
@@ -13662,7 +13662,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתחו את הגדרות Bluetooth ולחצו על ״חיבור״ ליד כל אחד מהמכשירים: %@. אם מכשיר לא מופיע ברשימה, כבו אותו, הדליקו אותו וחפשו תחת ״מכשירים בקרבת מקום״."
+            "value" : "פתחו את הגדרות Bluetooth ולחצו על ״חיבור״ ליד כל אחד מהמכשירים: %@. אם מכשיר לא מופיע ברשימה, כבו אותו, הדליקו אותו וחפשו תחת ״מכשירים בסביבה״."
           }
         },
         "hi" : {
@@ -13674,7 +13674,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorite postavke Bluetootha i kliknite „Spoji” pokraj svakog uređaja (%@). Ako nekog nema na popisu, isključite ga i uključite pa pogledajte pod „Uređaji u blizini”."
+            "value" : "Otvorite postavke Bluetootha i kliknite „Spoji” pokraj svakog uređaja (%@). Ako nekog nema na popisu, isključite ga i uključite pa pogledajte pod „Obližnji uređaji”."
           }
         },
         "hu" : {
@@ -13686,7 +13686,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka pengaturan Bluetooth, lalu klik “Hubungkan” di samping masing-masing perangkat (%@). Jika ada yang tidak tercantum, matikan lalu nyalakan lagi, kemudian cari di bawah “Perangkat di Sekitar”."
+            "value" : "Buka pengaturan Bluetooth, lalu klik “Hubungkan” di samping masing-masing perangkat (%@). Jika ada yang tidak tercantum, matikan lalu nyalakan lagi, kemudian cari di bawah “Perangkat Terdekat”."
           }
         },
         "is" : {
@@ -13698,7 +13698,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri le impostazioni Bluetooth e fai clic su “Connetti” accanto a ogni dispositivo (%@). Se uno non è nell’elenco, spegnilo, riaccendilo e cercalo in “Dispositivi nelle vicinanze”."
+            "value" : "Apri le impostazioni Bluetooth e fai clic su “Connetti” accanto a ogni dispositivo (%@). Se uno non è nell’elenco, spegnilo, riaccendilo e cercalo in “Dispositivi vicini”."
           }
         },
         "ja" : {
@@ -13764,7 +13764,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open de Bluetooth-instellingen en klik op ‘Verbind’ naast elk apparaat (%@). Staat er een niet in de lijst, zet het dan uit en weer aan en kijk onder ‘Apparaten in de buurt’."
+            "value" : "Open de Bluetooth-instellingen en klik op ‘Verbind’ naast elk apparaat (%@). Staat er een niet in de lijst, zet het dan uit en weer aan en kijk onder ‘Apparaten dichtbij’."
           }
         },
         "no" : {
@@ -13782,7 +13782,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz ustawienia Bluetooth i kliknij „Połącz” obok każdego z urządzeń (%@). Jeśli któregoś nie ma na liście, wyłącz je i włącz, a potem poszukaj w sekcji „Urządzenia w pobliżu”."
+            "value" : "Otwórz ustawienia Bluetooth i kliknij „Połącz” obok każdego z urządzeń (%@). Jeśli któregoś nie ma na liście, wyłącz je i włącz, a potem poszukaj w sekcji „Najbliższe urządzenia”."
           }
         },
         "pt-BR" : {
@@ -13794,31 +13794,31 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para ligar %@, abra as definições de Bluetooth e clique em “Ligar” ao lado de cada um. Se algum não aparecer, desligue-o, volte a ligá-lo e procure em “Dispositivos próximos”."
+            "value" : "Para ligar %@, abra as definições de Bluetooth e clique em “Ligar” ao lado de cada um. Se algum não aparecer, desligue-o, volte a ligá-lo e procure em “Dispositivos que se encontram por perto”."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ca să conectați %@, deschideți configurările Bluetooth și faceți clic pe „Conectează” lângă fiecare. Dacă un dispozitiv nu apare în listă, opriți-l, porniți-l din nou și căutați-l la „Dispozitive din apropiere”."
+            "value" : "Ca să conectați %@, deschideți configurările Bluetooth și faceți clic pe „Conectați” lângă fiecare. Dacă un dispozitiv nu apare în listă, opriți-l, porniți-l din nou și căutați-l la „Dispozitive din apropiere”."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Откройте настройки Bluetooth и подключите %@: нажмите «Подключить» рядом с каждым устройством. Если какого-то нет в списке, выключите его, снова включите и поищите в разделе «Устройства поблизости»."
+            "value" : "Откройте настройки Bluetooth и подключите %@: нажмите «Подключить» рядом с каждым устройством. Если какого-то нет в списке, выключите его, снова включите и поищите в разделе «Устройства рядом»."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorte nastavenia Bluetooth a pri každom zariadení (%@) kliknite na „Pripojiť“. Ak niektoré v zozname nie je, vypnite ho a zapnite a pozrite sa do časti „Zariadenia v okolí“."
+            "value" : "Otvorte nastavenia Bluetooth a pri každom zariadení (%@) kliknite na „Pripojiť“. Ak niektoré v zozname nie je, vypnite ho a zapnite a pozrite sa do časti „Zariadenia v blízkosti“."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odprite nastavitve za Bluetooth in pri vsaki napravi (%@) kliknite »Poveži«. Če katere ni na seznamu, jo izklopite in vklopite ter poglejte pod »Naprave v bližini«."
+            "value" : "Odprite nastavitve za Bluetooth in pri vsaki napravi (%@) kliknite »Vzpostavi povezavo«. Če katere ni na seznamu, jo izklopite in vklopite ter poglejte pod »Naprave v bližini«."
           }
         },
         "sr" : {
@@ -13848,7 +13848,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิดการตั้งค่า Bluetooth แล้วคลิก “เชื่อมต่อ” ข้างอุปกรณ์แต่ละชิ้น (%@) ถ้าชิ้นไหนไม่อยู่ในรายการ ให้ปิดแล้วเปิดสวิตช์ใหม่ แล้วดูใต้ “อุปกรณ์ที่อยู่ใกล้เคียง”"
+            "value" : "เปิดการตั้งค่า Bluetooth แล้วคลิก “เชื่อมต่อ” ข้างอุปกรณ์แต่ละชิ้น (%@) ถ้าชิ้นไหนไม่อยู่ในรายการ ให้ปิดแล้วเปิดสวิตช์ใหม่ แล้วดูใต้ “อุปกรณ์ใกล้เคียง”"
           }
         },
         "tr" : {
@@ -13878,19 +13878,19 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟藍牙設定，分別按一下%@旁邊的「連接」。如果有裝置沒有列出，請將它關閉再開啟，然後在「附近的裝置」中尋找。"
+            "value" : "開啟藍牙設定，分別按一下%@旁邊的「連線」。如果有裝置沒有列出，請將它關閉再開啟，然後在「附近裝置」中尋找。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开蓝牙设置，分别点按%@旁边的“连接”。如果有设备没列出来，请将它关闭再打开，然后在“附近的设备”中查找。"
+            "value" : "打开蓝牙设置，分别点按%@旁边的“连接”。如果有设备没列出来，请将它关闭再打开，然后在“附近设备”中查找。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打開藍牙設定，分別按一下%@旁邊的「連線」。如果有裝置沒列出來，請將它關閉再打開，然後在「附近的裝置」中尋找。"
+            "value" : "打開藍牙設定，分別按一下%@旁邊的「連線」。如果有裝置沒列出來，請將它關閉再打開，然後在「附近裝置」中尋找。"
           }
         }
       }
@@ -13913,7 +13913,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح إعدادات Bluetooth. إذا وجدت %@ في القائمة، فانقر على «اتصال». وإلا فأوقف تشغيل الجهاز ثم أعد تشغيله وابحث عنه ضمن «الأجهزة القريبة»."
+            "value" : "افتح إعدادات Bluetooth. إذا وجدت %@ في القائمة، فانقر على «توصيل». وإلا فأوقف تشغيل الجهاز ثم أعد تشغيله وابحث عنه ضمن «الأجهزة القريبة»."
           }
         },
         "bg" : {
@@ -13937,7 +13937,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřete nastavení Bluetooth. Pokud tam %@ je, klikněte na „Připojit“. Pokud ne, zařízení vypněte a zapněte a podívejte se do části „Zařízení v okolí“."
+            "value" : "Otevřete nastavení Bluetooth. Pokud tam %@ je, klikněte na „Připojit“. Pokud ne, zařízení vypněte a zapněte a podívejte se do části „Zařízení v blízkosti“."
           }
         },
         "da" : {
@@ -14027,7 +14027,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתחו את הגדרות Bluetooth. אם %@ ברשימה, לחצו על ״חיבור״. אם לא, כבו את המכשיר, הדליקו אותו וחפשו תחת ״מכשירים בקרבת מקום״."
+            "value" : "פתחו את הגדרות Bluetooth. אם %@ ברשימה, לחצו על ״חיבור״. אם לא, כבו את המכשיר, הדליקו אותו וחפשו תחת ״מכשירים בסביבה״."
           }
         },
         "hi" : {
@@ -14039,7 +14039,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorite postavke Bluetootha. Ako je %@ na popisu, kliknite „Spoji”. Ako nije, isključite i uključite uređaj pa pogledajte pod „Uređaji u blizini”."
+            "value" : "Otvorite postavke Bluetootha. Ako je %@ na popisu, kliknite „Spoji”. Ako nije, isključite i uključite uređaj pa pogledajte pod „Obližnji uređaji”."
           }
         },
         "hu" : {
@@ -14051,7 +14051,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka pengaturan Bluetooth. Jika %@ tercantum, klik “Hubungkan”. Jika tidak, matikan lalu nyalakan lagi, kemudian cari di bawah “Perangkat di Sekitar”."
+            "value" : "Buka pengaturan Bluetooth. Jika %@ tercantum, klik “Hubungkan”. Jika tidak, matikan lalu nyalakan lagi, kemudian cari di bawah “Perangkat Terdekat”."
           }
         },
         "is" : {
@@ -14063,7 +14063,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri le impostazioni Bluetooth. Se vedi %@ nell’elenco, fai clic su “Connetti”. Altrimenti, spegni e riaccendi il dispositivo e cercalo in “Dispositivi nelle vicinanze”."
+            "value" : "Apri le impostazioni Bluetooth. Se vedi %@ nell’elenco, fai clic su “Connetti”. Altrimenti, spegni e riaccendi il dispositivo e cercalo in “Dispositivi vicini”."
           }
         },
         "ja" : {
@@ -14129,7 +14129,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open de Bluetooth-instellingen. Staat %@ in de lijst, klik dan op ‘Verbind’. Zo niet, zet het apparaat dan uit en weer aan en kijk onder ‘Apparaten in de buurt’."
+            "value" : "Open de Bluetooth-instellingen. Staat %@ in de lijst, klik dan op ‘Verbind’. Zo niet, zet het apparaat dan uit en weer aan en kijk onder ‘Apparaten dichtbij’."
           }
         },
         "no" : {
@@ -14147,7 +14147,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz ustawienia Bluetooth. Jeśli %@ jest na liście, kliknij „Połącz”. Jeśli nie, wyłącz i włącz urządzenie, a potem poszukaj w sekcji „Urządzenia w pobliżu”."
+            "value" : "Otwórz ustawienia Bluetooth. Jeśli %@ jest na liście, kliknij „Połącz”. Jeśli nie, wyłącz i włącz urządzenie, a potem poszukaj w sekcji „Najbliższe urządzenia”."
           }
         },
         "pt-BR" : {
@@ -14159,31 +14159,31 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra as definições de Bluetooth. Se %@ aparecer na lista, clique em “Ligar”. Se não aparecer, desligue-o, volte a ligá-lo e procure em “Dispositivos próximos”."
+            "value" : "Abra as definições de Bluetooth. Se %@ aparecer na lista, clique em “Ligar”. Se não aparecer, desligue-o, volte a ligá-lo e procure em “Dispositivos que se encontram por perto”."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschideți configurările Bluetooth. Dacă %@ apare în listă, faceți clic pe „Conectează”. Dacă nu, opriți dispozitivul, porniți-l din nou și căutați-l la „Dispozitive din apropiere”."
+            "value" : "Deschideți configurările Bluetooth. Dacă %@ apare în listă, faceți clic pe „Conectați”. Dacă nu, opriți dispozitivul, porniți-l din nou și căutați-l la „Dispozitive din apropiere”."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Откройте настройки Bluetooth. Если видите в списке %@, нажмите «Подключить». Если нет, выключите устройство, снова включите и поищите в разделе «Устройства поблизости»."
+            "value" : "Откройте настройки Bluetooth. Если видите в списке %@, нажмите «Подключить». Если нет, выключите устройство, снова включите и поищите в разделе «Устройства рядом»."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvorte nastavenia Bluetooth. Ak tam %@ je, kliknite na „Pripojiť“. Ak nie, zariadenie vypnite a zapnite a pozrite sa do časti „Zariadenia v okolí“."
+            "value" : "Otvorte nastavenia Bluetooth. Ak tam %@ je, kliknite na „Pripojiť“. Ak nie, zariadenie vypnite a zapnite a pozrite sa do časti „Zariadenia v blízkosti“."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odprite nastavitve za Bluetooth. Če je %@ na seznamu, kliknite »Poveži«. Če ni, napravo izklopite in vklopite ter poglejte pod »Naprave v bližini«."
+            "value" : "Odprite nastavitve za Bluetooth. Če je %@ na seznamu, kliknite »Vzpostavi povezavo«. Če ni, napravo izklopite in vklopite ter poglejte pod »Naprave v bližini«."
           }
         },
         "sr" : {
@@ -14213,7 +14213,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิดการตั้งค่า Bluetooth ถ้า%@อยู่ในรายการ ให้คลิก “เชื่อมต่อ” ถ้าไม่อยู่ ให้ปิดแล้วเปิดสวิตช์ใหม่ แล้วดูใต้ “อุปกรณ์ที่อยู่ใกล้เคียง”"
+            "value" : "เปิดการตั้งค่า Bluetooth ถ้า%@อยู่ในรายการ ให้คลิก “เชื่อมต่อ” ถ้าไม่อยู่ ให้ปิดแล้วเปิดสวิตช์ใหม่ แล้วดูใต้ “อุปกรณ์ใกล้เคียง”"
           }
         },
         "tr" : {
@@ -14243,19 +14243,19 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟藍牙設定。如果列表中有%@，請按一下「連接」。如果沒有，請將它關閉再開啟，然後在「附近的裝置」中尋找。"
+            "value" : "開啟藍牙設定。如果列表中有%@，請按一下「連線」。如果沒有，請將它關閉再開啟，然後在「附近裝置」中尋找。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开蓝牙设置。如果列表中有%@，请点按“连接”。如果没有，请将它关闭再打开，然后在“附近的设备”中查找。"
+            "value" : "打开蓝牙设置。如果列表中有%@，请点按“连接”。如果没有，请将它关闭再打开，然后在“附近设备”中查找。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打開藍牙設定。如果列表中有%@，請按一下「連線」。如果沒有，請將它關閉再打開，然後在「附近的裝置」中尋找。"
+            "value" : "打開藍牙設定。如果列表中有%@，請按一下「連線」。如果沒有，請將它關閉再打開，然後在「附近裝置」中尋找。"
           }
         }
       }

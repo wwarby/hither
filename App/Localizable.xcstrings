@@ -7666,7 +7666,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فتح عند تسجيل الدخول"
+            "value" : "فتح عند الدخول"
           }
         },
         "bg" : {
@@ -7708,7 +7708,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Άνοιγμα κατά τη σύνδεση"
+            "value" : "Άνοιγμα κατά την είσοδο"
           }
         },
         "en-AU" : {
@@ -7756,7 +7756,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa kirjauduttaessa"
+            "value" : "Avaa sisäänkirjauduttaessa"
           }
         },
         "fr" : {
@@ -7768,7 +7768,7 @@
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrir à l’ouverture de session"
+            "value" : "Ouvrir avec la session"
           }
         },
         "gu" : {
@@ -7780,7 +7780,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פתיחה עם ההתחברות"
+            "value" : "פתיחה בעת ההתחברות"
           }
         },
         "hi" : {
@@ -7792,7 +7792,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvori pri prijavi"
+            "value" : "Otvori kod prijave"
           }
         },
         "hu" : {
@@ -7804,7 +7804,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka saat Login"
+            "value" : "Buka saat Masuk"
           }
         },
         "is" : {
@@ -7876,7 +7876,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buka semasa Log Masuk"
+            "value" : "Buka apabila Log Masuk"
           }
         },
         "nl" : {
@@ -7906,7 +7906,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir ao Iniciar Sessão"
+            "value" : "Abrir no Início da Sessão"
           }
         },
         "pt-PT" : {
@@ -7918,7 +7918,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deschide la login"
+            "value" : "Deschideți la login"
           }
         },
         "ru" : {
@@ -7930,13 +7930,13 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvoriť pri prihlásení"
+            "value" : "Otvoriť po prihlásení"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odpri ob prijavi"
+            "value" : "Odpiranje ob prijavi"
           }
         },
         "sr" : {
@@ -7972,13 +7972,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oturum Açıldığında Başlat"
+            "value" : "Oturum Açıldığında Aç"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкривати під час входу"
+            "value" : "Відкривати під час входу в систему"
           }
         },
         "ur" : {
@@ -7996,7 +7996,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "登入時開啟"
+            "value" : "在登入時開啟"
           }
         },
         "zh-Hans" : {
@@ -8008,7 +8008,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "登入時打開"
+            "value" : "在登入時打開"
           }
         }
       }
@@ -20321,7 +20321,7 @@
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enkrat seznanite v Sistemskih nastavitvah › Bluetooth"
+            "value" : "Enkrat seznanite v Nastavitvah sistema › Bluetooth"
           }
         },
         "sr" : {

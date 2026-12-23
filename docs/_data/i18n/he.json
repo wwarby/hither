@@ -39,7 +39,7 @@
   "step_drag_title": "גררו ליישומים",
   "step_drag_body": "הורידו את {dmg} ב<strong>שני</strong> מחשבי ה-Mac, פתחו אותו וגררו את Hither לתיקיית היישומים. אחר כך פתחו את Hither משם: מקלדת תופיע בשורת התפריטים, ומעכשיו הוא ייפתח עם ההתחברות.",
   "step_allow_title": "אשרו גישה",
-  "step_allow_body": "לחצו על ״לאפשר״ עבור <strong>Bluetooth</strong> ו<strong>רשת מקומית</strong>. אם מעולם לא צימדתם את המקלדת ל-Mac הזה, צמדו אותה פעם אחת ב<strong>הגדרות המערכת ‹ Bluetooth</strong>.",
+  "step_allow_body": "לחצו על ״אישור״ עבור <strong>Bluetooth</strong> ו<strong>רשת מקומית</strong>. אם מעולם לא צימדתם את המקלדת ל-Mac הזה, צמדו אותה פעם אחת ב<strong>הגדרות המערכת ‹ Bluetooth</strong>.",
   "step_bring_title": "הביאו אותם לכאן",
   "step_bring_body": "ב-Mac שלפניכם, בחרו <strong>{menu_bring_both}</strong>, או רק את המקלדת או העכבר. כשה-Mac השני ישן או כבוי, זה כל מה שצריך.",
   "step_link_title": "קשרו ביניהם, אם תרצו",
