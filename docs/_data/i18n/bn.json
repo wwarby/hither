@@ -39,7 +39,7 @@
   "step_drag_title": "অ্যাপ্লিকেশনে টেনে আনুন",
   "step_drag_body": "<strong>দুটি</strong> Mac-এই {dmg} ডাউনলোড করুন, সেটি খুলে Hither-কে অ্যাপ্লিকেশন ফোল্ডারে টেনে আনুন। তারপর সেখান থেকে Hither খুলুন: মেনু বারে একটি কিবোর্ড দেখা যাবে, আর এরপর থেকে লগইন করলেই এটি চালু হবে।",
   "step_allow_title": "অ্যাক্সেসের অনুমতি দিন",
-  "step_allow_body": "<strong>Bluetooth</strong> আর <strong>লোকাল নেটওয়ার্ক</strong>-এর জন্য “অনুমতি দিন”-এ ক্লিক করুন। আপনার কিবোর্ড এই Mac-এর সঙ্গে কখনও পেয়ার না করে থাকলে, <strong>সিস্টেম সেটিংস › Bluetooth</strong>-এ একবার পেয়ার করে নিন।",
+  "step_allow_body": "<strong>Bluetooth</strong> আর <strong>লোকাল নেটওয়ার্ক (Local Network)</strong>-এর জন্য “অনুমতি দিন (Allow)”-এ ক্লিক করুন। আপনার কিবোর্ড এই Mac-এর সঙ্গে কখনও পেয়ার না করে থাকলে, <strong>সিস্টেম সেটিংস (System Settings) › Bluetooth</strong>-এ একবার পেয়ার করে নিন।",
   "step_bring_title": "এখানে নিয়ে আসুন",
   "step_bring_body": "আপনি যে Mac-এ আছেন সেখানে <strong>{menu_bring_both}</strong> বেছে নিন, অথবা শুধু কিবোর্ড বা শুধু মাউস। অন্য Mac স্লিপে বা বন্ধ থাকলে এটুকুই যথেষ্ট।",
   "step_link_title": "চাইলে লিংক করে নিন",

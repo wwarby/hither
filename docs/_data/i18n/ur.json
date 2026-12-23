@@ -39,7 +39,7 @@
   "step_drag_title": "ایپلیکیشنز میں ڈالیں",
   "step_drag_body": "<strong>دونوں</strong> Mac پر {dmg} ڈاؤن لوڈ کریں، اسے کھولیں اور Hither کو ایپلیکیشنز فولڈر میں گھسیٹ لائیں۔ پھر Hither کو وہیں سے کھولیں: مینو بار میں ایک کی بورڈ نظر آئے گا، اور آئندہ یہ لاگ اِن پر خود کھلے گا۔",
   "step_allow_title": "رسائی کی اجازت دیں",
-  "step_allow_body": "<strong>Bluetooth</strong> اور <strong>لوکل نیٹ ورک</strong> کے لیے ”اجازت دیں“ پر کلک کریں۔ اگر آپ نے اپنا کی بورڈ اس Mac سے کبھی پیئر نہیں کیا تو ایک بار <strong>سسٹم سیٹنگز ‹ Bluetooth</strong> میں پیئر کر لیں۔",
+  "step_allow_body": "<strong>Bluetooth</strong> اور <strong>لوکل نیٹ ورک (Local Network)</strong> کے لیے ”اجازت دیں (Allow)“ پر کلک کریں۔ اگر آپ نے اپنا کی بورڈ اس Mac سے کبھی پیئر نہیں کیا تو ایک بار <strong>سسٹم سیٹنگز (System Settings) ‹ Bluetooth</strong> میں پیئر کر لیں۔",
   "step_bring_title": "انہیں یہاں لائیں",
   "step_bring_body": "جس Mac پر بھی آپ ہوں، <strong>{menu_bring_both}</strong> چنیں، یا صرف کی بورڈ یا ماؤس۔ جب دوسرا Mac سلیپ میں یا بند ہو تو بس اتنا ہی کرنا ہے۔",
   "step_link_title": "چاہیں تو لنک کر لیں",

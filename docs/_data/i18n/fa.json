@@ -39,7 +39,7 @@
   "step_drag_title": "به پوشهٔ برنامه‌ها بکشید",
   "step_drag_body": "{dmg} را در <strong>هر دو</strong> Mac دانلود کنید، بازش کنید و Hither را به پوشهٔ برنامه‌ها بکشید. بعد Hither را از همان پوشه باز کنید: یک صفحه‌کلید در نوار منو ظاهر می‌شود و از آن پس با ورود به سیستم خودش باز می‌شود.",
   "step_allow_title": "اجازهٔ دسترسی بدهید",
-  "step_allow_body": "برای <strong>Bluetooth</strong> و <strong>شبکهٔ محلی</strong> روی «اجازه دادن» کلیک کنید. اگر تا حالا صفحه‌کلیدتان را با این Mac جفت نکرده‌اید، یک بار در <strong>تنظیمات سیستم ‹ Bluetooth</strong> جفتش کنید.",
+  "step_allow_body": "برای <strong>Bluetooth</strong> و <strong>شبکهٔ محلی (Local Network)</strong> روی «اجازه دادن (Allow)» کلیک کنید. اگر تا حالا صفحه‌کلیدتان را با این Mac جفت نکرده‌اید، یک بار در <strong>تنظیمات سیستم (System Settings) ‹ Bluetooth</strong> جفتش کنید.",
   "step_bring_title": "به اینجا بیاوریدشان",
   "step_bring_body": "در هر Mac‌ی که پایش هستید، <strong>{menu_bring_both}</strong> یا فقط صفحه‌کلید یا ماوس را انتخاب کنید. وقتی Mac دیگر خواب یا خاموش است، کار همین است و بس.",
   "step_link_title": "اگر خواستید، پیوندشان دهید",

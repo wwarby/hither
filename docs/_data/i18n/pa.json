@@ -39,7 +39,7 @@
   "step_drag_title": "ਐਪਲੀਕੇਸ਼ਨਾਂ ਵਿੱਚ ਡਰੈਗ ਕਰੋ",
   "step_drag_body": "<strong>ਦੋਵਾਂ</strong> Mac ’ਤੇ {dmg} ਡਾਊਨਲੋਡ ਕਰੋ, ਉਸ ਨੂੰ ਖੋਲ੍ਹੋ ਅਤੇ Hither ਨੂੰ ਐਪਲੀਕੇਸ਼ਨਾਂ ਫੋਲਡਰ ਵਿੱਚ ਡਰੈਗ ਕਰੋ। ਫਿਰ ਉੱਥੋਂ ਹੀ Hither ਖੋਲ੍ਹੋ: ਮੀਨੂ ਬਾਰ ਵਿੱਚ ਇੱਕ ਕੀਬੋਰਡ ਦਿਸਣ ਲੱਗੇਗਾ, ਅਤੇ ਇਸ ਤੋਂ ਬਾਅਦ Hither ਹਰ ਵਾਰ ਲੌਗਇਨ ਕਰਨ ’ਤੇ ਆਪਣੇ-ਆਪ ਖੁੱਲ੍ਹੇਗਾ।",
   "step_allow_title": "ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
-  "step_allow_body": "<strong>Bluetooth</strong> ਅਤੇ <strong>ਸਥਾਨਕ ਨੈੱਟਵਰਕ</strong> ਲਈ “ਇਜਾਜ਼ਤ ਦਿਓ” ’ਤੇ ਕਲਿੱਕ ਕਰੋ। ਜੇ ਤੁਸੀਂ ਆਪਣਾ ਕੀਬੋਰਡ ਇਸ Mac ਨਾਲ ਕਦੇ ਪੇਅਰ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ ਉਸ ਨੂੰ ਇੱਕ ਵਾਰ <strong>ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ › Bluetooth</strong> ਵਿੱਚ ਪੇਅਰ ਕਰੋ।",
+  "step_allow_body": "<strong>Bluetooth</strong> ਅਤੇ <strong>ਸਥਾਨਕ ਨੈੱਟਵਰਕ (Local Network)</strong> ਲਈ “ਇਜਾਜ਼ਤ ਦਿਓ (Allow)” ’ਤੇ ਕਲਿੱਕ ਕਰੋ। ਜੇ ਤੁਸੀਂ ਆਪਣਾ ਕੀਬੋਰਡ ਇਸ Mac ਨਾਲ ਕਦੇ ਪੇਅਰ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ ਉਸ ਨੂੰ ਇੱਕ ਵਾਰ <strong>ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ (System Settings) › Bluetooth</strong> ਵਿੱਚ ਪੇਅਰ ਕਰੋ।",
   "step_bring_title": "ਉਨ੍ਹਾਂ ਨੂੰ ਇੱਥੇ ਲਿਆਓ",
   "step_bring_body": "ਜਿਸ ਵੀ Mac ’ਤੇ ਤੁਸੀਂ ਹੋਵੋ, ਉੱਥੇ <strong>{menu_bring_both}</strong> ਚੁਣੋ, ਜਾਂ ਸਿਰਫ਼ ਕੀਬੋਰਡ ਜਾਂ ਸਿਰਫ਼ ਮਾਊਸ। ਜੇ ਦੂਜਾ Mac ਸਲੀਪ ਵਿੱਚ ਜਾਂ ਬੰਦ ਹੈ, ਤਾਂ ਬੱਸ ਇੰਨਾ ਹੀ ਕਰਨਾ ਹੈ।",
   "step_link_title": "ਚਾਹੋ ਤਾਂ Mac ਲਿੰਕ ਕਰੋ",

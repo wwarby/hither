@@ -39,7 +39,7 @@
   "step_drag_title": "Nuvilkite į aplanką „Programos“",
   "step_drag_body": "Atsisiųskite {dmg} <strong>abiejuose</strong> Mac kompiuteriuose, atidarykite ir nuvilkite Hither į aplanką „Programos“. Tada iš ten atidarykite Hither: meniu juostoje atsiras klaviatūra, o nuo šiol programa atsidarys jums prisijungiant.",
   "step_allow_title": "Suteikite prieigą",
-  "step_allow_body": "Spustelėkite „Leisti“, kai prašoma prieigos prie <strong>Bluetooth</strong> ir <strong>vietinio tinklo</strong>. Jei klaviatūros su šiuo Mac niekada neporavote, vieną kartą suporuokite: <strong>Sistemos nustatymai › Bluetooth</strong>.",
+  "step_allow_body": "Spustelėkite „Leisti (Allow)“, kai prašoma prieigos prie <strong>Bluetooth</strong> ir <strong>vietinio tinklo (Local Network)</strong>. Jei klaviatūros su šiuo Mac niekada neporavote, vieną kartą suporuokite: <strong>Sistemos nustatymai (System Settings) › Bluetooth</strong>.",
   "step_bring_title": "Perkelkite įrenginius",
   "step_bring_body": "Tame Mac, prie kurio sėdite, pasirinkite <strong>{menu_bring_both}</strong> arba tik klaviatūrą ar pelę. Jei kitas Mac miega arba išjungtas, daugiau nieko nereikia.",
   "step_link_title": "Jei norite, susiekite kompiuterius",

@@ -39,7 +39,7 @@
   "step_drag_title": "Плъзнете в „Приложения“",
   "step_drag_body": "Изтеглете {dmg} и на <strong>двата</strong> компютъра, отворете го и плъзнете Hither в „Приложения“. После отворете Hither оттам: в лентата с менюта се появява клавиатура и оттук нататък приложението се отваря при вход.",
   "step_allow_title": "Разрешете достъп",
-  "step_allow_body": "Щракнете върху „Разреши“ за <strong>Bluetooth</strong> и <strong>локалната мрежа</strong>. Ако никога не сте сдвоявали клавиатурата с този Mac, сдвоете я веднъж от <strong>„Системни настройки“ › Bluetooth</strong>.",
+  "step_allow_body": "Щракнете върху „Разреши (Allow)“ за <strong>Bluetooth</strong> и <strong>локалната мрежа (Local Network)</strong>. Ако никога не сте сдвоявали клавиатурата с този Mac, сдвоете я веднъж от <strong>„Системни настройки (System Settings)“ › Bluetooth</strong>.",
   "step_bring_title": "Преместете ги тук",
   "step_bring_body": "На който и Mac да сте, изберете <strong>{menu_bring_both}</strong> или само клавиатурата или мишката. Когато другият Mac спи или е изключен, това е всичко.",
   "step_link_title": "Обвържете ги, ако искате",

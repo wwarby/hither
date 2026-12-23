@@ -39,7 +39,7 @@
   "step_drag_title": "Lohista rakenduste kausta",
   "step_drag_body": "Laadi {dmg} alla <strong>mõlemas</strong> Macis, ava see ja lohista Hither kausta Rakendused. Seejärel ava Hither sealt: menüüribale ilmub klaviatuur ja edaspidi avaneb Hither sisselogimisel.",
   "step_allow_title": "Anna luba",
-  "step_allow_body": "Klõpsa „Luba“ nii <strong>Bluetoothi</strong> kui ka <strong>kohaliku võrgu</strong> puhul. Kui sa pole klaviatuuri selle Maciga kunagi paaritanud, tee seda üks kord: <strong>Süsteemisätted › Bluetooth</strong>.",
+  "step_allow_body": "Klõpsa „Luba (Allow)“ nii <strong>Bluetoothi</strong> kui ka <strong>kohaliku võrgu (Local Network)</strong> puhul. Kui sa pole klaviatuuri selle Maciga kunagi paaritanud, tee seda üks kord: <strong>Süsteemisätted (System Settings) › Bluetooth</strong>.",
   "step_bring_title": "Too need siia",
   "step_bring_body": "Vali Macis, mille taga oled, <strong>{menu_bring_both}</strong> või ainult klaviatuur või hiir. Kui teine Mac magab või on välja lülitatud, ongi kõik.",
   "step_link_title": "Soovi korral seo Macid",

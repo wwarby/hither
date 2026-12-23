@@ -20039,13 +20039,13 @@
         "af" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bind dit een keer saam in Stelselinstellings › Bluetooth"
+            "value" : "Bind dit een keer saam in Stelselinstellings (System Settings) › Bluetooth"
           }
         },
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "በስርዓት ቅንብሮች › Bluetooth ውስጥ አንድ ጊዜ ያጣምሩ"
+            "value" : "በስርዓት ቅንብሮች (System Settings) › Bluetooth ውስጥ አንድ ጊዜ ያጣምሩ"
           }
         },
         "ar" : {
@@ -20057,13 +20057,13 @@
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сдвоете веднъж от „Системни настройки“ › Bluetooth"
+            "value" : "Сдвоете веднъж от „Системни настройки (System Settings)“ › Bluetooth"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "সিস্টেম সেটিংস › Bluetooth-এ একবার পেয়ার করে নিন"
+            "value" : "সিস্টেম সেটিংস (System Settings) › Bluetooth-এ একবার পেয়ার করে নিন"
           }
         },
         "ca" : {
@@ -20129,13 +20129,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paarita see üks kord: Süsteemisätted › Bluetooth"
+            "value" : "Paarita see üks kord: Süsteemisätted (System Settings) › Bluetooth"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "یک بار آن را در تنظیمات سیستم ‹ Bluetooth جفت کنید"
+            "value" : "یک بار آن را در تنظیمات سیستم (System Settings) ‹ Bluetooth جفت کنید"
           }
         },
         "fi" : {
@@ -20159,7 +20159,7 @@
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "સિસ્ટમ સેટિંગ › Bluetooth માં એક વાર પેર કરો"
+            "value" : "સિસ્ટમ સેટિંગ (System Settings) › Bluetooth માં એક વાર પેર કરો"
           }
         },
         "he" : {
@@ -20195,7 +20195,7 @@
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paraðu það einu sinni í Kerfisstillingar › Bluetooth"
+            "value" : "Paraðu það einu sinni í Kerfisstillingar (System Settings) › Bluetooth"
           }
         },
         "it" : {
@@ -20213,13 +20213,13 @@
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Жүйе параметрлері › Bluetooth бөлімінде бір рет жұптаңыз"
+            "value" : "Жүйе параметрлері (System Settings) › Bluetooth бөлімінде бір рет жұптаңыз"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಸಿಸ್ಟಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳು › Bluetooth ನಲ್ಲಿ ಒಮ್ಮೆ ಪೇರ್ ಮಾಡಿ"
+            "value" : "ಸಿಸ್ಟಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳು (System Settings) › Bluetooth ನಲ್ಲಿ ಒಮ್ಮೆ ಪೇರ್ ಮಾಡಿ"
           }
         },
         "ko" : {
@@ -20231,31 +20231,31 @@
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vieną kartą suporuokite: Sistemos nustatymai › Bluetooth"
+            "value" : "Vieną kartą suporuokite: Sistemos nustatymai (System Settings) › Bluetooth"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vienreiz savienojiet to pārī: Sistēmas iestatījumi › Bluetooth"
+            "value" : "Vienreiz savienojiet to pārī: Sistēmas iestatījumi (System Settings) › Bluetooth"
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Спарете еднаш во „Системски поставки“ › Bluetooth"
+            "value" : "Спарете еднаш во „Системски поставки (System Settings)“ › Bluetooth"
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "സിസ്റ്റം ക്രമീകരണം › Bluetooth എന്നതിൽ ഒരിക്കൽ പെയർ ചെയ്യുക"
+            "value" : "സിസ്റ്റം ക്രമീകരണം (System Settings) › Bluetooth എന്നതിൽ ഒരിക്കൽ പെയർ ചെയ്യുക"
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सिस्टिम सेटिंग्ज › Bluetooth मध्ये एकदा पेअर करा"
+            "value" : "सिस्टिम सेटिंग्ज (System Settings) › Bluetooth मध्ये एकदा पेअर करा"
           }
         },
         "ms" : {
@@ -20279,7 +20279,7 @@
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਇਸ ਨੂੰ ਇੱਕ ਵਾਰ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ › Bluetooth ਵਿੱਚ ਪੇਅਰ ਕਰੋ"
+            "value" : "ਇਸ ਨੂੰ ਇੱਕ ਵਾਰ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ (System Settings) › Bluetooth ਵਿੱਚ ਪੇਅਰ ਕਰੋ"
           }
         },
         "pl" : {
@@ -20327,7 +20327,7 @@
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Упарите једном у Системским подешавањима › Bluetooth"
+            "value" : "Упарите једном у Системским подешавањима (System Settings) › Bluetooth"
           }
         },
         "sv" : {
@@ -20339,13 +20339,13 @@
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "சிஸ்டம் அமைப்புகள் › Bluetooth என்பதில் ஒருமுறை ஜோடி சேர்க்கவும்"
+            "value" : "சிஸ்டம் அமைப்புகள் (System Settings) › Bluetooth என்பதில் ஒருமுறை ஜோடி சேர்க்கவும்"
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "సిస్టమ్ సెట్టింగ్‌లు › Bluetoothలో ఒకసారి పెయిర్ చేయండి"
+            "value" : "సిస్టమ్ సెట్టింగ్‌లు (System Settings) › Bluetoothలో ఒకసారి పెయిర్ చేయండి"
           }
         },
         "th" : {
@@ -20369,7 +20369,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "سسٹم سیٹنگز ‹ Bluetooth میں ایک بار پیئر کریں"
+            "value" : "سسٹم سیٹنگز (System Settings) ‹ Bluetooth میں ایک بار پیئر کریں"
           }
         },
         "vi" : {
