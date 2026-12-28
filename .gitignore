@@ -1,4 +1,5 @@
 scratch/
+.worktrees/
 build/
 *.xcodeproj/xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
