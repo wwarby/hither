@@ -64,9 +64,16 @@ MAIN="$(cd "$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir)/
 CLAUDE_TMP="$HOME/claude-tmp"
 recent() { [[ -n "$(find "$1" -mmin -60 -print 2>/dev/null | head -n 1)" ]]; }
 WORKTREES=(); REVIEW=(); SKIPPED=()
+# Run from a worktree, the list above is that worktree's own output: the one-hour rule applies to it too.
+if [[ "$ROOT" != "$MAIN" ]]; then
+  kept=()
+  for p in ${DELETE[@]+"${DELETE[@]}"}; do if recent "$p"; then SKIPPED+=("$p"); else kept+=("$p"); fi; done
+  DELETE=(${kept[@]+"${kept[@]}"})
+fi
 for w in "$MAIN"/.worktrees/*/; do
-  [[ -e "${w}.git" ]] || continue
-  w="${w%/}"; WORKTREES+=("$w")
+  w="${w%/}"
+  [[ -e "$w/.git" && ! -L "$w" && ! -L "$MAIN/.worktrees" ]] || continue
+  WORKTREES+=("$w")
   [[ "$w" == "$ROOT" ]] && continue
   for p in "$w"/scratch/* "$w/Core/.build" "$w/Core/.swiftpm" "$w/.build"; do
     [[ -e "$p" && ! -L "$p" ]] || continue
