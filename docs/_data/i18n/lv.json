@@ -51,7 +51,7 @@
   "uninstall_title": "Noņemšana",
   "uninstall_body": "Hither izvēlnē izvēlieties <strong>{menu_quit}</strong>; tastatūra un pele paliks turpat, kur ir. Tad pārvelciet Hither no mapes Lietotnes uz atkritni. Ja vēlaties, izdzēsiet arī {path_support}, {path_preferences} un {path_logs}.",
   "privacy_title": "Privātums",
-  "privacy_body": "Šī vietne anonīmi skaita apmeklējumus, lai redzētu, kuras lapas noder un kā cilvēki atrod Hither: lapu, vietni, no kuras atnācāt, aptuveno atrašanās vietu (valsti un pilsētu), pārlūku un ekrāna izmēru, kā arī klikšķus uz lejupielādes un ārējām saitēm. Tā neizmanto sīkdatnes un neko neglabā jūsu ierīcē (ja vien neizvēlaties valodu vai neatsakāties no uzskaites – to šis pārlūks atcerēsies), nekad nereģistrē jūsu IP adresi vai ierakstīto tekstu un neko nevienam nenodod. Global Privacy Control tiek ievērots. {opt_out}Neskaitīt manus apmeklējumus{/opt_out} vai {opt_in}atkal tos skaitīt{/opt_in}.",
+  "privacy_body": "Šī vietne anonīmi skaita apmeklējumus, lai redzētu, kuras lapas noder un kā cilvēki atrod Hither: lapu, vietni, no kuras atnācāt, aptuveno atrašanās vietu (valsti un reģionu), pārlūku un ekrāna izmēru, kā arī klikšķus uz lejupielādes un ārējām saitēm. Tā neizmanto sīkdatnes un neko neglabā jūsu ierīcē (ja vien neizvēlaties valodu vai neatsakāties no uzskaites – to šis pārlūks atcerēsies), nekad nereģistrē jūsu IP adresi vai ierakstīto tekstu un neko nevienam nenodod. Global Privacy Control tiek ievērots. {opt_out}Neskaitīt manus apmeklējumus{/opt_out} vai {opt_in}atkal tos skaitīt{/opt_in}.",
   "privacy_app": "Pati lietotne Hither neko nevāc.",
   "footer_made_by": "Autors: {author}. Nav saistīta ar Apple.",
   "footer_label": "Kājene",

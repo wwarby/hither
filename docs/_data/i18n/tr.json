@@ -51,7 +51,7 @@
   "uninstall_title": "Kaldırma",
   "uninstall_body": "Menüsünden <strong>{menu_quit}</strong> komutunu seçin; klavyeniz ve fareniz oldukları yerde kalır. Sonra Hither’ı Uygulamalar’dan Çöp Sepeti’ne sürükleyin. İsterseniz şunları da silin: {path_support}, {path_preferences} ve {path_logs}.",
   "privacy_title": "Gizlilik",
-  "privacy_body": "Bu site, hangi sayfaların işe yaradığını ve insanların Hither’ı nasıl bulduğunu görmek için ziyaretleri anonim olarak sayar: sayfa, yönlendiren site, yaklaşık konum (ülke ve şehir), tarayıcı ve ekran boyutu ile indirme ve dış bağlantı tıklamaları. Çerez kullanmaz ve aygıtınızda hiçbir şey saklamaz (bir dil seçmediğiniz veya sayımdan çıkmadığınız sürece; bu tarayıcı bunları hatırlar), IP adresinizi veya yazdıklarınızı asla kaydetmez ve hiçbir şeyi kimseyle paylaşmaz. Global Privacy Control tercihine uyulur. {opt_out}Ziyaretlerimi sayma{/opt_out} veya {opt_in}yeniden say{/opt_in}.",
+  "privacy_body": "Bu site, hangi sayfaların işe yaradığını ve insanların Hither’ı nasıl bulduğunu görmek için ziyaretleri anonim olarak sayar: sayfa, yönlendiren site, yaklaşık konum (ülke ve bölge), tarayıcı ve ekran boyutu ile indirme ve dış bağlantı tıklamaları. Çerez kullanmaz ve aygıtınızda hiçbir şey saklamaz (bir dil seçmediğiniz veya sayımdan çıkmadığınız sürece; bu tarayıcı bunları hatırlar), IP adresinizi veya yazdıklarınızı asla kaydetmez ve hiçbir şeyi kimseyle paylaşmaz. Global Privacy Control tercihine uyulur. {opt_out}Ziyaretlerimi sayma{/opt_out} veya {opt_in}yeniden say{/opt_in}.",
   "privacy_app": "Hither uygulamasının kendisi hiçbir veri toplamaz.",
   "footer_made_by": "Geliştiren: {author}. Apple ile bağlantısı yoktur.",
   "footer_label": "Alt bilgi",

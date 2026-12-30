@@ -51,7 +51,7 @@
   "uninstall_title": "Uninstall",
   "uninstall_body": "Choose <strong>{menu_quit}</strong> from its menu; your keyboard and mouse stay where they are. Then drag Hither from Applications to the Bin. Optionally delete {path_support}, {path_preferences} and {path_logs}.",
   "privacy_title": "Privacy",
-  "privacy_body": "This site counts visits anonymously, to see which pages help and how people find Hither: the page, the referring site, rough location (country and city), browser and screen size, and clicks on the download and outside links. It sets no cookies and stores nothing on your device (unless you pick a language or opt out, which this browser then remembers), never records your IP address or anything you type, and shares nothing with anyone. Global Privacy Control is honoured. {opt_out}Don't count my visits{/opt_out} or {opt_in}count them again{/opt_in}.",
+  "privacy_body": "This site counts visits anonymously, to see which pages help and how people find Hither: the page, the referring site, rough location (country and region), browser and screen size, and clicks on the download and outside links. It sets no cookies and stores nothing on your device (unless you pick a language or opt out, which this browser then remembers), never records your IP address or anything you type, and shares nothing with anyone. Global Privacy Control is honoured. {opt_out}Don't count my visits{/opt_out} or {opt_in}count them again{/opt_in}.",
   "privacy_app": "The Hither app itself collects nothing.",
   "footer_made_by": "Made by {author}. Not affiliated with Apple.",
   "footer_label": "Footer",

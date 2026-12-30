@@ -51,7 +51,7 @@
   "uninstall_title": "Avinstaller",
   "uninstall_body": "Velg <strong>{menu_quit}</strong> i menyen. Tastaturet og musen blir der de er. Dra så Hither fra Apper til papirkurven. Hvis du vil, kan du også slette {path_support}, {path_preferences} og {path_logs}.",
   "privacy_title": "Personvern",
-  "privacy_body": "Dette nettstedet teller besøk anonymt for å se hvilke sider som hjelper, og hvordan folk finner Hither: siden, nettstedet du kom fra, omtrentlig sted (land og by), nettleser og skjermstørrelse, og klikk på nedlastingen og eksterne lenker. Det bruker ingen informasjonskapsler og lagrer ingenting på enheten din (med mindre du velger et språk eller reserverer deg mot telling, som denne nettleseren da husker), registrerer aldri IP-adressen din eller noe du skriver, og deler ingenting med noen. Global Privacy Control respekteres. {opt_out}Ikke tell besøkene mine{/opt_out} eller {opt_in}tell dem igjen{/opt_in}.",
+  "privacy_body": "Dette nettstedet teller besøk anonymt for å se hvilke sider som hjelper, og hvordan folk finner Hither: siden, nettstedet du kom fra, omtrentlig sted (land og region), nettleser og skjermstørrelse, og klikk på nedlastingen og eksterne lenker. Det bruker ingen informasjonskapsler og lagrer ingenting på enheten din (med mindre du velger et språk eller reserverer deg mot telling, som denne nettleseren da husker), registrerer aldri IP-adressen din eller noe du skriver, og deler ingenting med noen. Global Privacy Control respekteres. {opt_out}Ikke tell besøkene mine{/opt_out} eller {opt_in}tell dem igjen{/opt_in}.",
   "privacy_app": "Selve Hither-appen samler ikke inn noe.",
   "footer_made_by": "Laget av {author}. Ikke tilknyttet Apple.",
   "footer_label": "Bunntekst",

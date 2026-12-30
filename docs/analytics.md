@@ -11,4 +11,4 @@ The Hither app sends nothing.
 | `download_click` | Any "Download" or `Hither.dmg` link is clicked | placement: `nav`, `hero`, `install` |
 | `outbound_click` | Any link to another site is clicked (including the downloads, which go to GitHub) | host |
 
-Country, region, city, browser, OS and device class are added by the Worker from the request; the site does not send them. There are no App Store or Play links, so no `store_click`.
+Country, region, browser, OS and device class are added by the Worker from the request; the site does not send them. There are no App Store or Play links, so no `store_click`.

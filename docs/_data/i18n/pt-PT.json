@@ -51,7 +51,7 @@
   "uninstall_title": "Desinstalar",
   "uninstall_body": "Selecione <strong>{menu_quit}</strong> no menu da app; o teclado e o rato ficam onde estão. Depois, arraste o Hither de Aplicações para o Lixo. Se quiser, apague também {path_support}, {path_preferences} e {path_logs}.",
   "privacy_title": "Privacidade",
-  "privacy_body": "Este site conta as visitas de forma anónima, para perceber que páginas ajudam e como as pessoas encontram o Hither: a página, o site de origem, a localização aproximada (país e cidade), o navegador e o tamanho do ecrã, e os cliques na descarga e em ligações externas. Não usa cookies e não guarda nada no seu dispositivo (a menos que escolha um idioma ou desative a contagem, o que este navegador passa a recordar), nunca regista o seu endereço IP nem o que escreve e não partilha nada com ninguém. O Global Privacy Control é respeitado. {opt_out}Não contar as minhas visitas{/opt_out} ou {opt_in}voltar a contá-las{/opt_in}.",
+  "privacy_body": "Este site conta as visitas de forma anónima, para perceber que páginas ajudam e como as pessoas encontram o Hither: a página, o site de origem, a localização aproximada (país e região), o navegador e o tamanho do ecrã, e os cliques na descarga e em ligações externas. Não usa cookies e não guarda nada no seu dispositivo (a menos que escolha um idioma ou desative a contagem, o que este navegador passa a recordar), nunca regista o seu endereço IP nem o que escreve e não partilha nada com ninguém. O Global Privacy Control é respeitado. {opt_out}Não contar as minhas visitas{/opt_out} ou {opt_in}voltar a contá-las{/opt_in}.",
   "privacy_app": "A app Hither em si não recolhe nada.",
   "footer_made_by": "Feito por {author}. Sem ligação à Apple.",
   "footer_label": "Rodapé",
