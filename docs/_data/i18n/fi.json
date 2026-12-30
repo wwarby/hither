@@ -51,7 +51,7 @@
   "uninstall_title": "Asennuksen poisto",
   "uninstall_body": "Valitse valikosta <strong>{menu_quit}</strong>; näppäimistö ja hiiri jäävät sinne, missä ne ovat. Vedä sitten Hither Apit-kansiosta roskakoriin. Halutessasi voit poistaa myös kohteet {path_support}, {path_preferences} ja {path_logs}.",
   "privacy_title": "Tietosuoja",
-  "privacy_body": "Tämä sivusto laskee käynnit nimettömästi, jotta näen, mistä sivuista on apua ja miten Hither löydetään: sivun, viittaavan sivuston, summittaisen sijainnin (maa ja kaupunki), selaimen ja näytön koon sekä lataus- ja ulkoisten linkkien klikkaukset. Se ei käytä evästeitä eikä tallenna laitteellesi mitään (paitsi jos valitset kielen tai kiellät laskennan, jolloin tämä selain muistaa sen), ei koskaan tallenna IP-osoitettasi tai kirjoittamaasi eikä jaa mitään kenellekään. Global Privacy Control otetaan huomioon. {opt_out}Älä laske käyntejäni{/opt_out} tai {opt_in}laske ne taas{/opt_in}.",
+  "privacy_body": "Tämä sivusto laskee käynnit nimettömästi, jotta näen, mistä sivuista on apua ja miten Hither löydetään: sivun, viittaavan sivuston, summittaisen sijainnin (maa ja alue), selaimen ja näytön koon sekä lataus- ja ulkoisten linkkien klikkaukset. Se ei käytä evästeitä eikä tallenna laitteellesi mitään (paitsi jos valitset kielen tai kiellät laskennan, jolloin tämä selain muistaa sen), ei koskaan tallenna IP-osoitettasi tai kirjoittamaasi eikä jaa mitään kenellekään. Global Privacy Control otetaan huomioon. {opt_out}Älä laske käyntejäni{/opt_out} tai {opt_in}laske ne taas{/opt_in}.",
   "privacy_app": "Itse Hither-appi ei kerää mitään.",
   "footer_made_by": "Tekijä: {author}. Ei yhteyttä Appleen.",
   "footer_label": "Alatunniste",

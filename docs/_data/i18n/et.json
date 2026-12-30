@@ -51,7 +51,7 @@
   "uninstall_title": "Eemaldamine",
   "uninstall_body": "Vali menüüst <strong>{menu_quit}</strong>; klaviatuur ja hiir jäävad sinna, kus nad on. Seejärel lohista Hither rakenduste kaustast prügikasti. Soovi korral kustuta ka {path_support}, {path_preferences} ja {path_logs}.",
   "privacy_title": "Privaatsus",
-  "privacy_body": "See sait loendab külastusi anonüümselt, et näha, millistest lehtedest on abi ja kuidas Hitherini jõutakse: leht, viitav sait, ligikaudne asukoht (riik ja linn), brauser ja ekraani suurus ning klõpsud allalaadimis- ja välislinkidel. See ei kasuta küpsiseid ega salvesta su seadmesse midagi (välja arvatud juhul, kui valid keele või loobud loendamisest: siis jätab see brauser selle meelde), ei salvesta kunagi su IP-aadressi ega midagi, mida kirjutad, ega jaga midagi kellegagi. Global Privacy Controli signaali austatakse. {opt_out}Ära loenda minu külastusi{/opt_out} või {opt_in}loenda neid jälle{/opt_in}.",
+  "privacy_body": "See sait loendab külastusi anonüümselt, et näha, millistest lehtedest on abi ja kuidas Hitherini jõutakse: leht, viitav sait, ligikaudne asukoht (riik ja piirkond), brauser ja ekraani suurus ning klõpsud allalaadimis- ja välislinkidel. See ei kasuta küpsiseid ega salvesta su seadmesse midagi (välja arvatud juhul, kui valid keele või loobud loendamisest: siis jätab see brauser selle meelde), ei salvesta kunagi su IP-aadressi ega midagi, mida kirjutad, ega jaga midagi kellegagi. Global Privacy Controli signaali austatakse. {opt_out}Ära loenda minu külastusi{/opt_out} või {opt_in}loenda neid jälle{/opt_in}.",
   "privacy_app": "Hitheri rakendus ise ei kogu midagi.",
   "footer_made_by": "Autor: {author}. Pole Apple’iga seotud.",
   "footer_label": "Jalus",

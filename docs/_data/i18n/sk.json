@@ -51,7 +51,7 @@
   "uninstall_title": "Odinštalovanie",
   "uninstall_body": "V menu aplikácie vyberte <strong>{menu_quit}</strong>; klávesnica a myš zostanú tam, kde sú. Potom potiahnite Hither z priečinka Aplikácie do Koša. Prípadne môžete vymazať aj {path_support}, {path_preferences} a {path_logs}.",
   "privacy_title": "Súkromie",
-  "privacy_body": "Tento web anonymne počíta návštevy, aby bolo vidieť, ktoré stránky pomáhajú a ako ľudia Hither nachádzajú: stránku, odkazujúci web, približnú polohu (krajinu a mesto), prehliadač a veľkosť obrazovky a kliknutia na stiahnutie a externé odkazy. Nepoužíva cookies a nič do vášho zariadenia neukladá (len ak si vyberiete jazyk alebo počítanie odmietnete, tento prehliadač si to zapamätá), nikdy nezaznamenáva vašu IP adresu ani nič, čo napíšete, a s nikým nič nezdieľa. Rešpektuje Global Privacy Control. {opt_out}Nepočítať moje návštevy{/opt_out} alebo {opt_in}ich znova počítať{/opt_in}.",
+  "privacy_body": "Tento web anonymne počíta návštevy, aby bolo vidieť, ktoré stránky pomáhajú a ako ľudia Hither nachádzajú: stránku, odkazujúci web, približnú polohu (krajinu a región), prehliadač a veľkosť obrazovky a kliknutia na stiahnutie a externé odkazy. Nepoužíva cookies a nič do vášho zariadenia neukladá (len ak si vyberiete jazyk alebo počítanie odmietnete, tento prehliadač si to zapamätá), nikdy nezaznamenáva vašu IP adresu ani nič, čo napíšete, a s nikým nič nezdieľa. Rešpektuje Global Privacy Control. {opt_out}Nepočítať moje návštevy{/opt_out} alebo {opt_in}ich znova počítať{/opt_in}.",
   "privacy_app": "Samotná aplikácia Hither nezbiera žiadne údaje.",
   "footer_made_by": "Vytvoril {author}. Bez prepojenia so spoločnosťou Apple.",
   "footer_label": "Päta",

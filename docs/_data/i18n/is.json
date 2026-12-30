@@ -51,7 +51,7 @@
   "uninstall_title": "Fjarlægja",
   "uninstall_body": "Veldu <strong>{menu_quit}</strong> í valmyndinni; lyklaborðið og músin verða áfram þar sem þau eru. Dragðu svo Hither úr Forritum í Ruslið. Ef þú vilt geturðu líka eytt {path_support}, {path_preferences} og {path_logs}.",
   "privacy_title": "Persónuvernd",
-  "privacy_body": "Þessi vefur telur heimsóknir nafnlaust til að sjá hvaða síður gagnast og hvernig fólk finnur Hither: síðuna, vefinn sem vísaði hingað, grófa staðsetningu (land og borg), vafra og skjástærð og smelli á niðurhal og ytri tengla. Hann notar engar vafrakökur og geymir ekkert í tækinu þínu (nema þú veljir tungumál eða afþakkir talningu, þá man þessi vafri það), skráir aldrei IP-töluna þína eða neitt sem þú slærð inn og deilir engu með neinum. Global Privacy Control er virt. {opt_out}Ekki telja mínar heimsóknir{/opt_out} eða {opt_in}telja þær aftur{/opt_in}.",
+  "privacy_body": "Þessi vefur telur heimsóknir nafnlaust til að sjá hvaða síður gagnast og hvernig fólk finnur Hither: síðuna, vefinn sem vísaði hingað, grófa staðsetningu (land og landshluta), vafra og skjástærð og smelli á niðurhal og ytri tengla. Hann notar engar vafrakökur og geymir ekkert í tækinu þínu (nema þú veljir tungumál eða afþakkir talningu, þá man þessi vafri það), skráir aldrei IP-töluna þína eða neitt sem þú slærð inn og deilir engu með neinum. Global Privacy Control er virt. {opt_out}Ekki telja mínar heimsóknir{/opt_out} eða {opt_in}telja þær aftur{/opt_in}.",
   "privacy_app": "Hither-forritið sjálft safnar engu.",
   "footer_made_by": "{author} bjó þetta til. Ekki á vegum Apple.",
   "footer_label": "Síðufótur",

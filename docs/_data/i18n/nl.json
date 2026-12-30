@@ -51,7 +51,7 @@
   "uninstall_title": "Verwijderen",
   "uninstall_body": "Kies <strong>{menu_quit}</strong> in het menu; je toetsenbord en muis blijven waar ze zijn. Sleep Hither daarna van de map Apps naar de prullenmand. Als je wilt, kun je ook {path_support}, {path_preferences} en {path_logs} verwijderen.",
   "privacy_title": "Privacy",
-  "privacy_body": "Deze site telt bezoeken anoniem, om te zien welke pagina’s nuttig zijn en hoe mensen Hither vinden: de pagina, de verwijzende site, de locatie bij benadering (land en stad), browser en schermgrootte, en klikken op de download en externe links. De site plaatst geen cookies en bewaart niets op je apparaat (tenzij je een taal kiest of je afmeldt, dan onthoudt deze browser dat), legt nooit je IP-adres vast of wat je typt, en deelt niets met anderen. Global Privacy Control wordt gerespecteerd. {opt_out}Tel mijn bezoeken niet mee{/opt_out} of {opt_in}tel ze weer mee{/opt_in}.",
+  "privacy_body": "Deze site telt bezoeken anoniem, om te zien welke pagina’s nuttig zijn en hoe mensen Hither vinden: de pagina, de verwijzende site, de locatie bij benadering (land en regio), browser en schermgrootte, en klikken op de download en externe links. De site plaatst geen cookies en bewaart niets op je apparaat (tenzij je een taal kiest of je afmeldt, dan onthoudt deze browser dat), legt nooit je IP-adres vast of wat je typt, en deelt niets met anderen. Global Privacy Control wordt gerespecteerd. {opt_out}Tel mijn bezoeken niet mee{/opt_out} of {opt_in}tel ze weer mee{/opt_in}.",
   "privacy_app": "De app Hither zelf verzamelt niets.",
   "footer_made_by": "Gemaakt door {author}. Niet verbonden aan Apple.",
   "footer_label": "Voettekst",

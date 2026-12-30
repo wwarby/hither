@@ -51,7 +51,7 @@
   "uninstall_title": "卸载",
   "uninstall_body": "从它的菜单中选择<strong>“{menu_quit}”</strong>，键盘和鼠标会留在原来的 Mac 上。然后把 Hither 从“应用程序”拖到废纸篓。你还可以删除 {path_support}、{path_preferences} 和 {path_logs}。",
   "privacy_title": "隐私",
-  "privacy_body": "本网站会匿名统计访问情况，以了解哪些页面有用、大家是怎么找到 Hither 的：所访问的页面、来源网站、大致位置（国家/地区和城市）、浏览器和屏幕尺寸，以及对下载链接和外部链接的点按。它不设置 Cookie，也不在你的设备上存储任何内容（除非你选择了语言或选择不参与统计，浏览器会记住这一选择），从不记录你的 IP 地址或你输入的任何内容，也不与任何人共享。本网站遵从 Global Privacy Control 设置。{opt_out}不要统计我的访问{/opt_out}，或{opt_in}重新统计{/opt_in}。",
+  "privacy_body": "本网站会匿名统计访问情况，以了解哪些页面有用、大家是怎么找到 Hither 的：所访问的页面、来源网站、大致位置（国家/地区和省份）、浏览器和屏幕尺寸，以及对下载链接和外部链接的点按。它不设置 Cookie，也不在你的设备上存储任何内容（除非你选择了语言或选择不参与统计，浏览器会记住这一选择），从不记录你的 IP 地址或你输入的任何内容，也不与任何人共享。本网站遵从 Global Privacy Control 设置。{opt_out}不要统计我的访问{/opt_out}，或{opt_in}重新统计{/opt_in}。",
   "privacy_app": "Hither App 本身不收集任何信息。",
   "footer_made_by": "由 {author} 制作。与 Apple 无关联。",
   "footer_label": "页脚",

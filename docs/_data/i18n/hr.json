@@ -51,7 +51,7 @@
   "uninstall_title": "Deinstalacija",
   "uninstall_body": "U izborniku aplikacije odaberite <strong>{menu_quit}</strong>; tipkovnica i miš ostaju gdje jesu. Zatim povucite Hither iz mape Aplikacije u Smeće. Po želji izbrišite i {path_support}, {path_preferences} i {path_logs}.",
   "privacy_title": "Privatnost",
-  "privacy_body": "Ova stranica anonimno broji posjete kako bi se vidjelo koje stranice pomažu i kako ljudi pronalaze Hither: stranicu, web-mjesto s kojeg ste došli, približnu lokaciju (državu i grad), preglednik i veličinu zaslona te klikove na preuzimanje i vanjske poveznice. Ne postavlja kolačiće i ništa ne sprema na vaš uređaj (osim ako odaberete jezik ili isključite brojenje, što ovaj preglednik tada zapamti), nikad ne bilježi vašu IP adresu ni ono što upisujete i ništa ni s kim ne dijeli. Poštuje Global Privacy Control. {opt_out}Nemoj brojiti moje posjete{/opt_out} ili {opt_in}ponovno ih broji{/opt_in}.",
+  "privacy_body": "Ova stranica anonimno broji posjete kako bi se vidjelo koje stranice pomažu i kako ljudi pronalaze Hither: stranicu, web-mjesto s kojeg ste došli, približnu lokaciju (državu i regiju), preglednik i veličinu zaslona te klikove na preuzimanje i vanjske poveznice. Ne postavlja kolačiće i ništa ne sprema na vaš uređaj (osim ako odaberete jezik ili isključite brojenje, što ovaj preglednik tada zapamti), nikad ne bilježi vašu IP adresu ni ono što upisujete i ništa ni s kim ne dijeli. Poštuje Global Privacy Control. {opt_out}Nemoj brojiti moje posjete{/opt_out} ili {opt_in}ponovno ih broji{/opt_in}.",
   "privacy_app": "Sama aplikacija Hither ne prikuplja ništa.",
   "footer_made_by": "Izradio {author}. Nije povezano s tvrtkom Apple.",
   "footer_label": "Podnožje",

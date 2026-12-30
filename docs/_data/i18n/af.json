@@ -51,7 +51,7 @@
   "uninstall_title": "Verwyder",
   "uninstall_body": "Kies <strong>{menu_quit}</strong> in die kieslys; jou sleutelbord en muis bly waar hulle is. Sleep Hither dan van Toepassings na die asblik. As jy wil, kan jy ook {path_support}, {path_preferences} en {path_logs} uitvee.",
   "privacy_title": "Privaatheid",
-  "privacy_body": "Hierdie werf tel besoeke anoniem, om te sien watter bladsye help en hoe mense Hither vind: die bladsy, die werf wat jou gestuur het, jou benaderde ligging (land en stad), blaaier en skermgrootte, en klikke op die aflaai- en eksterne skakels. Dit stel geen koekies nie en stoor niks op jou toestel nie (tensy jy ’n taal kies of kies om nie getel te word nie, wat hierdie blaaier dan onthou), teken nooit jou IP-adres of enigiets wat jy tik aan nie, en deel niks met enigiemand nie. Global Privacy Control word gerespekteer. {opt_out}Moenie my besoeke tel nie{/opt_out} of {opt_in}tel hulle weer{/opt_in}.",
+  "privacy_body": "Hierdie werf tel besoeke anoniem, om te sien watter bladsye help en hoe mense Hither vind: die bladsy, die werf wat jou gestuur het, jou benaderde ligging (land en streek), blaaier en skermgrootte, en klikke op die aflaai- en eksterne skakels. Dit stel geen koekies nie en stoor niks op jou toestel nie (tensy jy ’n taal kies of kies om nie getel te word nie, wat hierdie blaaier dan onthou), teken nooit jou IP-adres of enigiets wat jy tik aan nie, en deel niks met enigiemand nie. Global Privacy Control word gerespekteer. {opt_out}Moenie my besoeke tel nie{/opt_out} of {opt_in}tel hulle weer{/opt_in}.",
   "privacy_app": "Die Hither-app self versamel niks nie.",
   "footer_made_by": "Gemaak deur {author}. Nie met Apple geaffilieer nie.",
   "footer_label": "Voetskrif",

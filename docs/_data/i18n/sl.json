@@ -51,7 +51,7 @@
   "uninstall_title": "Odstranitev",
   "uninstall_body": "V meniju aplikacije izberite <strong>{menu_quit}</strong>; tipkovnica in miška ostaneta, kjer sta. Nato Hither povlecite iz mape Aplikacije v Koš. Po želji izbrišite še {path_support}, {path_preferences} in {path_logs}.",
   "privacy_title": "Zasebnost",
-  "privacy_body": "To spletno mesto anonimno šteje obiske, da vidim, katere strani pomagajo in kako ljudje najdejo Hither: stran, spletno mesto, s katerega ste prišli, približno lokacijo (državo in mesto), brskalnik in velikost zaslona ter klike na prenos in zunanje povezave. Ne uporablja piškotkov in v vašo napravo ne shrani ničesar (razen če izberete jezik ali štetje zavrnete, kar si ta brskalnik zapomni), nikoli ne beleži vašega naslova IP ali česar koli, kar vnesete, in z nikomer ničesar ne deli. Upošteva Global Privacy Control. {opt_out}Ne štej mojih obiskov{/opt_out} ali {opt_in}jih znova štej{/opt_in}.",
+  "privacy_body": "To spletno mesto anonimno šteje obiske, da vidim, katere strani pomagajo in kako ljudje najdejo Hither: stran, spletno mesto, s katerega ste prišli, približno lokacijo (državo in regijo), brskalnik in velikost zaslona ter klike na prenos in zunanje povezave. Ne uporablja piškotkov in v vašo napravo ne shrani ničesar (razen če izberete jezik ali štetje zavrnete, kar si ta brskalnik zapomni), nikoli ne beleži vašega naslova IP ali česar koli, kar vnesete, in z nikomer ničesar ne deli. Upošteva Global Privacy Control. {opt_out}Ne štej mojih obiskov{/opt_out} ali {opt_in}jih znova štej{/opt_in}.",
   "privacy_app": "Sama aplikacija Hither ne zbira ničesar.",
   "footer_made_by": "Avtor: {author}. Ni povezano z družbo Apple.",
   "footer_label": "Noga",

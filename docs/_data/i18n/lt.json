@@ -51,7 +51,7 @@
   "uninstall_title": "Pašalinimas",
   "uninstall_body": "Programos meniu pasirinkite <strong>{menu_quit}</strong>; klaviatūra ir pelė liks ten, kur yra. Tada nuvilkite Hither iš aplanko „Programos“ į šiukšliadėžę. Jei norite, ištrinkite ir {path_support}, {path_preferences} bei {path_logs}.",
   "privacy_title": "Privatumas",
-  "privacy_body": "Ši svetainė anonimiškai skaičiuoja apsilankymus, kad matyčiau, kurie puslapiai naudingi ir kaip žmonės atranda Hither: puslapį, svetainę, iš kurios atėjote, apytikslę vietą (šalį ir miestą), naršyklę ir ekrano dydį, atsisiuntimo ir išorinių nuorodų spustelėjimus. Ji nenaudoja slapukų ir nieko nesaugo jūsų įrenginyje (nebent pasirenkate kalbą arba atsisakote skaičiavimo – tai ši naršyklė įsimena), niekada neįrašo jūsų IP adreso ar to, ką rašote, ir su niekuo nieko nesidalija. Global Privacy Control paisoma. {opt_out}Neskaičiuoti mano apsilankymų{/opt_out} arba {opt_in}vėl juos skaičiuoti{/opt_in}.",
+  "privacy_body": "Ši svetainė anonimiškai skaičiuoja apsilankymus, kad matyčiau, kurie puslapiai naudingi ir kaip žmonės atranda Hither: puslapį, svetainę, iš kurios atėjote, apytikslę vietą (šalį ir regioną), naršyklę ir ekrano dydį, atsisiuntimo ir išorinių nuorodų spustelėjimus. Ji nenaudoja slapukų ir nieko nesaugo jūsų įrenginyje (nebent pasirenkate kalbą arba atsisakote skaičiavimo – tai ši naršyklė įsimena), niekada neįrašo jūsų IP adreso ar to, ką rašote, ir su niekuo nieko nesidalija. Global Privacy Control paisoma. {opt_out}Neskaičiuoti mano apsilankymų{/opt_out} arba {opt_in}vėl juos skaičiuoti{/opt_in}.",
   "privacy_app": "Pati programa Hither nieko nerenka.",
   "footer_made_by": "Sukūrė {author}. Nesusijusi su Apple.",
   "footer_label": "Poraštė",

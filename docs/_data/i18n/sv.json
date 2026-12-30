@@ -51,7 +51,7 @@
   "uninstall_title": "Avinstallera",
   "uninstall_body": "Välj <strong>{menu_quit}</strong> i menyn. Tangentbordet och musen stannar där de är. Dra sedan Hither från mappen Appar till papperskorgen. Om du vill kan du också radera {path_support}, {path_preferences} och {path_logs}.",
   "privacy_title": "Integritet",
-  "privacy_body": "Den här webbplatsen räknar besök anonymt för att se vilka sidor som hjälper och hur folk hittar Hither: sidan, webbplatsen du kom från, ungefärlig plats (land och stad), webbläsare och skärmstorlek samt klick på hämtningen och externa länkar. Den använder inga kakor och lagrar inget på din enhet (om du inte väljer språk eller tackar nej till att räknas, för då minns den här webbläsaren det), registrerar aldrig din IP-adress eller något du skriver och delar inget med någon. Global Privacy Control respekteras. {opt_out}Räkna inte mina besök{/opt_out} eller {opt_in}räkna dem igen{/opt_in}.",
+  "privacy_body": "Den här webbplatsen räknar besök anonymt för att se vilka sidor som hjälper och hur folk hittar Hither: sidan, webbplatsen du kom från, ungefärlig plats (land och region), webbläsare och skärmstorlek samt klick på hämtningen och externa länkar. Den använder inga kakor och lagrar inget på din enhet (om du inte väljer språk eller tackar nej till att räknas, för då minns den här webbläsaren det), registrerar aldrig din IP-adress eller något du skriver och delar inget med någon. Global Privacy Control respekteras. {opt_out}Räkna inte mina besök{/opt_out} eller {opt_in}räkna dem igen{/opt_in}.",
   "privacy_app": "Själva Hither-appen samlar inte in något.",
   "footer_made_by": "Skapad av {author}. Inte knuten till Apple.",
   "footer_label": "Sidfot",

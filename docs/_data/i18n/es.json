@@ -51,7 +51,7 @@
   "uninstall_title": "Desinstalar",
   "uninstall_body": "Selecciona <strong>{menu_quit}</strong> en su menú; el teclado y el ratón se quedan donde están. Después, arrastra Hither de Aplicaciones a la Papelera. Si quieres, elimina también {path_support}, {path_preferences} y {path_logs}.",
   "privacy_title": "Privacidad",
-  "privacy_body": "Este sitio cuenta las visitas de forma anónima, para saber qué páginas ayudan y cómo se descubre Hither: la página, el sitio de procedencia, la ubicación aproximada (país y ciudad), el navegador y el tamaño de la pantalla, y los clics en la descarga y en los enlaces externos. No usa cookies ni guarda nada en tu dispositivo (salvo que elijas un idioma o pidas que no se te cuente, algo que este navegador recordará), nunca registra tu dirección IP ni nada de lo que escribes y no comparte nada con nadie. Se respeta Global Privacy Control. {opt_out}No contar mis visitas{/opt_out} o {opt_in}volver a contarlas{/opt_in}.",
+  "privacy_body": "Este sitio cuenta las visitas de forma anónima, para saber qué páginas ayudan y cómo se descubre Hither: la página, el sitio de procedencia, la ubicación aproximada (país y región), el navegador y el tamaño de la pantalla, y los clics en la descarga y en los enlaces externos. No usa cookies ni guarda nada en tu dispositivo (salvo que elijas un idioma o pidas que no se te cuente, algo que este navegador recordará), nunca registra tu dirección IP ni nada de lo que escribes y no comparte nada con nadie. Se respeta Global Privacy Control. {opt_out}No contar mis visitas{/opt_out} o {opt_in}volver a contarlas{/opt_in}.",
   "privacy_app": "La app Hither en sí no recopila nada.",
   "footer_made_by": "Creada por {author}. Sin relación con Apple.",
   "footer_label": "Pie de página",
