@@ -32,7 +32,7 @@
   <meta property="og:locale" content="{{ lang.og }}">
   <meta property="og:title" content="{{ t.title | escape }}">
   <meta property="og:description" content="{{ t.og_description | escape }}">
-  <meta property="og:image" content="https://hither.wwarby.com/img/og.jpg">
+  <meta property="og:image" content="https://hither.unreasonablypopular.com/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ t.og_image_alt | escape }}">
@@ -44,22 +44,23 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://hither.wwarby.com/#app",
+        "@id": "https://hither.unreasonablypopular.com/#app",
         "name": "Hither",
         "description": {{ t.app_description | jsonify }},
-        "url": "https://hither.wwarby.com/",
-        "image": "https://hither.wwarby.com/img/icon.png",
+        "url": "https://hither.unreasonablypopular.com/",
+        "image": "https://hither.unreasonablypopular.com/img/icon.png",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": {{ t.operating_system | jsonify }},
         "downloadUrl": "https://github.com/wwarby/hither/releases/latest/download/Hither.dmg",
         "isAccessibleForFree": true,
         "offers": [{ "@type": "Offer", "price": "0.00", "priceCurrency": "GBP" }],
         "license": "https://opensource.org/licenses/MIT",
+        "publisher": { "@type": "Organization", "@id": "https://unreasonablypopular.com/#company", "name": "Unreasonably Popular", "url": "https://unreasonablypopular.com/" },
         "author": { "@id": "https://wwarby.com/#me" },
         "sameAs": ["https://github.com/wwarby/hither"]
       },
       { "@type": "Person", "@id": "https://wwarby.com/#me", "name": "William Warby", "url": "https://wwarby.com" },
-      { "@type": "WebSite", "@id": "https://hither.wwarby.com/#website", "name": "Hither", "url": "https://hither.wwarby.com/", "inLanguage": {{ site.data.languages | map: "hreflang" | jsonify }}, "publisher": { "@id": "https://wwarby.com/#me" } }
+      { "@type": "WebSite", "@id": "https://hither.unreasonablypopular.com/#website", "name": "Hither", "url": "https://hither.unreasonablypopular.com/", "inLanguage": {{ site.data.languages | map: "hreflang" | jsonify }}, "publisher": { "@id": "https://unreasonablypopular.com/#company" } }
     ]
   }
   </script>

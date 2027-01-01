@@ -1,8 +1,8 @@
-# hither.wwarby.com, built by Cloudflare (Jekyll) from docs/ on every push to main.
+# hither.unreasonablypopular.com, built by Cloudflare (Jekyll) from docs/ on every push to main.
 # Languages: _data/languages.yml. Text: _data/i18n/<code>.json. Labels quoted from
 # the app's menu: _data/menu.json, written from the app's String Catalogs by
 # scripts/translations.py.
-url: https://hither.wwarby.com
+url: https://hither.unreasonablypopular.com
 repo: https://github.com/wwarby/hither
 download: https://github.com/wwarby/hither/releases/latest/download/Hither.dmg
 exclude:
