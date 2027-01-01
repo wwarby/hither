@@ -56,5 +56,6 @@
   "footer_made_by": "Tekijä: {author}. Ei yhteyttä Appleen.",
   "footer_label": "Alatunniste",
   "footer_issue": "Ilmoita ongelmasta",
-  "footer_licence": "MIT-lisenssi"
+  "footer_licence": "MIT-lisenssi",
+  "footer_more_apps": "Lisää Unreasonably Popularin sovelluksia"
 }
