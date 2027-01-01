@@ -8,7 +8,7 @@ A free, open-source macOS menu bar app that pulls your Magic Keyboard (and Magic
 >
 > **Support is best endeavours only.** If you find a bug or need help, [raise an issue](https://github.com/wwarby/hither/issues). I'll look when I can, but there's no guarantee it will be answered or fixed.
 
-**Download:** [Hither.dmg](https://github.com/wwarby/hither/releases/latest/download/Hither.dmg) · **Website:** [hither.wwarby.com](https://hither.wwarby.com)
+**Download:** [Hither.dmg](https://github.com/wwarby/hither/releases/latest/download/Hither.dmg) · **Website:** [hither.unreasonablypopular.com](https://hither.unreasonablypopular.com)
 
 ## Using it
 
