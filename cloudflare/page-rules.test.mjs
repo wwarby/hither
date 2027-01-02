@@ -1,6 +1,6 @@
 // What every page of a built site must have before it may go live: SITE=_site node --test page-rules.test.mjs
 // build.sh runs it on every build and publish.sh before every release, so a broken rule stops both.
-// The same file in every site. Change it in wwarby/claude-config (skills/marketing-site/cloudflare), then copy it round.
+// The same file in every site: change the shared copy of the site template, then copy it round.
 // A page that is right to break a rule is named, with the reason, in page-rules.json beside this file:
 //   { "no analytics": { "/opened-in-another-app/": "why" } }
 import { test } from "node:test";
