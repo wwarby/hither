@@ -37,10 +37,10 @@ export function inline(html, page, read) {
 // Plain colours made from the page's own, so it sits on any design. A site sets --more-* where it wants something else
 const STYLE = `.more-apps{box-sizing:border-box;max-width:var(--more-width,1120px);margin:0 auto;padding:var(--more-pad,64px 20px);font-size:1rem;line-height:1.5;text-align:start;color:var(--more-ink,inherit)}
 .more-apps *{box-sizing:border-box}
-.more-apps h2{margin:0 0 24px;font-size:clamp(1.35rem,1.1rem + 1.2vw,1.9rem);line-height:1.2;text-align:start;text-wrap:balance;color:inherit}
+.more-apps{overflow-wrap:anywhere}.more-apps h2{margin:0 0 24px;font-size:clamp(1.35rem,1.1rem + 1.2vw,1.9rem);line-height:1.2;text-align:start;text-wrap:balance;color:inherit}
 .more-apps ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin:0;padding:0;list-style:none}
-.more-apps li{display:flex;margin:0;padding:0}.more-apps li::before{content:none}
-.more-apps li a{display:grid;grid-template-columns:56px 1fr;gap:0 14px;align-content:start;width:100%;padding:16px;border:1px solid var(--more-line,color-mix(in srgb,currentColor 16%,transparent));border-radius:18px;background:var(--more-card,color-mix(in srgb,currentColor 5%,transparent));color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
+.more-apps li{display:flex;min-width:0;margin:0;padding:0}.more-apps li::before{content:none}
+.more-apps li a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;align-content:start;width:100%;padding:16px;border:1px solid var(--more-line,color-mix(in srgb,currentColor 16%,transparent));border-radius:18px;background:var(--more-card,color-mix(in srgb,currentColor 5%,transparent));color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
 .more-apps li a:hover{background:var(--more-over,color-mix(in srgb,currentColor 10%,transparent));border-color:color-mix(in srgb,currentColor 34%,transparent)}
 .more-apps a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .more-apps img{grid-row:1/span 2;width:56px;height:56px;border-radius:13px;object-fit:contain}
