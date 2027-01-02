@@ -22,4 +22,6 @@ else
 fi
 cp cloudflare/_headers _site/
 node cloudflare/lastmod.mjs _site
+# No page may go live with a title or description too long, or without the analytics script
+SITE=_site node --test --test-reporter=spec cloudflare/page-rules.test.mjs
 echo "Built _site: $(find _site -type f | wc -l) files"
