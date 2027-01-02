@@ -21,6 +21,8 @@ else
   rm -rf _site/cloudflare
 fi
 cp cloudflare/_headers _site/
+# Puts the styles into each page, and "More apps from Unreasonably Popular" above its footer
+node cloudflare/finish.mjs _site
 node cloudflare/lastmod.mjs _site
 # No page may go live with a title or description too long, or without the analytics script
 SITE=_site node --test --test-reporter=spec cloudflare/page-rules.test.mjs
