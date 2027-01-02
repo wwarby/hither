@@ -62,7 +62,7 @@ export function cards(feed, id, lang) {
   };
   // A page in a language this list doesn't have gets English, and says so
   const tongue = key === "en" && !/^en\b/i.test(lang) ? ' lang="en" dir="ltr"' : "";
-  return `<nav class="more-apps" aria-labelledby="more-apps"${tongue}><style>${STYLE}</style><h2 id="more-apps">${safe(words.title)}</h2><ul>${feed.shows[id].map((other) => one(byId.get(other))).join("")}</ul><a class="all" ${from(HUB)}>${safe(words.all)}</a></nav>`;
+  return `<nav class="more-apps" aria-labelledby="more-apps"${tongue}><h2 id="more-apps">${safe(words.title)}</h2><ul>${feed.shows[id].map((other) => one(byId.get(other))).join("")}</ul><a class="all" ${from(HUB)}>${safe(words.all)}</a></nav>`;
 }
 
 // curl, because it goes through whatever a build machine has between it and the internet
@@ -95,7 +95,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
   }
   for (const page of pages) {
     const file = join(root, page), was = readFileSync(file, "utf8"), lang = /<html\b[^>]*\blang=["']?([\w-]+)/.exec(was)?.[1] ?? "en";
-    const now = inline(was, `/${relative(root, file)}`, read).replace(MARK, () => (feed && !AT_WORK.test(page) ? cards(feed, id, lang) : ""));
+    const has = feed && MARK.test(was) && !AT_WORK.test(page), styled = inline(was, `/${relative(root, file)}`, read);
+    const now = has ? styled.replace("</head>", () => `<style>${STYLE}</style>\n</head>`).replace(MARK, () => cards(feed, id, lang)) : styled.replace(MARK, "");
     if (now !== was) writeFileSync(file, now);
   }
   console.log(`Finished ${pages.length} pages, ${feed ? wanted.length : 0} with more apps`);
