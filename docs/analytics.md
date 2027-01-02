@@ -1,6 +1,6 @@
 # Usage analytics
 
-hither.unreasonablypopular.com sends anonymous usage events (site ID `hither-site`) to William's own Cloudflare Worker at `i.wwarby.com`. No cookies, nothing stored on the device unless the visitor picks a language or opts out, no IP addresses, no free text. Global Privacy Control, localhost and automated browsers send nothing. The opt-out links are in the site's Privacy section.
+hither.unreasonablypopular.com sends anonymous usage events (site ID `hither-site`) to William's own Cloudflare Worker at `i.unreasonablypopular.com`. No cookies, nothing stored on the device unless the visitor picks a language or opts out, no IP addresses, no free text. Global Privacy Control, localhost and automated browsers send nothing. The opt-out links are in the site's Privacy section.
 
 The Hither app sends nothing.
 
